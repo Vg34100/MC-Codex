@@ -123,6 +123,7 @@ def run(command, run_dir, artifact, project_root, legacy=False, neoforge=None, l
         # On native Windows the client is a child of this fresh log directory.
         log_dir.mkdir(parents=True, exist_ok=False)
     run_dir.mkdir(parents=True, exist_ok=False)
+    (run_dir / 'options.txt').write_text('soundCategory_master:0.0\n', encoding='utf8')  # launch muted
     sha256 = hashlib.sha256(artifact.read_bytes()).hexdigest()
     print(f"Testing release JAR: {artifact} | {artifact.stat().st_size} bytes | SHA-256 {sha256}", flush=True)
     print(f"{'PortableMC' if neoforge else 'Loom'} production client; isolated directory: {run_dir}", flush=True)
