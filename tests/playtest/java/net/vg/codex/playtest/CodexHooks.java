@@ -24,7 +24,11 @@ public final class CodexHooks {
         } catch (ClassNotFoundException e) {
             c = Class.forName("net.minecraft.resources.ResourceLocation");
         }
-        return c.getMethod("parse", String.class).invoke(null, text);
+        try {
+            return c.getMethod("parse", String.class).invoke(null, text);
+        } catch (NoSuchMethodException e) {
+            return c.getConstructor(String.class).newInstance(text); // 1.20.1: no parse()
+        }
     }
 
     private static Class<?> idClass() throws Exception {
