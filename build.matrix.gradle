@@ -213,6 +213,8 @@ processResources {
     from(rootProject.file('scripts/migrate-advancement.py')) { into 'tools/codex' }
     from(rootProject.file('examples/bundled')) { into 'examples/codex' }
 }
+// Forge 1.20.1 ignores a mod's resources without pack.mcmeta (Codex's textures showed as missing).
+if (isForge) processResources { from(rootProject.file('gradle/compat/resources/forge')) }
 apply from: rootProject.file('gradle/development.gradle')
 if (providers.gradleProperty('codex_tests').isPresent()) apply from: rootProject.file('gradle/validation.gradle')
 
