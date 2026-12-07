@@ -1468,6 +1468,8 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             // split background), not a generic floating tooltip - rendered in its own stratum
             // with a blur behind it, matching vanilla's own AdvancementTab.extractTooltips.
             extractor.nextStratum();
+            // Older versions can only blur the whole screen, which would smear the book behind the box.
+            //? if >=26.1
             tryBlur(extractor);
             hovered.extractHover(extractor, this.font, hoverX, hoverY, this.width, hoverBottom, mouseX, mouseY);
         }

@@ -38,6 +38,11 @@ public abstract class CodexScreen extends Screen {
         super.resize(minecraft.getWindow().getGuiScaledWidth(), minecraft.getWindow().getGuiScaledHeight());
     }
     //?}
+    //? if >=1.21 <26.1 {
+    /*// 1.21's Screen.render() draws the blurred menu background after Codex has drawn its panels, which smears the
+    // whole screen. Codex screens draw their own backdrops, so skip it, as 1.20.1 does.
+    @Override public void renderBackground(net.minecraft.client.gui.GuiGraphics g, int mouseX, int mouseY, float partialTick) { }
+    *///?}
     //? if <1.21 {
     /*@Override public boolean mouseScrolled(double x,double y,double amount) { return mouseScrolled(x,y,0,amount); }
     public boolean mouseScrolled(double x,double y,double horizontal,double vertical) { return super.mouseScrolled(x,y,vertical); }
