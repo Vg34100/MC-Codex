@@ -23,7 +23,16 @@ if (!providers.gradleProperty('codex_tests').isPresent()
         }
         return candidates.first()
     }.findAll { it != null }
-    dependencies { runtimeOnly files(compatibilityJars) }
+    // Legacy (remapping) targets must remap the companion jars, or their intermediary names crash the dev client.
+    def matrixFile = rootProject.file("gradle/matrix/${project.name}.properties")
+    def remapping = matrixFile.exists() && matrixFile.text.contains('loom_generation=legacy')
+    // Native NeoForge targets run without Architectury, which the companion jars need, so they are left out there.
+    def nativePlatform = matrixFile.exists() && matrixFile.text.contains('codex_native_platform=true')
+    if (nativePlatform) {
+        logger.info("Codex development demo: companion jars skipped on native ${project.name}")
+    } else {
+        dependencies { add(remapping ? 'modLocalRuntime' : 'runtimeOnly', files(compatibilityJars)) }
+    }
     loom.runs.client {
         // Loom otherwise randomizes Player### on each launch, creating a different offline UUID.
         // Personal quest state must be reviewed with the same identity across restarts.
