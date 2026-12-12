@@ -2,7 +2,7 @@
 
 ## Installed artifact
 
-New Prism instance: `C:/Users/video/AppData/Roaming/PrismLauncher/CodexSurvival-26.1.2-Fabric`, display name **Codex Survival - Playtest**.
+New Prism instance: `C:/Studio/Arcade/Minecraft/Prism/instances/CodexSurvival-26.1.2-Fabric`, display name **Codex Survival - Playtest**.
 
 Minecraft26.1.2 / Fabric Loader0.19.5 / Java25,4GB heap.22 top-level JARs, including libraries. All hashes match `mods.lock.json`. Exactly80 display advancements plus7 invisible recipe-book unlock advancements. No saves, test-player progress, MineMCP control helper, accounts or global Prism modifications. Existing instances untouched. A private import archive is under ignored `runs/survival-pack/CodexSurvival-26.1.2-Fabric-prism.zip`.
 
