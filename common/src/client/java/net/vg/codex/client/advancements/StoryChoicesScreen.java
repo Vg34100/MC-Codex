@@ -249,6 +249,7 @@ final class StoryChoicesScreen extends CodexScreen {
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g, int x, int y, float delta) {
         if (backdrop != null) backdrop.extractRenderState(g, -10000, -10000, delta);
+        g.nextStratum();
         g.fill(0, 0, width, height, 0x990B100C);
         g.fill(left - 2, top - 2, left + size + 2, top + panelHeight + 2, 0xFF151711);
         g.fill(left, top, left + size, top + panelHeight, 0xFFB8B9AF);

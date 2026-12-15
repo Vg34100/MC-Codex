@@ -93,7 +93,7 @@ if (stonecutter.eval(stonecutter.current.version, '<26.1')) {
             replace(receiver+'.pose()', 'net.vg.codex.client.compat.LegacyDraw.pose('+receiver+')')
             replace(receiver+'.blitSprite(', 'net.vg.codex.client.compat.LegacyDraw.blitSprite('+receiver+', ')
             replace(receiver+'.blit(RenderPipelines.', 'net.vg.codex.client.compat.LegacyDraw.blit('+receiver+', RenderPipelines.')
-            replace(receiver+'.nextStratum()', receiver+'.flush()')
+            replace(receiver+'.nextStratum()', 'net.vg.codex.client.compat.LegacyDraw.nextStratum('+receiver+')')
         }
         replace('extractor.blurBeforeThisStratum()', 'net.minecraft.client.Minecraft.getInstance().gameRenderer.processBlurEffect(0)')
     }

@@ -11,6 +11,8 @@ public final class LegacyDraw {
   public void scale(float v){stack.scale(v,v,1);} public void scale(float x,float y){stack.scale(x,y,1);}
  }
  public static Pose pose(GuiGraphics nativeGraphics){return new Pose(nativeGraphics.pose());}
+ /** Later drawing goes above everything so far, including items (rendered about 150-250 deep). */
+ public static void nextStratum(GuiGraphics nativeGraphics){nativeGraphics.flush();nativeGraphics.pose().translate(0,0,400);}
  public static void blit(GuiGraphics nativeGraphics,Object pipeline,ResourceLocation texture,int x,int y,float u,float v,int w,int h,int tw,int th){nativeGraphics.blit(texture,x,y,u,v,w,h,tw,th);}
  public static void blitSprite(GuiGraphics nativeGraphics,Object pipeline,ResourceLocation sprite,int x,int y,int w,int h){
   //? if <1.21 {
