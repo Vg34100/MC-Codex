@@ -9,7 +9,7 @@
     }
   },
   "display": {
-    "description": "Get an obsidian portal built, then light it. Bring food, spare blocks and a flint and steel.",
+    "description": "Build an obsidian portal and light it. Bring food, spare blocks and a flint and steel.",
     "icon": {
       "id": "minecraft:flint_and_steel"
     },

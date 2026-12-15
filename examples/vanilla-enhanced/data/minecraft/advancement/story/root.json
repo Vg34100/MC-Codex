@@ -14,7 +14,7 @@
   "display": {
     "announce_to_chat": false,
     "background": "minecraft:gui/advancements/backgrounds/stone",
-    "description": "Grab some wood and make a crafting table. Food and a few tools are probably a good idea after that.",
+    "description": "Get some wood and make a crafting table.",
     "icon": {
       "id": "minecraft:grass_block"
     },

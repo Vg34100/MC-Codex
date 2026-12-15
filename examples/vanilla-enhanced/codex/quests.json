@@ -1,16 +1,16 @@
 {
   "minecraft:story/root": {
     "dialogue": {
-      "intro": "Grab some wood and make a crafting table. Food and a few tools are probably a good idea after that.",
-      "progress": "Make a crafting table from wooden planks.",
-      "complete": "Good. Now some tools."
+      "intro": "Get some wood and make a crafting table.",
+      "progress": "Make a crafting table from planks.",
+      "complete": "Done. Next, make some tools."
     }
   },
   "minecraft:story/upgrade_tools": {
     "dialogue": {
-      "intro": "You'll need a stone pickaxe before you can mine iron. Might as well make one now.",
-      "progress": "Craft a stone pickaxe with cobblestone and sticks.",
-      "complete": "That should last a bit longer than the wooden one."
+      "intro": "Make a stone pickaxe. You need one to mine iron.",
+      "progress": "Craft a stone pickaxe from cobblestone and sticks.",
+      "complete": "Done. Stone tools last longer than wooden ones."
     }
   },
   "minecraft:story/iron_tools": {
@@ -57,9 +57,9 @@
   },
   "minecraft:story/enter_the_nether": {
     "dialogue": {
-      "intro": "Get an obsidian portal built, then light it. Bring food, spare blocks and a flint and steel.",
-      "progress": "Step through a Nether portal.",
-      "complete": "Write down where the portal is before you wander off."
+      "intro": "Build an obsidian portal and light it. Bring food, spare blocks and a flint and steel.",
+      "progress": "Go through a Nether portal.",
+      "complete": "Write down the portal's coordinates so you can find it again."
     }
   },
   "minecraft:story/shiny_gear": {
@@ -141,9 +141,9 @@
   },
   "minecraft:husbandry/plant_seed": {
     "dialogue": {
-      "intro": "A small farm saves you having to hunt for food every time you head out. Plant a few seeds near water.",
-      "progress": "Till some soil near water and plant a seed.",
-      "complete": "Let that grow while you're doing something else. Plant more when you've got spare seeds."
+      "intro": "Plant some seeds near water. A small farm means you don't have to hunt for food.",
+      "progress": "Till dirt near water and plant a seed.",
+      "complete": "Done. Plant more when you have spare seeds."
     }
   }
 }

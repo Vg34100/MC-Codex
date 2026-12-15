@@ -1036,6 +1036,13 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         closePartyPanel();
     }
 
+    /** A member's skin face, as on the player list; nothing for players this client can't see. */
+    private void drawFace(GuiGraphicsExtractor extractor, String name, int x, int y) {
+        var info = this.minecraft.getConnection() == null ? null : this.minecraft.getConnection().getPlayerInfo(name);
+        if (info == null) return;
+        net.minecraft.client.gui.components.PlayerFaceExtractor.extractRenderState(extractor, info.getSkin(), x, y, 8);
+    }
+
     private void extractPartyPanel(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         extractor.nextStratum();
         extractor.fill(0, 0, this.width, this.height, 0x990B100C);
@@ -1055,7 +1062,11 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         for (int i = 0; i < partyLines.size(); i++) extractor.text(this.font, partyLines.get(i), l + 16, t + 42 + i * 11, 0xFFE6E6DA, false);
         extractor.text(this.font, "Members", l + 16, partyMembersY, 0xFFB6B9AD, false);
         if (members.isEmpty()) extractor.text(this.font, "Just you", l + 20, partyMembersY + 14, 0xFFF1F1E7, false);
-        for (int i = 0; i < members.size(); i++) extractor.text(this.font, "• " + members.get(i), l + 20, partyMembersY + 14 + i * 11, 0xFFF1F1E7, false);
+        for (int i = 0; i < members.size(); i++) {
+            int rowY = partyMembersY + 14 + i * 11;
+            drawFace(extractor, members.get(i), l + 18, rowY - 1);
+            extractor.text(this.font, members.get(i), l + 30, rowY, 0xFFF1F1E7, false);
+        }
         extractor.text(this.font, "Invite", l + 16, partyInviteY, 0xFFB6B9AD, false);
         if (partyInviteButtons.isEmpty()) extractor.text(this.font, "No one else is online.", l + 20, partyInviteY + 14, 0xFF8A8D80, false);
         if (partyAcceptButton.visible) partyAcceptButton.extractRenderState(extractor, mouseX, mouseY, partialTick);

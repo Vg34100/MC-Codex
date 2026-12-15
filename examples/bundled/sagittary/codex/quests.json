@@ -1,23 +1,23 @@
 {
   "sagittary:arsenal": {
     "dialogue": {
-      "intro": "Get your ranged gear together. Bring spare arrows so you don't run out halfway through a fight.",
-      "progress": "Check your gear and ammo before heading out.",
-      "complete": "Good, that's your ranged gear. Keep some spare arrows on you."
+      "intro": "Get your ranged gear together, with spare arrows.",
+      "progress": "Get your ranged gear together.",
+      "complete": "Done. Keep spare arrows on you."
     }
   },
   "sagittary:bamboo": {
     "dialogue": {
-      "intro": "Found some bamboo? Bring a bit back and grow your own.",
-      "progress": "Look for bamboo around jungles.",
-      "complete": "Plant some near your base so you don't have to keep looking for it."
+      "intro": "Get some bamboo and plant it near your base.",
+      "progress": "Bamboo grows in jungles.",
+      "complete": "Done. Plant it near your base."
     }
   },
   "sagittary:compound_bow": {
     "dialogue": {
-      "intro": "Want a better bow? Check the compound bow recipe and get the materials together.",
-      "progress": "Gather what you need and make a compound bow.",
-      "complete": "Give it a try somewhere you've got room to aim."
+      "intro": "Craft a compound bow. Check the recipe for what you need.",
+      "progress": "Craft a compound bow.",
+      "complete": "Done."
     }
   }
 }

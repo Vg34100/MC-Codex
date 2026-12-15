@@ -5,7 +5,7 @@
       "id": "minecraft:campfire"
     },
     "title": "For Everyone at Camp",
-    "description": "Deliver 8 cobblestone with your party, or on your own. One set of rewards for the group.",
+    "description": "Deliver 8 cobblestone, alone or with your party. One reward for the whole party.",
     "show_toast": true,
     "announce_to_chat": false
   },
