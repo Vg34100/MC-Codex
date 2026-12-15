@@ -123,13 +123,20 @@ final class StoryChoicesScreen extends CodexScreen {
         }
         List<String> wrapped = new ArrayList<>();
         for (String paragraph : passage.split("\n", -1)) {
-            if (paragraph.isEmpty()) { wrapped.add(""); continue; }
+            // A blank separator is not worth starting a page with.
+            if (paragraph.isEmpty()) { if (!wrapped.isEmpty() && wrapped.size() % rows != 0) wrapped.add(""); continue; }
+            List<String> para = new ArrayList<>();
             for (var line : font.split(Component.literal(paragraph), size - 32)) {
                 StringBuilder plain = new StringBuilder();
                 line.accept((index, style, codepoint) -> { plain.appendCodePoint(codepoint); return true; });
-                wrapped.add(plain.toString());
+                para.add(plain.toString());
             }
+            // Keep a paragraph on one page when it fits, so a page never opens mid-sentence.
+            int used = wrapped.size() % rows;
+            if (used != 0 && used + para.size() > rows && para.size() <= rows) while (wrapped.size() % rows != 0) wrapped.add("");
+            wrapped.addAll(para);
         }
+        while (!wrapped.isEmpty() && wrapped.get(wrapped.size() - 1).isEmpty()) wrapped.remove(wrapped.size() - 1);
         lines = wrapped;
         page = Math.min(page, Math.max(0, (lines.size() - 1) / rows));
         int visibleRows = Math.max(2, Math.min(rows, lines.size() - page * rows));
