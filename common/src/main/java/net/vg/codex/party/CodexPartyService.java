@@ -98,6 +98,23 @@ public final class CodexPartyService {
         return party != null ? party : playerId;
     }
 
+    /** Who is in the player's party (names of online members) and who invited them, for the client's party panel. */
+    public static com.google.gson.JsonObject describe(ServerPlayer player) {
+        MinecraftServer server = player.level().getServer();
+        com.google.gson.JsonObject out = new com.google.gson.JsonObject();
+        com.google.gson.JsonArray names = new com.google.gson.JsonArray();
+        var parties = read(server); UUID party = partyOf(parties, player.getUUID());
+        if (party != null) for (UUID member : parties.get(party)) {
+            ServerPlayer online = server.getPlayerList().getPlayer(member);
+            names.add(online != null ? online.getScoreboardName() : "(offline)");
+        }
+        out.add("members", names);
+        UUID inviter = PENDING_INVITES.get(player.getUUID());
+        ServerPlayer from = inviter == null ? null : server.getPlayerList().getPlayer(inviter);
+        if (from != null) out.addProperty("invite", from.getScoreboardName());
+        return out;
+    }
+
     /** A defensive membership snapshot for optional shared quest cycles. */
     public static Set<UUID> members(MinecraftServer server, UUID playerId) {
         var parties = read(server); UUID party = partyOf(parties, playerId);

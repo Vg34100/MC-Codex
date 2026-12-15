@@ -229,7 +229,11 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
     private long pressedAt;
     private boolean holdSent;
     public Identifier questGesture() { return pressedWidget == null ? null : pressedWidget.node().holder().id(); }
+    /** While the party panel is open, any quest's info carries the party, so keep the open tab's root watched. */
+    public Identifier partyWatch() { return partyPanelOpen && selectedViewTab != null ? selectedViewTab.getRootNode().holder().id() : null; }
+    private String partyShown = "";
     @Override public void tick() {
+        if (partyPanelOpen && !ClientQuests.party().toString().equals(partyShown)) this.init(this.width, this.height);
         if (pressedWidget != null && !holdSent && CodexClientSettings.holdAccept && System.nanoTime() - pressedAt >= 700_000_000L) {
             var info = ClientQuests.info(pressedWidget.node().holder().id());
             if (ClientQuests.canAccept(info)) { ClientQuests.action(pressedWidget.node().holder().id(), "accept", ""); holdSent = true; }
@@ -306,6 +310,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
     private Button partyLeaveButton;
     private Button partyCloseButton;
     private final List<Button> partyInviteButtons = new ArrayList<>();
+    private int partyInviteTop;
 
     // The sidebar lists quest content. Dedicated dialogs own all entry editing and drafts.
     private final Map<String, JsonObject> criteriaEntries = new LinkedHashMap<>();
@@ -977,18 +982,27 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         }
         int left = iconPickerLeft();
         int top = iconPickerTop();
-        partyAcceptButton = addWidget(Button.builder(Component.literal("Accept pending invite"), b -> sendPartyCommand("codex party accept"))
-                .bounds(left + 10, top + 34, ICON_PICKER_WIDTH - 20, 18).build());
+        partyShown = ClientQuests.party().toString();
+        List<String> members = ClientQuests.partyMembers();
+        String invite = ClientQuests.party().has("invite") ? ClientQuests.party().get("invite").getAsString() : null;
+        int y = top + 46 + Math.max(1, members.size()) * 11 + 6;
+        partyAcceptButton = addWidget(Button.builder(Component.literal(invite == null ? "Accept invite" : "Join " + invite + "'s party"), b -> sendPartyCommand("codex party accept"))
+                .bounds(left + 10, y, ICON_PICKER_WIDTH - 20, 18).build());
+        partyAcceptButton.visible = invite != null;
+        if (invite != null) y += 22;
         partyLeaveButton = addWidget(Button.builder(Component.literal("Leave party"), b -> sendPartyCommand("codex party leave"))
-                .bounds(left + 10, top + 56, ICON_PICKER_WIDTH - 20, 18).build());
+                .bounds(left + 10, y, ICON_PICKER_WIDTH - 20, 18).build());
+        partyLeaveButton.visible = !members.isEmpty();
+        if (!members.isEmpty()) y += 22;
+        partyInviteTop = y;
         partyInviteButtons.clear();
         if (this.minecraft.getConnection() != null && this.minecraft.player != null) {
             int index = 0;
             for (var info : this.minecraft.getConnection().getListedOnlinePlayers()) {
                 String name = info.getProfile().name();
-                if (name.equals(this.minecraft.player.getGameProfile().name()) || index >= 7) continue;
+                if (name.equals(this.minecraft.player.getGameProfile().name()) || members.contains(name) || y + 14 + index * 18 + 16 > top + ICON_PICKER_HEIGHT - 30) continue;
                 Button button = addWidget(Button.builder(Component.literal("Invite " + name), b -> sendPartyCommand("codex party invite " + name))
-                        .bounds(left + 10, top + 82 + index * 18, ICON_PICKER_WIDTH - 20, 16).build());
+                        .bounds(left + 10, y + 14 + index * 18, ICON_PICKER_WIDTH - 20, 16).build());
                 partyInviteButtons.add(button);
                 index++;
             }
@@ -1013,9 +1027,15 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         extractor.verticalLine(left, top, top + ICON_PICKER_HEIGHT - 1, 0xFF000000);
         extractor.verticalLine(left + ICON_PICKER_WIDTH - 1, top, top + ICON_PICKER_HEIGHT - 1, 0xFF000000);
         extractor.text(this.font, "Party", left + 10, top + ICON_TITLE_Y, 0xFFFFFFFF, false);
-        extractor.text(this.font, "Invite an online player, or accept an invite.", left + 10, top + 20, 0xFFAAAAAA, false);
-        partyAcceptButton.extractRenderState(extractor, mouseX, mouseY, partialTick);
-        partyLeaveButton.extractRenderState(extractor, mouseX, mouseY, partialTick);
+        List<String> members = ClientQuests.partyMembers();
+        extractor.text(this.font, members.isEmpty() ? "You're not in a party." : "Shared quests count for everyone here.", left + 10, top + 20, 0xFFAAAAAA, false);
+        extractor.text(this.font, "Members", left + 10, top + 34, 0xFFE4C76A, false);
+        if (members.isEmpty()) extractor.text(this.font, "Just you", left + 14, top + 46, 0xFFDDDDDD, false);
+        for (int i = 0; i < members.size(); i++) extractor.text(this.font, "• " + members.get(i), left + 14, top + 46 + i * 11, 0xFFDDDDDD, false);
+        if (!partyInviteButtons.isEmpty()) extractor.text(this.font, "Invite", left + 10, partyInviteTop + 2, 0xFFE4C76A, false);
+        else extractor.text(this.font, "No one else online to invite.", left + 10, partyInviteTop + 2, 0xFF888888, false);
+        if (partyAcceptButton.visible) partyAcceptButton.extractRenderState(extractor, mouseX, mouseY, partialTick);
+        if (partyLeaveButton.visible) partyLeaveButton.extractRenderState(extractor, mouseX, mouseY, partialTick);
         for (Button button : partyInviteButtons) button.extractRenderState(extractor, mouseX, mouseY, partialTick);
         partyCloseButton.extractRenderState(extractor, mouseX, mouseY, partialTick);
     }

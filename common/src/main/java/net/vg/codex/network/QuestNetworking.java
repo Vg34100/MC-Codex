@@ -130,6 +130,7 @@ public final class QuestNetworking {
     }
     public static void send(ServerPlayer player, Identifier id) { send(player, id, QuestRuntime.info(player, id)); }
     private static void send(ServerPlayer player, Identifier id, JsonObject info) {
+        info.add("party", net.vg.codex.party.CodexPartyService.describe(player));
         String json = info.toString();
         if (json.length() <= 65536) NetworkManager.sendToPlayer(player, new QuestInfoPayload(id, json));
         else failure(player, id, "This quest is too large to display. Ask its author to shorten it.");

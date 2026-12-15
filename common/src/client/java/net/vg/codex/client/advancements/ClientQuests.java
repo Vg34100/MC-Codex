@@ -79,10 +79,19 @@ public final class ClientQuests {
 
     private ClientQuests() { }
     public static JsonObject info(Identifier id) { connected(); return INFO.getOrDefault(id, new JsonObject()); }
+    private static JsonObject party = new JsonObject();
+    /** The player's party as the server last described it: "members" (names) and an optional pending "invite". */
+    public static JsonObject party() { return party; }
+    public static List<String> partyMembers() {
+        List<String> names = new ArrayList<>();
+        if (party.has("members")) for (var name : party.getAsJsonArray("members")) names.add(name.getAsString());
+        return names;
+    }
     public static void receive(QuestInfoPayload packet) {
         connected();
         if (Minecraft.getInstance().getConnection() == null) return;
         JsonObject incoming = JsonParser.parseString(packet.json()).getAsJsonObject();
+        if (incoming.has("party")) party = incoming.getAsJsonObject("party");
         if (incoming.has("definition")) {
             JsonObject previousResult = RESULTS.get(packet.id());
             if (!incoming.has("result") && previousResult != null && previousResult.has("action") && Set.of("watch", "view").contains(previousResult.get("action").getAsString())) RESULTS.remove(packet.id());
@@ -151,6 +160,7 @@ public final class ClientQuests {
         if (mc.screen instanceof QuestDetailsScreen screen) wanted.add(screen.id);
         if (mc.screen instanceof StoryChoicesScreen screen) wanted.add(screen.id);
         if (mc.screen instanceof CodexAdvancementsScreen screen && screen.questGesture() != null) wanted.add(screen.questGesture());
+        if (mc.screen instanceof CodexAdvancementsScreen screen && screen.partyWatch() != null) wanted.add(screen.partyWatch());
         for (Identifier id : new HashSet<>(WATCHING)) if (!wanted.contains(id)) { action(id, "unwatch", ""); WATCHING.remove(id); READ_AT.remove(id); }
         for (Identifier id : wanted) watch(id);
         if (!CodexClientSettings.hud || CodexClientSettings.pins.isEmpty() || mc.screen != null || mc.options.hideGui) return;

@@ -170,8 +170,12 @@ public final class QuestDetailsScreen extends CodexScreen {
         }
         text.append(said.isEmpty() ? description.getString() : said);
         if (info.has("shared") && info.get("shared").getAsBoolean()) {
-            text.append("\n\n").append(info.has("individual_rewards") && info.get("individual_rewards").getAsBoolean()
-                    ? "Party quest: progress is shared and everyone claims their own reward." : "Party quest: progress and one reward are shared by the party.");
+            // Before a cycle starts the server has no reward mode yet; the quest definition says what it will be.
+            boolean each = info.has("individual_rewards") && info.get("individual_rewards").getAsBoolean()
+                    || !QuestDefinitions.flag(s, "accepted") && q.has("repeat") && q.getAsJsonObject("repeat").has("rewards") && q.getAsJsonObject("repeat").get("rewards").getAsString().equals("each");
+            int party = ClientQuests.partyMembers().size();
+            text.append("\n\n").append(party < 2 ? "Party quest: fine on your own, or invite friends from the Party button to work on it together."
+                    : each ? "Party quest: progress is shared and everyone claims their own reward." : "Party quest: progress and one reward are shared by the party.");
             if (!info.get("eligible").getAsBoolean()) text.append(" You joined after this round started, so you're in from the next one.");
             if (s.has("contributions")) {
                 JsonObject c = s.getAsJsonObject("contributions"); String who = minecraft.player.getUUID().toString();
