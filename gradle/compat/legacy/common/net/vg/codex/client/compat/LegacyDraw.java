@@ -21,6 +21,14 @@ public final class LegacyDraw {
   net.minecraft.client.Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
   //?}
  }
+ /** Player face from the tab list entry: a skin texture on 1.20.1, a PlayerSkin from 1.21. */
+ public static void face(GuiGraphics nativeGraphics,net.minecraft.client.multiplayer.PlayerInfo info,int x,int y,int size){
+  //? if <1.21 {
+  /*net.minecraft.client.gui.components.PlayerFaceRenderer.draw(nativeGraphics,info.getSkinLocation(),x,y,size);
+  *///?} else {
+  net.minecraft.client.gui.components.PlayerFaceRenderer.draw(nativeGraphics,info.getSkin(),x,y,size);
+  //?}
+ }
  public static void blit(GuiGraphics nativeGraphics,Object pipeline,ResourceLocation texture,int x,int y,float u,float v,int w,int h,int tw,int th){nativeGraphics.blit(texture,x,y,u,v,w,h,tw,th);}
  public static void blitSprite(GuiGraphics nativeGraphics,Object pipeline,ResourceLocation sprite,int x,int y,int w,int h){
   //? if <1.21 {

@@ -96,6 +96,7 @@ if (stonecutter.eval(stonecutter.current.version, '<26.1')) {
             replace(receiver+'.nextStratum()', 'net.vg.codex.client.compat.LegacyDraw.nextStratum('+receiver+')')
         }
         replace('extractor.blurBeforeThisStratum()', 'net.vg.codex.client.compat.LegacyDraw.blur(extractor)')
+        replace('net.minecraft.client.gui.components.PlayerFaceExtractor.extractRenderState(extractor, info.getSkin(), ', 'net.vg.codex.client.compat.LegacyDraw.face(extractor, info, ')
     }
 }
 
