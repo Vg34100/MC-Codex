@@ -93,6 +93,28 @@ public final class BundledExamples {
                 LoggerFactory.getLogger(BundledExamples.class).info("Keeping customized {} examples and their dependencies; remove manually after exporting your edits", group);
                 continue;
             }
+            Set<String> shipped = new HashSet<>();
+            for (JsonElement name : manifest.getAsJsonArray(group)) {
+                String relative = name.getAsString();
+                if (!relative.startsWith("codex/")) shipped.add(relative + "#$file");
+                else for (String key : resource(group + "/" + relative).keySet()) shipped.add(relative + "#" + key);
+            }
+            // Examples dropped from the mod: remove them too, unless the player edited them.
+            for (String unit : new ArrayList<>(records.keySet())) {
+                if (shipped.contains(unit)) continue;
+                JsonObject record = records.getAsJsonObject(unit);
+                if (!record.get("owned").getAsBoolean() || !record.get("active").getAsBoolean()) continue;
+                int split = unit.indexOf('#'); String relative = unit.substring(0, split), key = unit.substring(split + 1);
+                boolean entries = relative.startsWith("codex/");
+                Path file = pack.resolve(ResourceFormats.relative(relative)).toAbsolutePath().normalize();
+                if (!file.startsWith(pack.toAbsolutePath().normalize())) continue;
+                if (!documents.containsKey(file)) { JsonObject current = read(file); documents.put(file, current); before.put(file, current.deepCopy()); }
+                JsonObject current = documents.get(file);
+                JsonElement actual = entries ? current.get(key) : (current.size() == 0) ? null : current;
+                if (actual != null && !actual.equals(record.get("baseline"))) continue;
+                if (entries) current.remove(key); else current.asMap().clear();
+                records.remove(unit);
+            }
             for (JsonElement name : manifest.getAsJsonArray(group)) {
                 String relative = name.getAsString();
                 Path file = pack.resolve(ResourceFormats.relative(relative)).toAbsolutePath().normalize();
