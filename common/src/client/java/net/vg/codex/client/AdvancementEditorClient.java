@@ -168,8 +168,11 @@ public final class AdvancementEditorClient {
             if (connection == null) {
                 return CompoundEventResult.pass();
             }
-            return CompoundEventResult.interruptTrue(
-                    new CodexAdvancementsScreen(connection.getAdvancements(), minecraft.screen));
+            // Cancel the vanilla screen and open ours instead. Replacing it through the event makes
+            // Architectury call removed() on the never-initialised vanilla screen, which crashes on 1.21.1.
+            var parent = minecraft.screen;
+            minecraft.execute(() -> minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), parent)));
+            return CompoundEventResult.interruptFalse(screen);
         });
     }
 }
