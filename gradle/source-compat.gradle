@@ -95,7 +95,7 @@ if (stonecutter.eval(stonecutter.current.version, '<26.1')) {
             replace(receiver+'.blit(RenderPipelines.', 'net.vg.codex.client.compat.LegacyDraw.blit('+receiver+', RenderPipelines.')
             replace(receiver+'.nextStratum()', 'net.vg.codex.client.compat.LegacyDraw.nextStratum('+receiver+')')
         }
-        replace('extractor.blurBeforeThisStratum()', 'net.minecraft.client.Minecraft.getInstance().gameRenderer.processBlurEffect(0)')
+        replace('extractor.blurBeforeThisStratum()', 'net.vg.codex.client.compat.LegacyDraw.blur(extractor)')
     }
 }
 
@@ -196,7 +196,7 @@ if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
         replace('net.minecraft.client.gui.screens.advancements.AdvancementWidgetType', 'net.vg.codex.compat.v120.WidgetType120')
         replace('AdvancementWidgetType', 'WidgetType120')
         replace('Checkbox.builder(', 'net.vg.codex.client.compat.LegacyWidgets.checkbox(')
-        replace('net.minecraft.client.Minecraft.getInstance().gameRenderer.processBlurEffect(0)', 'net.vg.codex.client.compat.LegacyDraw.background(extractor)')
+        replace('net.vg.codex.client.compat.LegacyDraw.blur(extractor)', 'net.vg.codex.client.compat.LegacyDraw.background(extractor)')
         replace('getConnection().getAdvancements().getTree()', 'getConnection().getAdvancements().getAdvancements()')
         replace('tree.getTree()', 'tree.getAdvancements()')
         replace('.node().parent()', '.node().getParent()')
