@@ -1,0 +1,27 @@
+{
+  "directory_names": [
+    ".claude",
+    ".codex",
+    ".agents",
+    "prompts",
+    ".development",
+    ".cursor"
+  ],
+  "file_names": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".cursorrules",
+    ".aider.conf.yml",
+    ".aider.input.history",
+    ".aider.chat.history.md",
+    "README_TEMPLATE.md",
+    "rename-template.py"
+  ],
+  "paths": [
+    ".github/copilot-instructions.md"
+  ],
+  "path_prefixes": [
+    "docs/development/"
+  ]
+}
