@@ -11,7 +11,20 @@ import java.util.UUID;
 public final class QuestCycles {
     private QuestCycles() { }
     public static boolean shared(JsonObject q) { return QuestDefinitions.repeat(q) && q.getAsJsonObject("repeat").has("scope") && q.getAsJsonObject("repeat").get("scope").getAsString().equals("party"); }
-    public static UUID owner(ServerPlayer p, Identifier id) { return shared(QuestDefinitions.get(id)) ? CodexPartyService.progressOwner(p.level().getServer(), p.getUUID()) : p.getUUID(); }
+    private static final ThreadLocal<Boolean> PERSONAL = ThreadLocal.withInitial(() -> false);
+    /** Whose cycle a shared quest reads: the party's, except that a cycle the player finished on their own
+     *  (before joining) stays theirs until they claim it, so joining a party never hides an earned reward. */
+    public static UUID owner(ServerPlayer p, Identifier id) {
+        if (!shared(QuestDefinitions.get(id)) || PERSONAL.get()) return p.getUUID();
+        UUID party = CodexPartyService.progressOwner(p.level().getServer(), p.getUUID());
+        if (party.equals(p.getUUID())) return party;
+        PERSONAL.set(true);
+        try {
+            JsonObject own = QuestRuntime.state(p, id);
+            if (QuestDefinitions.flag(own, "accepted") && QuestDefinitions.flag(own, "completed") && !QuestRuntime.allClaimed(p, id)) return p.getUUID();
+        } finally { PERSONAL.set(false); }
+        return party;
+    }
     /** Reward policy is fixed when a cycle starts; edits apply to the next cycle. */
     public static boolean individual(ServerPlayer p, Identifier id) {
         if(!shared(QuestDefinitions.get(id)))return false;
