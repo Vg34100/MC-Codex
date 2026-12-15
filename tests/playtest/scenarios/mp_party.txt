@@ -1,0 +1,148 @@
+# Codex 2-player server test
+connect 127.0.0.1:$PORT
+wait 60
+gui 2
+hud on
+chat clear
+toasts clear
+sync joined
+only Alex run gamemode survival @a
+only Alex run time set noon
+only Alex run tp Sam Alex
+wait 20
+only Alex run give Alex minecraft:cobblestone 16
+only Alex run give Sam minecraft:cobblestone 16
+only Alex run give Alex minecraft:stick 8
+only Alex run give Sam minecraft:stick 8
+wait 20
+screen close
+sync gave
+screenshot m01_joined
+# --- A: on separate teams (no party). Alex works on the camp delivery alone ---
+only Alex tap key.advancements
+only Alex wait 30
+only Alex client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+only Alex wait 15
+only Alex client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+only Alex wait 15
+only Alex client net.vg.codex.playtest.CodexHooks#buttons
+only Alex screenshot m02_solo_card
+only Alex client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+wait 20
+only Alex client net.vg.codex.playtest.CodexHooks#clickIf Submit Items
+wait 25
+only Alex screenshot m03_solo_submitted
+screen close
+sync solo_done
+only Sam tap key.advancements
+only Sam wait 30
+only Sam client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+only Sam wait 15
+only Sam client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+only Sam wait 15
+only Sam client net.vg.codex.playtest.CodexHooks#buttons
+only Sam screenshot m04_other_player_card
+screen close
+sync solo_seen
+# --- B: same team. Alex invites Sam into a party ---
+only Alex run codex party invite Sam
+wait 30
+sync invited
+only Sam screenshot m05_invite_chat
+only Sam run codex party accept
+wait 30
+sync in_party
+only Sam tap key.advancements
+wait 30
+only Sam client net.vg.codex.playtest.CodexHooks#clickPrefix Party
+wait 40
+only Sam client net.vg.codex.playtest.CodexHooks#buttons
+only Sam screenshot m06_party_panel
+screen close
+sync party_seen
+tap key.advancements
+wait 30
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot m07_party_card
+screen close
+sync party_cards
+only Alex tap key.advancements
+wait 30
+only Alex client net.vg.codex.playtest.CodexHooks#clickPrefix Rewards
+wait 15
+only Alex screenshot m07b_alex_rewards
+screen close
+sync rewards_seen
+tap key.advancements
+wait 30
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/everyone|A Share for Everyone|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot m08_everyone_card
+only Alex client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+wait 25
+sync everyone_accepted
+client net.vg.codex.playtest.CodexHooks#buttons
+only Sam client net.vg.codex.playtest.CodexHooks#clickIf Submit Items
+wait 25
+sync sam_gave
+only Alex client net.vg.codex.playtest.CodexHooks#clickIf Submit Items
+wait 25
+sync alex_gave
+wait 10
+client net.vg.codex.playtest.CodexHooks#buttons
+only Alex screenshot m09_everyone_after_both_gave_alex
+only Sam screenshot m09_everyone_after_both_gave_sam
+screen close
+sync gave_all
+tap key.advancements
+wait 30
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/everyone|A Share for Everyone|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot m10_everyone_card_ready
+only Alex client net.vg.codex.playtest.CodexHooks#clickIf Claim Rewards
+wait 25
+sync alex_claimed
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot m11_after_alex_claim
+only Sam client net.vg.codex.playtest.CodexHooks#clickIf Claim Rewards
+wait 25
+sync sam_claimed
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot m12_after_sam_claim
+screen close
+sync claimed
+
+screen inventory
+wait 15
+screenshot m13_inventory
+screen close
+# --- C: Sam leaves the party ---
+only Sam run codex party leave
+wait 30
+sync left
+tap key.advancements
+wait 30
+client net.vg.codex.playtest.CodexHooks#clickPrefix Party
+wait 40
+screenshot m15_party_panel_after_leave
+screen close
+tap key.advancements
+wait 30
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot m14_after_leave
+screen close
+quit
