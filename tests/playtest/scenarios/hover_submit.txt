@@ -1,0 +1,41 @@
+# hover a quest and hand items in from its tooltip
+world flat
+wait 120
+run time set noon
+run gamemode survival
+gui 3
+hud on
+chat clear
+toasts clear
+tap key.advancements
+wait 30
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/supply|Camp Supplies|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 8
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+wait 20
+screen close
+wait 5
+run give @s minecraft:oak_log 3
+run give @s minecraft:cobblestone 8
+wait 10
+toasts clear
+tap key.advancements
+wait 30
+client net.vg.codex.playtest.CodexHooks#hover codex_demo:camp_chronicle/supply
+wait 10
+screenshot h01_hover
+client net.vg.codex.playtest.CodexHooks#clickTooltipItem
+wait 25
+screenshot h02_after_first_click
+client net.vg.codex.playtest.CodexHooks#clickTooltipItem
+wait 25
+screenshot h03_after_second_click
+screen close
+screen inventory
+wait 10
+screenshot h04_inventory
+quit

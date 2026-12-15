@@ -62,7 +62,7 @@ public final class QuestFeedback {
             JsonObject info = ClientQuests.info(id);
             lines.add(flag(info, "ready") ? (flag(info, "all_claimed") ? "Delivery complete" : "Delivery complete · rewards ready") : ClientQuests.summary(info) + " delivered");
         } else lines.add(success ? switch (action) {
-            case "accept" -> "Accepted · objectives active"; case "claim" -> "Rewards claimed";
+            case "accept" -> "Accepted"; case "claim" -> "Rewards claimed";
             case "choice" -> "Story branch selected"; case "mailbox" -> "Stored rewards collected";
             default -> result.get("message").getAsString();
         } : result.get("message").getAsString());

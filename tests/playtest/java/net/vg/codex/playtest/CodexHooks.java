@@ -156,4 +156,70 @@ public final class CodexHooks {
         for (var c : Playtest.screen(mc).children()) if (c instanceof AbstractButton b) sb.append(b.getMessage().getString()).append(" | ");
         return sb.append("]").toString();
     }
+
+    private static Object field(Object target, String name) throws Exception {
+        for (Class<?> c = target.getClass(); c != null; c = c.getSuperclass()) {
+            try { var f = c.getDeclaredField(name); f.setAccessible(true); return f.get(target); } catch (NoSuchFieldException ignored) { }
+        }
+        throw new NoSuchFieldException(name);
+    }
+
+    private static Object call(Object target, String name, Object... args) throws Exception {
+        for (Class<?> c = target.getClass(); c != null; c = c.getSuperclass())
+            for (Method m : c.getDeclaredMethods()) if (m.getName().equals(name) && m.getParameterCount() == args.length) { m.setAccessible(true); return m.invoke(target, args); }
+        throw new NoSuchMethodException(name);
+    }
+
+    /** Screen position of a quest's icon in the open book: {x, y} in GUI pixels. */
+    private static int[] questAt(Screen screen, String quest) throws Exception {
+        Object tab = field(screen, "selectedViewTab");
+        Object widget = call(tab, "findById", id(quest));
+        if (widget == null) throw new IllegalStateException("quest not on the open tab: " + quest);
+        int left = (int) call(screen, "windowLeft"), top = (int) call(screen, "windowTop");
+        float zoom = (float) field(screen, "zoom");
+        int x = (int) call(tab, "widgetScreenX", widget, left + 9, zoom), y = (int) call(tab, "widgetScreenY", widget, top + 18, zoom);
+        return new int[] {x, y};
+    }
+
+    private static void moveMouse(Minecraft mc, double guiX, double guiY) throws Exception {
+        double scale = mc.getWindow().getGuiScale();
+        Object mouse = mc.mouseHandler;
+        for (String[] f : new String[][] {{"xpos", "" + guiX * scale}, {"ypos", "" + guiY * scale}}) {
+            var field = mouse.getClass().getDeclaredField(f[0]); field.setAccessible(true); field.setDouble(mouse, Double.parseDouble(f[1]));
+        }
+    }
+
+    /** Points the mouse at a quest in the open book so its tooltip shows: args = quest id. */
+    public static void hover(Minecraft mc, String args) throws Exception {
+        int[] at = questAt(Playtest.screen(mc), args.trim());
+        moveMouse(mc, at[0] + 16, at[1] + 13);
+        Playtest.note("hovering " + args.trim() + " at " + at[0] + "," + at[1]);
+    }
+
+    /** Clicks the first delivery item shown in the hovered quest's tooltip, like a player handing it in. */
+    public static void clickTooltipItem(Minecraft mc, String args) throws Exception {
+        Screen screen = Playtest.screen(mc);
+        Object widget = field(screen, "lastHoveredWidget");
+        if (widget == null) throw new IllegalStateException("no quest is hovered");
+        int[] at = questAt(screen, call(call(call(widget, "node"), "holder"), "id").toString());
+        int left = (int) call(screen, "windowLeft"), top = (int) call(screen, "windowTop");
+        int bottom = top + 18 + (int) call(screen, "contentHeight");
+        for (int y = at[1] - 200; y < at[1] + 200; y += 2) for (int x = at[0] - 300; x < at[0] + 300; x += 2) {
+            Object hit = call(widget, "submissionAt", mc.font, at[0], at[1], screen.width, bottom, x, y);
+            if (hit == null) continue;
+            Playtest.note("tooltip item at " + x + "," + y + ": " + hit);
+            for (Method m : screen.getClass().getMethods()) {
+                if (!m.getName().equals("mouseClicked")) continue;
+                Class<?>[] p = m.getParameterTypes();
+                if (p.length == 3 && p[0] == double.class) { m.invoke(screen, (double) x, (double) y, 0); return; }
+                if (p.length == 2 && p[1] == boolean.class) {
+                    Class<?> info = Class.forName("net.minecraft.client.input.MouseButtonInfo");
+                    Object event = p[0].getConstructor(double.class, double.class, info).newInstance((double) x, (double) y, info.getConstructor(int.class, int.class).newInstance(0, 0));
+                    m.invoke(screen, event, false); return;
+                }
+            }
+            throw new IllegalStateException("no mouseClicked to call");
+        }
+        throw new IllegalStateException("no delivery item in the hovered tooltip");
+    }
 }

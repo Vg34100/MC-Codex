@@ -124,9 +124,11 @@ public final class ClientQuests {
         List<String> hints = new ArrayList<>();
         if (p.has("reason")) { hints.add(p.get("reason").getAsString()); return hints; }
         if (p.get("can_accept").getAsBoolean()) hints.add(CodexClientSettings.holdAccept ? "● Hold icon to accept" : "● Open to accept this quest");
+        boolean open = !p.get("managed").getAsBoolean() || p.get("accepted").getAsBoolean() && !p.get("ready").getAsBoolean();
+        if (open && !ClientSubmissionTasks.forAdvancement(id).isEmpty()) hints.add("● Click an item to hand it in");
         if (p.get("dialogue").getAsBoolean()) hints.add(p.get("choice_pending").getAsBoolean() ? "● Click to read and choose" : "● Click to read the story");
-        if (p.get("claim_pending").getAsBoolean()) hints.add(p.get("claim_ready").getAsBoolean() ? "● Click a gold reward to claim" : "● Rewards need claiming on completion");
-        if (p.get("repeat").getAsBoolean()) { long wait = p.get("available_in").getAsLong(); hints.add(wait > 0 ? "● Repeatable · next cycle in " + waitText(wait) : "● Repeatable quest"); }
+        if (p.get("claim_pending").getAsBoolean()) hints.add(p.get("claim_ready").getAsBoolean() ? "● Click a gold reward to claim" : "● Rewards to claim when done");
+        if (p.get("repeat").getAsBoolean()) { long wait = p.get("available_in").getAsLong(); if (wait > 0) hints.add("● Again in " + waitText(wait)); }
         return hints;
     }
     public static String waitText(long seconds) {
