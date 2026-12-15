@@ -113,7 +113,7 @@
       "scope": "party"
     },
     "dialogue": {
-      "intro": "Deliver 8 cobblestone. If you're in a party, everyone's deliveries count. You can also do it alone.",
+      "intro": "Deliver 8 cobblestone. If you're in a party, everyone's deliveries count.",
       "progress": "Everyone in your party can deliver to this. There's one reward for the whole party.",
       "complete": "Done. One person claims the reward for the party."
     }
