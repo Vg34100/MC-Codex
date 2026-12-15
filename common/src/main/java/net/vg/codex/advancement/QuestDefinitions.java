@@ -90,6 +90,12 @@ public final class QuestDefinitions {
                 }
             }
         }
+        if (object.has("requires")) {
+            for (JsonElement need : object.getAsJsonArray("requires")) {
+                if (need.isJsonArray()) { if (need.getAsJsonArray().isEmpty()) throw new IllegalArgumentException("Empty quest requirement"); for (JsonElement any : need.getAsJsonArray()) Identifier.parse(any.getAsString()); }
+                else Identifier.parse(need.getAsString());
+            }
+        }
         if (object.has("requires_choice")) {
             JsonObject requirement = object.getAsJsonObject("requires_choice");
             if(!requirement.has("quest")||!requirement.has("choice"))throw new IllegalArgumentException("Select a story and choice for this branch");
