@@ -955,13 +955,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
     }
 
     private void openClaimRewards() {
-        this.minecraft.setScreen(new IdentifierSelectionScreen(this, "Claim a Reward", ClientClaimableRewards.available(), id -> {
-            for (CodexAdvancementTab tab : viewTabs.values()) {
-                CodexAdvancementWidget widget = tab.findById(id);
-                if (widget != null) return widget.display().getTitle();
-            }
-            return Component.literal(id.toString());
-        }, id -> NetworkManager.sendToServer(new ClaimAdvancementRewardPayload(id, -1))));
+        this.minecraft.setScreen(new ClaimRewardsScreen(this));
     }
 
     private void openPartyPanel() {
