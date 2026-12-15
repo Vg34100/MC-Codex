@@ -4,7 +4,7 @@
       "id": "minecraft:writable_book"
     },
     "title": "The Camp Chronicle",
-    "description": "Set up a camp or keep exploring. The supply runs and other jobs are there whenever you want them.",
+    "description": "Set up a camp or keep exploring. The other quests here can be done any time.",
     "show_toast": true,
     "announce_to_chat": false,
     "background": "minecraft:block/stone"

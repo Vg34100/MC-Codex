@@ -13,7 +13,7 @@
     }
   },
   "display": {
-    "description": "Wooden tools don't last long. Mine some stone and grab the cobblestone for a stone pickaxe.",
+    "description": "Mine some stone. You need the cobblestone for stone tools.",
     "icon": {
       "id": "minecraft:wooden_pickaxe"
     },

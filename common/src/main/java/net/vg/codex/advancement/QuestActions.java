@@ -24,7 +24,7 @@ public final class QuestActions {
                 success = count > 0;
                 consumed.forEach((item, amount) -> items.addProperty(item.toString(), amount));
                 message = success ? "Delivered " + count + " item(s). These were removed from your inventory." : unavailable(p, id, q, state,
-                    QuestRuntime.ready(p, id) ? "This delivery is already complete." : "Nothing to hand in.");
+                    QuestRuntime.ready(p, id) ? "This delivery is already complete." : "No matching items in your inventory.");
             }
             case "claim" -> {
                 int count = QuestTransactions.claim(p, id, reward); success = count > 0;
@@ -36,7 +36,7 @@ public final class QuestActions {
                 message = success ? "Your story choice has been saved. See the new chapter below." : state.has("choice") ? "You have already chosen a chapter. Your saved outcome is shown below." : "This story choice is not available yet.";
             }
             case "mailbox" -> {
-                success = QuestJournal.collect(p); message = success ? "Stored rewards collected." : "Make some room in your inventory first.";
+                success = QuestJournal.collect(p); message = success ? "Stored rewards collected." : "Your inventory is full.";
             }
             default -> throw new IllegalArgumentException("Unknown quest action");
         }
@@ -47,7 +47,7 @@ public final class QuestActions {
         if (!QuestCycles.eligible(p, id, s)) return "You joined after this party cycle began. Join the next cycle.";
         if (!QuestRuntime.unlocked(p, q)) return "Choose the required story chapter first.";
         if (QuestDefinitions.managedLocal(q) && !QuestDefinitions.flag(s, "accepted")) return "Accept the quest first.";
-        if (s.has("next_available") && s.get("next_available").getAsLong() > System.currentTimeMillis()) return "Not available again yet.";
+        if (s.has("next_available") && s.get("next_available").getAsLong() > System.currentTimeMillis()) return "Not available yet.";
         return fallback;
     }
 }

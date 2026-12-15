@@ -5,7 +5,7 @@
       "id": "minecraft:compass"
     },
     "title": "A Way Back",
-    "description": "Get a compass. It points towards world spawn, not your bed.",
+    "description": "Get a compass. It points to world spawn, not your bed.",
     "show_toast": true,
     "announce_to_chat": false
   },

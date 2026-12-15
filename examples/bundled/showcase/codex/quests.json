@@ -1,26 +1,26 @@
 {
   "codex_demo:camp_chronicle/root": {
     "dialogue": {
-      "intro": "You could set up a camp, or take some food and keep exploring.\n\nIf you're staying, start with a crafting table, somewhere to put your stuff, and a few torches. It doesn't need to be a whole base yet.\n\nIf you'd rather keep moving, find a forest and see what's around. You can figure out where to settle later.\n\nPick whichever you feel like doing first.",
-      "complete": "You could set up a camp, or take some food and keep exploring.\n\nIf you're staying, start with a crafting table, somewhere to put your stuff, and a few torches. It doesn't need to be a whole base yet.\n\nIf you'd rather keep moving, find a forest and see what's around. You can figure out where to settle later.\n\nPick whichever you feel like doing first.",
+      "intro": "Pick how you want to start.\n\nSet up camp: make a crafting table, a chest and a few torches.\n\nKeep exploring: take some food and find a forest.\n\nYou can only pick one.",
+      "complete": "Pick how you want to start.\n\nSet up camp: make a crafting table, a chest and a few torches.\n\nKeep exploring: take some food and find a forest.\n\nYou can only pick one.",
       "choices": [
         {
           "id": "campkeeper",
           "label": "Set up camp",
-          "text": "Alright, camp it is. Start with a crafting table and sort the rest out as you go.",
+          "text": "Camp it is. Start with a crafting table.",
           "next_quest": "codex_demo:camp_chronicle/builder"
         },
         {
           "id": "wanderer",
           "label": "Keep exploring",
-          "text": "Fair enough. Grab some food and head out. Find a forest to get started.",
+          "text": "Take some food and find a forest.",
           "next_quest": "codex_demo:camp_chronicle/wanderer"
         }
       ],
       "speaker": "Field Notes",
       "speaker_icon": "minecraft:book",
       "animate": true,
-      "progress": "You could set up a camp, or take some food and keep exploring.\n\nIf you're staying, start with a crafting table, somewhere to put your stuff, and a few torches. It doesn't need to be a whole base yet.\n\nIf you'd rather keep moving, find a forest and see what's around. You can figure out where to settle later.\n\nPick whichever you feel like doing first."
+      "progress": "Pick how you want to start.\n\nSet up camp: make a crafting table, a chest and a few torches.\n\nKeep exploring: take some food and find a forest.\n\nYou can only pick one."
     },
     "quest_tab": true
   },
@@ -31,9 +31,9 @@
       "cooldown_seconds": 30
     },
     "dialogue": {
-      "intro": "The camp could use a few more supplies. Bring over 4 oak logs and 8 cobblestone when you've got them.",
-      "progress": "Bring what you've got. Half a load still helps.",
-      "complete": "That'll do for now. The food and satchel are yours. Come back later if you've got more.",
+      "intro": "Bring 4 oak logs and 8 cobblestone for the camp.",
+      "progress": "You can hand them in a few at a time.",
+      "complete": "Done. Take the food and the Camp Satchel. You can do this again in 30 seconds.",
       "speaker": "Field Notes",
       "speaker_icon": "minecraft:chest",
       "animate": true
@@ -46,9 +46,9 @@
       "cooldown_seconds": 15
     },
     "dialogue": {
-      "intro": "Stretch your legs before heading out. Five jumps.",
-      "progress": "Keep going. Five is enough.",
-      "complete": "Alright, take the torches and get going."
+      "intro": "Accept, then jump five times.",
+      "progress": "Five jumps. Only the ones after accepting count.",
+      "complete": "Done. Take the torches."
     }
   },
   "codex_demo:camp_chronicle/builder": {
@@ -58,12 +58,12 @@
       "choice": "campkeeper"
     },
     "dialogue": {
-      "intro": "First thing: a crafting table. Make one, or pick one up if you've already got one nearby.",
-      "complete": "Good. Take the supplies and find a spot for the rest of the camp.",
+      "intro": "Make a crafting table, or pick one up.",
+      "complete": "Done. Take the supplies.",
       "speaker": "Field Notes",
       "speaker_icon": "minecraft:crafting_table",
       "animate": true,
-      "progress": "Still need that crafting table."
+      "progress": "Get a crafting table into your inventory."
     },
     "celebration": {
       "enabled": true,
@@ -78,12 +78,12 @@
       "choice": "wanderer"
     },
     "dialogue": {
-      "intro": "Heading out? Find a forest and have a look around.",
-      "complete": "Nice spot. Take what you need.",
+      "intro": "Find a forest.",
+      "complete": "Done. Claim your reward.",
       "speaker": "Field Notes",
       "speaker_icon": "minecraft:compass",
       "animate": true,
-      "progress": "Any plain forest will do. Birch and dark forests don't count."
+      "progress": "It has to be a normal Forest biome. Birch and dark forests don't count."
     },
     "celebration": {
       "enabled": true,
@@ -99,9 +99,9 @@
       "scope": "personal"
     },
     "dialogue": {
-      "intro": "Got a couple of spare sticks? Deliver two and take some food for the day.",
-      "progress": "Two sticks, whenever you're ready.",
-      "complete": "That's today's done. Same again tomorrow."
+      "intro": "Deliver 2 sticks for some food. Resets every day.",
+      "progress": "Deliver 2 sticks.",
+      "complete": "Done for today. Resets at 00:00 UTC."
     }
   },
   "codex_demo:camp_chronicle/communal": {
@@ -113,9 +113,9 @@
       "scope": "party"
     },
     "dialogue": {
-      "intro": "The camp needs 8 cobblestone. Split the work with your party, or do it yourself.",
-      "progress": "Anyone in your party can chip in.",
-      "complete": "That's the stone. One of you takes the supplies, so share them out."
+      "intro": "Deliver 8 cobblestone. If you're in a party, everyone's deliveries count. You can also do it alone.",
+      "progress": "Everyone in your party can deliver to this. There's one reward for the whole party.",
+      "complete": "Done. One person claims the reward for the party."
     }
   },
   "codex_demo:camp_chronicle/timber": {
@@ -129,9 +129,9 @@
       "choice": "campkeeper"
     },
     "dialogue": {
-      "intro": "Bring 4 logs of any kind, plus an oak log named Camp Timber. Use an anvil to name that one.",
-      "progress": "Don't forget the one named Camp Timber. It doesn't count toward the four.",
-      "complete": "That's all of it. Grab your supplies."
+      "intro": "Deliver 4 logs of any kind and 1 oak log named Camp Timber. Name it with an anvil.",
+      "progress": "The named log doesn't count toward the 4 logs.",
+      "complete": "Done. Claim your reward."
     }
   },
   "codex_demo:camp_chronicle/everyone": {
@@ -143,20 +143,20 @@
       "cooldown_seconds": 15
     },
     "dialogue": {
-      "intro": "Bring 4 sticks between you. Everyone in the party gets their own apple.",
-      "complete": "Done. Make sure everyone takes their apple before you start another.",
-      "progress": "Anyone can chip in. Everyone gets an apple at the end."
+      "intro": "Deliver 4 sticks as a party. Everyone in the party when you accept gets an apple.",
+      "complete": "Done. Everyone claims their own apple before you start the next one.",
+      "progress": "Everyone's sticks count. Each player claims their own apple."
     }
   },
   "codex_demo:camp_chronicle/letters": {
     "dialogue": {
-      "intro": "Got something to write home about?",
-      "complete": "Got something to write home about?",
+      "intro": "Write a letter home. The camp and trip letters unlock after those quests.",
+      "complete": "Write a letter home.",
       "choices": [
         {
           "id": "camp_report",
           "label": "Write about the camp",
-          "text": "Got a start on the camp. Still plenty to build, but at least there's somewhere to keep my stuff.",
+          "text": "Got the camp started. Not much yet, but there's somewhere to keep my stuff.",
           "when": [
             [
               {
@@ -176,7 +176,7 @@
         {
           "id": "road_report",
           "label": "Write about the trip",
-          "text": "Found a forest and had a look around. Might stay a while, or head back once my bags are full.",
+          "text": "Found a forest and looked around. Might stay a while.",
           "when": [
             [
               {
@@ -194,13 +194,13 @@
           ]
         }
       ],
-      "progress": "Write about whatever you've been up to."
+      "progress": "Pick what to write about."
     }
   },
   "codex_demo:camp_chronicle/heading": {
     "dialogue": {
-      "intro": "Make or find a compass. It points back to spawn if you get lost.",
-      "complete": "Keep it on you. It points to spawn, not your bed.",
+      "intro": "Make or find a compass. It points to world spawn.",
+      "complete": "Done. Remember it points to spawn, not your bed.",
       "progress": "Get a compass into your inventory."
     },
     "celebration": {

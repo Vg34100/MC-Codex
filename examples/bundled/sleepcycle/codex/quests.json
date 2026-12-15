@@ -1,23 +1,23 @@
 {
   "sleepcycle:root": {
     "dialogue": {
-      "intro": "Take a bed if you're going on a longer trip. You'll want somewhere safe to sleep.",
-      "progress": "Keep an eye on how tired you're getting.",
-      "complete": "A decent rest helps. Get your food and gear sorted before heading out again."
+      "intro": "Bring a bed on long trips.",
+      "progress": "Watch how tired you're getting.",
+      "complete": "Done."
     }
   },
   "sleepcycle:tired": {
     "dialogue": {
-      "intro": "Getting tired? Probably worth finding somewhere safe to sleep.",
-      "progress": "Find a safe spot and get some rest.",
-      "complete": "Time for a break. The rest can wait."
+      "intro": "You're getting tired. Find somewhere safe to sleep.",
+      "progress": "Find somewhere safe and sleep.",
+      "complete": "Done. Sleep when you can."
     }
   },
   "sleepcycle:well_rested": {
     "dialogue": {
-      "intro": "Get a full rest before heading out if you can.",
+      "intro": "Get a full night's sleep before heading out.",
       "progress": "Sleep somewhere safe.",
-      "complete": "That's better. Ready when you are."
+      "complete": "Fully rested."
     }
   }
 }
