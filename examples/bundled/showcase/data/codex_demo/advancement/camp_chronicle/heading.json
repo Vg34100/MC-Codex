@@ -1,5 +1,4 @@
 {
-  "parent": "codex_demo:camp_chronicle/root",
   "display": {
     "icon": {
       "id": "minecraft:compass"
@@ -21,9 +20,5 @@
       }
     }
   },
-  "requirements": [
-    [
-      "compass"
-    ]
-  ]
+  "parent": "codex_demo:camp_chronicle/iron"
 }

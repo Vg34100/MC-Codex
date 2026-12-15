@@ -4,7 +4,7 @@
       "id": "minecraft:oak_sapling"
     },
     "title": "Keep Exploring",
-    "description": "Find a regular forest biome. Bring some food and see what's around.",
+    "description": "Find a Forest biome.",
     "show_toast": true,
     "announce_to_chat": false
   },

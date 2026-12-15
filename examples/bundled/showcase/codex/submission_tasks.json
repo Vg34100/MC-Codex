@@ -2,27 +2,11 @@
   "codex_demo:camp_chronicle/supply#deliver": {
     "items": [
       {
-        "id": "minecraft:oak_log",
-        "count": 4
+        "id": "minecraft:cobblestone",
+        "count": 16
       },
       {
-        "id": "minecraft:cobblestone",
-        "count": 8
-      }
-    ]
-  },
-  "codex_demo:camp_chronicle/daily#deliver": {
-    "items": [
-      {
-        "id": "minecraft:stick",
-        "count": 2
-      }
-    ]
-  },
-  "codex_demo:camp_chronicle/communal#deliver": {
-    "items": [
-      {
-        "id": "minecraft:cobblestone",
+        "tag": "minecraft:logs",
         "count": 8
       }
     ]
@@ -42,11 +26,27 @@
       }
     ]
   },
+  "codex_demo:camp_chronicle/communal#deliver": {
+    "items": [
+      {
+        "id": "minecraft:cobblestone",
+        "count": 32
+      }
+    ]
+  },
+  "codex_demo:camp_chronicle/daily#deliver": {
+    "items": [
+      {
+        "id": "minecraft:wheat",
+        "count": 6
+      }
+    ]
+  },
   "codex_demo:camp_chronicle/everyone#deliver": {
     "items": [
       {
-        "id": "minecraft:stick",
-        "count": 4
+        "id": "minecraft:wheat",
+        "count": 12
       }
     ]
   }

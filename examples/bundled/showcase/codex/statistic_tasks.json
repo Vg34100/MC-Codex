@@ -1,6 +1,10 @@
 {
-  "codex_demo:camp_chronicle/trail#jump_five_times": {
-    "id": "custom|minecraft:jump",
+  "codex_demo:camp_chronicle/stone#mine_stone": {
+    "id": "mined|minecraft:stone",
+    "target": 16
+  },
+  "codex_demo:camp_chronicle/night_watch#zombies": {
+    "id": "killed|minecraft:zombie",
     "target": 5
   }
 }

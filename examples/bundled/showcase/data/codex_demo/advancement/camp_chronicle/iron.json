@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ingot"
+    },
+    "title": "First Iron",
+    "description": "Get 3 iron ingots.",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "ingots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_ingot",
+            "count": {
+              "min": 3
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "codex_demo:camp_chronicle/stone"
+}

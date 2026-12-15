@@ -1,11 +1,10 @@
 {
-  "parent": "codex_demo:camp_chronicle/root",
   "display": {
     "icon": {
-      "id": "minecraft:campfire"
+      "id": "minecraft:cobblestone"
     },
     "title": "For Everyone at Camp",
-    "description": "Deliver 8 cobblestone, alone or with your party. One reward for the whole party.",
+    "description": "Deliver 32 cobblestone, alone or with your party. One reward for the whole party.",
     "show_toast": true,
     "announce_to_chat": false
   },
@@ -13,5 +12,6 @@
     "deliver": {
       "trigger": "minecraft:impossible"
     }
-  }
+  },
+  "parent": "codex_demo:camp_chronicle/stone"
 }

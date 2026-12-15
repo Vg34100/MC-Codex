@@ -1,11 +1,10 @@
 {
-  "parent": "codex_demo:camp_chronicle/builder",
   "display": {
     "icon": {
       "id": "minecraft:oak_log"
     },
     "title": "Marked Timber",
-    "description": "Deliver 4 logs of any kind, plus a separate oak log named Camp Timber. Use an anvil to name it.",
+    "description": "Deliver 4 logs and 1 oak log named Camp Timber. Name it with an anvil.",
     "show_toast": true,
     "announce_to_chat": false
   },
@@ -14,9 +13,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "requirements": [
-    [
-      "deliver"
-    ]
-  ]
+  "parent": "codex_demo:camp_chronicle/supply"
 }

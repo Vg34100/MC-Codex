@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:stone_pickaxe"
+    },
+    "title": "Stone Tools",
+    "description": "Mine 16 stone. Only stone mined after accepting counts.",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "mine_stone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "codex_demo:camp_chronicle/builder"
+}
