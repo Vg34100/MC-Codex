@@ -3,7 +3,7 @@
     "dialogue": {
       "intro": "Grab some wood and make a crafting table. Food and a few tools are probably a good idea after that.",
       "progress": "Make a crafting table from wooden planks.",
-      "complete": "Crafting table sorted. Time for some tools."
+      "complete": "Good. Now some tools."
     }
   },
   "minecraft:story/upgrade_tools": {
@@ -59,7 +59,7 @@
     "dialogue": {
       "intro": "Get an obsidian portal built, then light it. Bring food, spare blocks and a flint and steel.",
       "progress": "Step through a Nether portal.",
-      "complete": "Worth writing down where the portal is before you wander off."
+      "complete": "Write down where the portal is before you wander off."
     }
   },
   "minecraft:story/shiny_gear": {

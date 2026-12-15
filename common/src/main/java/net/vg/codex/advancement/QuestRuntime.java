@@ -211,7 +211,7 @@ public final class QuestRuntime {
         out.addProperty("choice_pending", choicePending);
         out.addProperty("choice", s.has("choice")); out.addProperty("available_in", wait);
         if (!unlocked) out.addProperty("reason", excluded ? "Unavailable: you chose the other story branch." : "Choose this story branch first.");
-        else if (!eligible) out.addProperty("reason", "Join the next party cycle to participate.");
+        else if (!eligible) out.addProperty("reason", "You joined partway through. You're in from the next round.");
         return out;
     }
     public static JsonObject info(ServerPlayer p, Identifier id) {

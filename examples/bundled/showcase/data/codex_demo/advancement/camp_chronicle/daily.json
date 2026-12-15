@@ -5,7 +5,7 @@
       "id": "minecraft:stick"
     },
     "title": "A Little Kindling",
-    "description": "Deliver 2 sticks for some food. You can do this again after 00:00 UTC. Unfinished deliveries and unclaimed rewards stay available.",
+    "description": "Deliver 2 sticks for some food. Resets every day at 00:00 UTC.",
     "show_toast": true,
     "announce_to_chat": false
   },

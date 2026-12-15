@@ -4,7 +4,7 @@
       "id": "minecraft:leather_boots"
     },
     "title": "Stretch Your Legs",
-    "description": "Accept, then jump five times. Claim your reward and wait 15 seconds if you want to do it again.",
+    "description": "Accept, then jump five times. Repeatable every 15 seconds.",
     "show_toast": true,
     "announce_to_chat": false
   },

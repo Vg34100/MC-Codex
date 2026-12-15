@@ -3,7 +3,7 @@
     "dialogue": {
       "intro": "Grab some wood and make a crafting table. Food and a few tools are probably a good idea after that.",
       "progress": "Make a crafting table from wooden planks.",
-      "complete": "Crafting table sorted. Time for some tools."
+      "complete": "Good. Now some tools."
     }
   },
   "minecraft:story/upgrade_tools": {
@@ -17,7 +17,7 @@
     "dialogue": {
       "intro": "Get an obsidian portal built, then light it. Bring food, spare blocks and a flint and steel.",
       "progress": "Step through a Nether portal.",
-      "complete": "Worth writing down where the portal is before you wander off."
+      "complete": "Write down where the portal is before you wander off."
     }
   },
   "minecraft:husbandry/plant_seed": {
@@ -37,7 +37,7 @@
   "minecraft:story/smelt_iron": {
     "dialogue": {
       "intro": "Put some raw iron in a furnace and let it smelt. An iron pickaxe and a bucket are both useful early on.",
-      "complete": "There we go. Save up a few more ingots for a pickaxe or a bucket.",
+      "complete": "Nice. A few more and you've got a pickaxe or a bucket.",
       "progress": "Smelt raw iron in a furnace and take the ingot out."
     }
   }
