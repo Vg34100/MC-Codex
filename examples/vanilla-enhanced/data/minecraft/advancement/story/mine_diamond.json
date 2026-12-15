@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:story/iron_tools",
+  "criteria": {
+    "diamond": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Keep an eye out while you're mining. Bring an iron pickaxe or better so you can actually collect the diamonds.",
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": "Found Diamonds"
+  },
+  "requirements": [
+    [
+      "diamond"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:story/enter_the_nether",
+  "criteria": {
+    "cured_zombie": {
+      "trigger": "minecraft:cured_zombie_villager"
+    }
+  },
+  "display": {
+    "description": "Found a zombie villager? Get it somewhere safe, give it Weakness, then use a golden apple.",
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": "Help a Villager"
+  },
+  "requirements": [
+    [
+      "cured_zombie"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

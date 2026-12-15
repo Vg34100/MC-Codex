@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:story/form_obsidian",
+  "criteria": {
+    "entered_nether": {
+      "conditions": {
+        "to": "minecraft:the_nether"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": "Get an obsidian portal built, then light it. Bring food, spare blocks and a flint and steel.",
+    "icon": {
+      "id": "minecraft:flint_and_steel"
+    },
+    "title": "Into the Nether"
+  },
+  "requirements": [
+    [
+      "entered_nether"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

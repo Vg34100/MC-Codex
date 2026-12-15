@@ -1,0 +1,22 @@
+{
+  "parent": "codex_demo:camp_chronicle/communal",
+  "display": {
+    "icon": {
+      "id": "minecraft:apple"
+    },
+    "title": "A Share for Everyone",
+    "description": "Deliver 4 sticks between you. Each party member gets an apple. Leaving the party gives up an unclaimed share.",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "deliver": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "deliver"
+    ]
+  ]
+}

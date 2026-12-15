@@ -1,0 +1,256 @@
+// Fixed mapped-symbol changes only. Lifecycle differences remain in canonical Java guards.
+stonecutter.replacements.string(stonecutter.eval(stonecutter.current.version, '>=26.2')) {
+    replace('net.minecraft.advancements.criterion.ItemPredicate', 'net.minecraft.advancements.predicates.ItemPredicate')
+    replace('net.minecraft.advancements.CriteriaTriggers', 'net.minecraft.advancements.triggers.CriteriaTriggers')
+    ['minecraft','mc','Minecraft.getInstance()'].each { receiver ->
+        replace(receiver+'.screen', receiver+'.gui.screen()')
+        replace(receiver+'.setScreen(', receiver+'.gui.setScreen(')
+    }
+    replace('mc.options.hideGui', 'mc.gui.hud.isHidden()')
+    replace('@Mixin(Gui.class)', '@Mixin(net.minecraft.client.gui.Hud.class)')
+}
+
+stonecutter.replacements.string(stonecutter.eval(stonecutter.current.version, '>=26.3')) {
+    replace('getConnection().getAdvancements().getTree()', 'getConnection().getAdvancements().tree()')
+    replace('tree.getTree()', 'tree.tree()')
+    ['display','currentDisplay','sourceDisplay','old','display().get()','display().orElseThrow()','display()'].each { receiver ->
+        ['getTitle':'title','getDescription':'description','getIcon':'icon','getBackground':'background','getType':'type','shouldShowToast':'showToast','shouldAnnounceChat':'announceToChat','isHidden':'hidden'].each { before, after ->
+            replace(receiver+'.'+before+'()',receiver+'.'+after+'()')
+        }
+    }
+    replace('progress.serializeToNetwork(buf)', 'AdvancementProgress.STREAM_CODEC.encode(buf, progress)')
+    replace('AdvancementProgress::fromNetwork', 'buf -> AdvancementProgress.STREAM_CODEC.decode(buf)')
+    replace('requirements.write(buf)', 'AdvancementRequirements.STREAM_CODEC.encode(buf, requirements)')
+    replace('AdvancementRequirements::new', 'buf -> AdvancementRequirements.STREAM_CODEC.decode(buf)')
+    replace('packet.getRemoved()', 'packet.removed()')
+    replace('packet.getProgress()', 'packet.progress()')
+}
+
+// Legacy rules are registered only on legacy nodes: no reverse replacement on modern code.
+if (stonecutter.eval(stonecutter.current.version, '<26.1')) {
+    stonecutter.replacements.string(true) {
+        replace('ResourceLocationSelectionScreen', 'IdentifierSelectionScreen')
+        replace('.setId(KEY)', '/* Registered through the native registry. */')
+        replace('.getInventory().getSelectedSlot()', '.getInventory().selected')
+        replace('Commands.hasPermission(', 'net.vg.codex.compat.LegacyPermissions.required(')
+        replace('Commands.LEVEL_GAMEMASTERS.check(this.minecraft.player.permissions())', 'this.minecraft.player.hasPermissions(Commands.LEVEL_GAMEMASTERS)')
+        replace('.listElementIds()', '.listElements().map(net.minecraft.core.Holder.Reference::key)')
+        replace('recipe.id().identifier()', 'recipe.id()')
+        replace('recipe.assemble(input)', 'recipe.assemble(input,server.registryAccess())')
+        replace('r.assemble(in)', 'r.assemble(in,server.registryAccess())')
+        replace('.getInventory().setSelectedSlot(0)', '.getInventory().selected = 0')
+        replace('.nameAndId()', '.getGameProfile()')
+        replace('.identifier()', '.location()')
+        ['display','display()','display().get()'].each { receiver -> replace(receiver+'.getIcon().create()',receiver+'.getIcon().copy()') }
+        replace('.getProfile().name()', '.getProfile().getName()')
+        replace('.getGameProfile().name()', '.getGameProfile().getName()')
+        replace('CycleButton.builder(', 'net.vg.codex.client.compat.LegacyWidgets.cycle(')
+        replace('MultiLineEditBox.builder()', 'net.vg.codex.client.compat.LegacyWidgets.multiline()')
+        replace('minecraft.resizeGui()', 'minecraft.resizeDisplay()')
+        replace('getTags().map(tag -> tag.key().location())', 'getTagNames().map(net.minecraft.tags.TagKey::location)')
+        ['BIOME','STRUCTURE'].each { registry ->
+            replace('registryAccess().lookupOrThrow(Registries.'+registry+').keySet()', 'registryAccess().lookupOrThrow(Registries.'+registry+').listElements().map(holder -> holder.key().location()).collect(java.util.stream.Collectors.toSet())')
+        }
+        replace('ComponentUtils.mergeStyles(display.getDescription(), frameStyle)', 'ComponentUtils.mergeStyles(display.getDescription().copy(), frameStyle)')
+        replace('net.minecraft.advancements.criterion.ItemPredicate', 'net.minecraft.advancements.critereon.ItemPredicate')
+        replace('import net.minecraft.server.packs.metadata.pack.PackFormat;', '/* Legacy packs use their native integer format. */')
+        replace('import net.minecraft.world.item.ItemStackTemplate;', '/* Legacy display icons are ItemStacks. */')
+        replace('new ItemStackTemplate(', 'new ItemStack(')
+        replace('LevelResource.PLAYER_DATA_DIR.id()', 'LevelResource.PLAYER_DATA_DIR.getId()')
+        replace('player.getAdvancements().flushDirty(player, true)', 'player.getAdvancements().flushDirty(player)')
+        replace('p.level().getOverworldClockTime()', 'p.level().getDayTime()')
+        replace('BuiltInRegistries.ITEM.listTagIds()', 'BuiltInRegistries.ITEM.getTagNames()')
+        replace('BuiltInRegistries.ITEM.get(tag)', 'BuiltInRegistries.ITEM.getTag(tag)')
+        replace('BuiltInRegistries.ITEM.getValue(', 'BuiltInRegistries.ITEM.get(')
+        ['ITEM','BLOCK','ENTITY_TYPE','CUSTOM_STAT','SOUND_EVENT'].each { registry ->
+            replace('BuiltInRegistries.'+registry+'.getValue(', 'BuiltInRegistries.'+registry+'.get(')
+            replace('BuiltInRegistries.'+registry+'.get(id).orElseThrow().value()', 'java.util.Objects.requireNonNull(BuiltInRegistries.'+registry+'.get(id))')
+        }
+        replace('BuiltInRegistries.ITEM.get(TagKey.create(', 'BuiltInRegistries.ITEM.getTag(TagKey.create(')
+        replace('new net.minecraft.world.level.storage.loot.LootParams.Builder(player.level())', 'new net.minecraft.world.level.storage.loot.LootParams.Builder(player.serverLevel())')
+        replace('net.minecraft.world.level.storage.ValueInput', 'net.minecraft.nbt.CompoundTag')
+        replace('net.minecraft.world.level.storage.ValueOutput', 'net.minecraft.nbt.CompoundTag')
+        replace('ValueInput input', 'net.minecraft.nbt.CompoundTag input')
+        replace('ValueOutput output', 'net.minecraft.nbt.CompoundTag output')
+        replace('.getStringOr("codex_transaction", "")', '.getString("codex_transaction")')
+        replace('.getStringOr("codex_pool", "")', '.getString("codex_pool")')
+        replace('import net.minecraft.client.input.InputWithModifiers;', '/* Legacy button input is dispatched by its native widget. */')
+        replace('net.minecraft.client.input.MouseButtonEvent', 'net.vg.codex.client.compat.MouseButtonEvent')
+        replace('net.minecraft.client.input.KeyEvent', 'net.vg.codex.client.compat.KeyEvent')
+        replace('onPress(InputWithModifiers input)', 'onPress()')
+        replace('extractRenderState', 'render')
+        replace('extractContents', 'renderWidget')
+        replace('net.minecraft.client.renderer.RenderPipelines', 'net.vg.codex.client.compat.RenderPipelines')
+        ['g','graphics','extractor'].each { receiver ->
+            replace(receiver+'.text(', receiver+'.drawString(')
+            replace(receiver+'.centeredText(', receiver+'.drawCenteredString(')
+            replace(receiver+'.fakeItem(', receiver+'.renderFakeItem(')
+            replace(receiver+'.itemDecorations(', receiver+'.renderItemDecorations(')
+            replace(receiver+'.horizontalLine(', receiver+'.hLine(')
+            replace(receiver+'.verticalLine(', receiver+'.vLine(')
+            replace(receiver+'.setComponentTooltipForNextFrame(', receiver+'.renderComponentTooltip(')
+            replace(receiver+'.setTooltipForNextFrame(', receiver+'.renderTooltip(')
+            replace(receiver+'.pose()', 'net.vg.codex.client.compat.LegacyDraw.pose('+receiver+')')
+            replace(receiver+'.blitSprite(', 'net.vg.codex.client.compat.LegacyDraw.blitSprite('+receiver+', ')
+            replace(receiver+'.blit(RenderPipelines.', 'net.vg.codex.client.compat.LegacyDraw.blit('+receiver+', RenderPipelines.')
+            replace(receiver+'.nextStratum()', 'net.vg.codex.client.compat.LegacyDraw.nextStratum('+receiver+')')
+        }
+        replace('extractor.blurBeforeThisStratum()', 'net.vg.codex.client.compat.LegacyDraw.blur(extractor)')
+    }
+}
+
+if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+    stonecutter.replacements.string(true) {
+        replace('net.minecraft.network.RegistryFriendlyByteBuf', 'net.minecraft.network.FriendlyByteBuf')
+        replace('RegistryFriendlyByteBuf', 'FriendlyByteBuf')
+        replace('net.minecraft.network.codec.StreamCodec', 'net.vg.codex.compat.v120.StreamCodec')
+        replace('net.minecraft.network.codec.ByteBufCodecs', 'net.vg.codex.compat.v120.ByteBufCodecs')
+        replace('net.minecraft.network.codec.*', 'net.vg.codex.compat.v120.*')
+        replace('net.minecraft.network.protocol.common.custom.CustomPacketPayload', 'net.vg.codex.compat.v120.CustomPacketPayload')
+        replace('import dev.architectury.networking.NetworkManager;', 'import net.vg.codex.compat.v120.NetworkManager;')
+        replace('ResourceLocation.STREAM_CODEC', 'net.vg.codex.compat.v120.ByteBufCodecs.ID')
+        replace('Identifier.STREAM_CODEC', 'net.vg.codex.compat.v120.ByteBufCodecs.ID')
+        replace('ResourceLocation.parse(', 'new ResourceLocation(')
+        replace('ResourceLocation.fromNamespaceAndPath(', 'new ResourceLocation(')
+        replace('ResourceLocation.withDefaultNamespace(', 'new ResourceLocation(')
+        replace('.getOrThrow()', '.getOrThrow(false, message -> {})')
+    }
+}
+
+if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+    stonecutter.replacements.string(true) {
+        replace('Identifier.parse(', 'new ResourceLocation(')
+        replace('Identifier.fromNamespaceAndPath(', 'new ResourceLocation(')
+        replace('Identifier.withDefaultNamespace(', 'new ResourceLocation(')
+        replace('ByteBufCodecs.list()', 'ByteBufCodecs.list(65536)')
+        replace('net.minecraft.advancements.AdvancementNode', 'net.minecraft.advancements.Advancement')
+        replace('net.minecraft.advancements.AdvancementHolder', 'net.minecraft.advancements.Advancement')
+        replace('AdvancementNode', 'Advancement')
+        replace('AdvancementHolder', 'Advancement')
+        replace('AdvancementTree', 'AdvancementList')
+        replace('AdvancementType', 'FrameType')
+        replace('net.minecraft.advancements.AdvancementRequirements', 'net.vg.codex.compat.v120.Requirements120')
+        replace('AdvancementRequirements', 'Requirements120')
+        replace('Advancement.CODEC', 'net.vg.codex.compat.v120.LegacyAdvancements.CODEC')
+        replace('DisplayInfo.CODEC', 'net.vg.codex.compat.v120.LegacyAdvancements.DISPLAY_CODEC')
+        replace('new Advancement(parent, display, AdvancementRewards.EMPTY,', 'net.vg.codex.compat.v120.LegacyAdvancements.preview(parent, display, AdvancementRewards.EMPTY,')
+        replace('new AdvancementHolder(e.getKey(), dummy)', 'net.vg.codex.compat.v120.LegacyAdvancements.withId(e.getKey(), dummy)')
+        replace('new AdvancementHolder(id, readOne(file, registries))', 'net.vg.codex.compat.v120.LegacyAdvancements.withId(id, readOne(file, registries))')
+        replace('new Advancement(e.getKey(), dummy)', 'net.vg.codex.compat.v120.LegacyAdvancements.withId(e.getKey(), dummy)')
+        replace('new Advancement(id, readOne(file, registries))', 'net.vg.codex.compat.v120.LegacyAdvancements.withId(id, readOne(file, registries))')
+        replace('tree.addAll(holders)', 'net.vg.codex.compat.v120.LegacyAdvancements.addAll(tree, holders)')
+        replace('tree.roots()', 'tree.getRoots()')
+        replace('node.holder().id()', 'node.getId()')
+        replace('.holder().id()', '.getId()')
+        replace('.holder()', '/* Native 1.20 advancement already holds its definition. */')
+        ['holder','advancement','h','loaded'].each { name ->
+            replace(name+'.value().criteria()', name+'.getCriteria()')
+            replace(name+'.value().requirements()', 'net.vg.codex.compat.v120.LegacyAdvancements.view('+name+').requirements()')
+            replace(name+'.value().display()', 'java.util.Optional.ofNullable('+name+'.getDisplay())')
+            if(name!='h') replace(name+'.value()', name)
+            replace(name+'.id()', name+'.getId()')
+        }
+        ['node','root','rootNode'].each { name -> replace(name+'.advancement()', 'net.vg.codex.compat.v120.LegacyAdvancements.view('+name+')') }
+        ['node','rootNode','parentNode','ancestor','root','parent'].each { name ->
+            replace(name+'.parent()',name+'.getParent()')
+            replace(name+'.children()',name+'.getChildren()')
+        }
+        replace('.getAdvancements().get(', '.getAdvancements().getAdvancement(')
+        replace('.tree().get(', '.getAdvancement(')
+        replace('.getTree()', '.getAdvancements()')
+        replace('entry.progress().update(entry.requirements())', 'entry.requirements().apply(entry.progress())')
+        ['display','old','currentDisplay','sourceDisplay','display()'].each { name -> replace(name+'.getType()', name+'.getFrame()') }
+        replace('display.getBackground().isPresent()', 'display.getBackground()!=null')
+        replace('display.getBackground().get()', 'display.getBackground()')
+    }
+}
+
+if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+    stonecutter.replacements.string(true) {
+        replace('progress.getProgressText()', 'net.vg.codex.compat.v120.LegacyAdvancements.progressText(progress)')
+        replace('ItemStack.OPTIONAL_CODEC', 'ItemStack.CODEC')
+        replace('ItemPredicate.CODEC', 'net.vg.codex.compat.v120.LegacyItems.PREDICATE_CODEC')
+    }
+}
+
+if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+    stonecutter.replacements.string(true) {
+        replace('net.minecraft.advancements.AdvancementTree', 'net.minecraft.advancements.AdvancementList')
+        replace('net.minecraft.advancements.AdvancementType', 'net.minecraft.advancements.FrameType')
+        replace('AdvancementRequirements::new', 'Requirements120::new')
+        replace('SaveAdvancementListPayload', 'SaveAdvancementTreePayload')
+        ['player','p','a','b'].each { name -> replace(name+'.registryAccess()', name+'.level().registryAccess()') }
+        replace('recipe.id()', 'recipe.getId()')
+        replace('ItemStack.isSameItemSameComponents(', 'ItemStack.isSameItemSameTags(')
+        replace('.predicate().test(', '.predicate().matches(')
+        replace('test.test(', 'test.matches(')
+        replace('.predicate.test(', '.predicate.matches(')
+    }
+}
+
+if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+    stonecutter.replacements.string(true) {
+        replace('AdvancementRewards.CODEC', 'net.vg.codex.compat.v120.LegacyAdvancements.REWARDS_CODEC')
+        replace('net.minecraft.network.chat.ComponentSerialization', 'net.vg.codex.compat.v120.LegacyComponents')
+        replace('ComponentSerialization', 'LegacyComponents')
+        replace('net.minecraft.client.gui.screens.advancements.AdvancementWidgetType', 'net.vg.codex.compat.v120.WidgetType120')
+        replace('AdvancementWidgetType', 'WidgetType120')
+        replace('Checkbox.builder(', 'net.vg.codex.client.compat.LegacyWidgets.checkbox(')
+        replace('net.vg.codex.client.compat.LegacyDraw.blur(extractor)', 'net.vg.codex.client.compat.LegacyDraw.background(extractor)')
+        replace('getConnection().getAdvancements().getTree()', 'getConnection().getAdvancements().getAdvancements()')
+        replace('tree.getTree()', 'tree.getAdvancements()')
+        replace('.node().parent()', '.node().getParent()')
+        replace('.getFrame().getSerializedName()', '.getFrame().getName()')
+        replace('NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap())', 'NbtIo.readCompressed(file.toFile())')
+        replace('public Class<? extends net.minecraft.client.gui.screens.Screen> screenClass()', 'public Class<? extends net.minecraft.client.gui.screens.Screen> getScreenClass()')
+        ['guiLeft','guiTop','guiXSize','guiYSize','screenWidth','screenHeight'].each { name -> replace('public int '+name+'()', 'public int get'+name.capitalize()+'()') }
+    }
+}
+
+if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+    stonecutter.replacements.string(true) {
+        replace('holder.advancement()', 'net.vg.codex.compat.v120.LegacyAdvancements.view(holder)')
+        replace('display().getType().getSerializedName()', 'display().getFrame().getName()')
+    }
+}
+
+if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+    stonecutter.replacements.string(true) {
+        replace('net.minecraft.advancements.Advancement.CODEC', 'net.vg.codex.compat.v120.LegacyAdvancements.CODEC')
+        ['shaped','shapeless','cooking'].each { name -> replace('Recipe.CODEC.parse(ops,net.vg.codex.recipe.RecipeFormats.nativeDefinition('+name+'))', 'net.vg.codex.compat.v120.LegacyRecipes.parse(net.vg.codex.recipe.RecipeFormats.nativeDefinition('+name+'))') }
+    }
+}
+
+if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+    stonecutter.replacements.string(true) {
+        ['root','vanilla','hidden','builderHolder','wandererHolder','offlineMilestone','entry','enhancedVanilla'].each { name ->
+            replace(name+'.value().criteria()',name+'.getCriteria()')
+            replace(name+'.value().display()', 'java.util.Optional.ofNullable('+name+'.getDisplay())')
+            replace(name+'.id()',name+'.getId()')
+        }
+        replace('holder.value().parent()', 'net.vg.codex.compat.v120.LegacyAdvancements.view(holder).parent()')
+        replace('holder.parent()', 'net.vg.codex.compat.v120.LegacyAdvancements.view(holder).parent()')
+        replace('packet.getResourceLocation()', 'packet.getIdentifier()')
+    }
+}
+
+// The published Architectury builds do not bind the early26.1 NeoForge event API.
+// Keep this exception at the loader boundary; shared quests/packets remain identical.
+if (project.codexNativeNeoForge) {
+    stonecutter.replacements.string(true) {
+        replace('dev.architectury.networking.NetworkManager', 'net.vg.codex.compat.earlyneoforge.NetworkManager')
+        replace('dev.architectury.platform.Platform', 'net.vg.codex.compat.earlyneoforge.Platform')
+        replace('dev.architectury.utils.Env', 'net.vg.codex.compat.earlyneoforge.Platform.Env')
+        ['LifecycleEvent','PlayerEvent','TickEvent','CommandRegistrationEvent'].each { name ->
+            replace('dev.architectury.event.events.common.'+name, 'net.vg.codex.compat.earlyneoforge.NativeHooks.'+name)
+        }
+        ['ClientGuiEvent','ClientTickEvent'].each { name ->
+            replace('dev.architectury.event.events.client.'+name, 'net.vg.codex.compat.earlyneoforge.NativeClientHooks.'+name)
+        }
+        replace('dev.architectury.event.CompoundEventResult', 'net.vg.codex.compat.earlyneoforge.NativeClientHooks.CompoundEventResult')
+        // Native payload codecs are registered on both physical sides before client setup.
+        replace('Platform.getEnvironment() == Env.SERVER', 'true')
+        replace('Platform.getEnvironment()==Env.SERVER', 'true')
+        replace('items.register(modEventBus);', 'items.register(modEventBus); net.vg.codex.compat.earlyneoforge.NetworkManager.install(modEventBus);')
+    }
+}

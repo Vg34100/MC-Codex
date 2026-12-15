@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:story/smelt_iron",
+  "criteria": {
+    "iron_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Stone tools have their limits. Make an iron pickaxe before you go looking for diamonds.",
+    "icon": {
+      "id": "minecraft:iron_pickaxe"
+    },
+    "title": "An Iron Pick"
+  },
+  "requirements": [
+    [
+      "iron_pickaxe"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

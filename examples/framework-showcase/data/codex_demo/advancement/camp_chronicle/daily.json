@@ -1,0 +1,17 @@
+{
+  "parent": "codex_demo:camp_chronicle/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:stick"
+    },
+    "title": "A Little Kindling",
+    "description": "Deliver 2 sticks for some food. You can do this again after 00:00 UTC. Unfinished deliveries and unclaimed rewards stay available.",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "deliver": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

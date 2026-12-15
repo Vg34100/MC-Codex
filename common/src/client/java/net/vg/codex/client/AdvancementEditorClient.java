@@ -36,11 +36,26 @@ public final class AdvancementEditorClient {
     }
 
     public static void init() {
+        //? if <1.21 {
+        /*dev.architectury.event.events.client.ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> net.vg.codex.compat.v120.NetworkManager.clearClient());
+        *///?}
+        NetworkManager.registerReceiver(NetworkManager.s2c(), net.vg.codex.network.TabSummaryPayload.TYPE, net.vg.codex.network.TabSummaryPayload.STREAM_CODEC,
+                (payload, context) -> context.queue(() -> net.vg.codex.client.advancements.ClientTabSummaries.receive(payload)));
+        NetworkManager.registerReceiver(NetworkManager.s2c(), net.vg.codex.network.RecipeEditorResponse.TYPE, net.vg.codex.network.RecipeEditorResponse.STREAM_CODEC, (payload, context) -> context.queue(() -> {
+            if (Minecraft.getInstance().screen instanceof net.vg.codex.client.advancements.RecipeEditorScreen screen) screen.receive(com.google.gson.JsonParser.parseString(payload.json()).getAsJsonObject());
+        }));
+        NetworkManager.registerReceiver(NetworkManager.s2c(), net.vg.codex.network.QuestPresentationPayload.TYPE, net.vg.codex.network.QuestPresentationPayload.STREAM_CODEC,
+                (payload, context) -> context.queue(() -> net.vg.codex.client.advancements.ClientQuests.receive(payload)));
+        NetworkManager.registerReceiver(NetworkManager.s2c(), net.vg.codex.network.QuestInfoPayload.TYPE, net.vg.codex.network.QuestInfoPayload.STREAM_CODEC,
+                (payload, context) -> context.queue(() -> net.vg.codex.client.advancements.ClientQuests.receive(payload)));
+        NetworkManager.registerReceiver(NetworkManager.s2c(), net.vg.codex.network.TreasureListsPayload.TYPE, net.vg.codex.network.TreasureListsPayload.STREAM_CODEC,
+                (payload, context) -> context.queue(() -> {
+                    net.vg.codex.client.advancements.ClientTreasureLists.set(payload);
+                    if (Minecraft.getInstance().screen instanceof net.vg.codex.client.advancements.TreasureListScreen screen) screen.saved(payload.status());
+                }));
         NetworkManager.registerReceiver(NetworkManager.s2c(), SaveAdvancementResultPayload.TYPE, SaveAdvancementResultPayload.STREAM_CODEC,
                 (payload, context) -> context.queue(() -> {
-                    if (Minecraft.getInstance().screen instanceof CodexAdvancementsScreen screen) {
-                        screen.onSaveConfirmed(payload.saved(), payload.failed());
-                    }
+                    net.vg.codex.client.advancements.ClientEditorRequests.saved(payload);
                 }));
         NetworkManager.registerReceiver(NetworkManager.s2c(), StatisticProgressPayload.TYPE, StatisticProgressPayload.STREAM_CODEC,
                 (payload, context) -> context.queue(() -> ClientStatisticProgress.set(payload.entries())));
@@ -128,6 +143,7 @@ public final class AdvancementEditorClient {
         NetworkManager.registerReceiver(NetworkManager.s2c(), OpenAdvancementEditorPayload.TYPE, OpenAdvancementEditorPayload.STREAM_CODEC,
                 (payload, context) -> context.queue(() -> {
                     Minecraft minecraft = Minecraft.getInstance();
+                    if (net.vg.codex.client.advancements.ClientEditorRequests.snapshot(payload)) return;
                     if (minecraft.screen instanceof CodexAdvancementsScreen screen) {
                         screen.enterEditMode(payload.advancements(), payload.progress());
                     } else {
@@ -152,8 +168,11 @@ public final class AdvancementEditorClient {
             if (connection == null) {
                 return CompoundEventResult.pass();
             }
-            return CompoundEventResult.interruptTrue(
-                    new CodexAdvancementsScreen(connection.getAdvancements(), minecraft.screen));
+            // Cancel the vanilla screen and open ours instead. Replacing it through the event makes
+            // Architectury call removed() on the never-initialised vanilla screen, which crashes on 1.21.1.
+            var parent = minecraft.screen;
+            minecraft.execute(() -> minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), parent)));
+            return CompoundEventResult.interruptFalse(screen);
         });
     }
 }

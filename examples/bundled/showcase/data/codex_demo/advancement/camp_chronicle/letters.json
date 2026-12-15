@@ -1,0 +1,22 @@
+{
+  "parent": "codex_demo:camp_chronicle/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": "Checking In",
+    "description": "Write about the camp or your trip. Replies unlock as you finish the related quests.",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "open_journal": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "open_journal"
+    ]
+  ]
+}

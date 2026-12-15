@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:nether/obtain_blaze_rod",
+  "criteria": {
+    "potion": {
+      "trigger": "minecraft:brewed_potion"
+    }
+  },
+  "display": {
+    "description": "Set up a brewing stand and try making a potion. Fire Resistance is a pretty useful one for Nether trips.",
+    "icon": {
+      "id": "minecraft:potion"
+    },
+    "title": "Brew Something"
+  },
+  "requirements": [
+    [
+      "potion"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

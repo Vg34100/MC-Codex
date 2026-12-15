@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": "The Camp Chronicle",
+    "description": "Set up a camp or keep exploring. Pick a starting point, then try the supply runs and other jobs when you feel like it.",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "background": "minecraft:block/stone"
+  },
+  "criteria": {
+    "arrive": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

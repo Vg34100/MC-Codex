@@ -1,0 +1,149 @@
+{
+  "minecraft:story/root": {
+    "dialogue": {
+      "intro": "Grab some wood and make a crafting table. Food and a few tools are probably a good idea after that.",
+      "progress": "Make a crafting table from wooden planks.",
+      "complete": "Crafting table sorted. Time for some tools."
+    }
+  },
+  "minecraft:story/upgrade_tools": {
+    "dialogue": {
+      "intro": "You'll need a stone pickaxe before you can mine iron. Might as well make one now.",
+      "progress": "Craft a stone pickaxe with cobblestone and sticks.",
+      "complete": "That should last a bit longer than the wooden one."
+    }
+  },
+  "minecraft:story/iron_tools": {
+    "dialogue": {
+      "intro": "Stone tools have their limits. Make an iron pickaxe before you go looking for diamonds.",
+      "progress": "Craft an iron pickaxe.",
+      "complete": "Ready for diamonds. Just watch what you're standing on when you mine them."
+    }
+  },
+  "minecraft:story/obtain_armor": {
+    "dialogue": {
+      "intro": "If you're heading into caves, bring some armor. Iron will do the job.",
+      "progress": "Make or find a piece of iron armor.",
+      "complete": "A bit more room for mistakes. Still worth bringing a shield."
+    }
+  },
+  "minecraft:story/lava_bucket": {
+    "dialogue": {
+      "intro": "Lava works as furnace fuel, and a bucket of it might come in handy for a portal too.",
+      "progress": "Fill a bucket with lava.",
+      "complete": "Keep that away from anything wooden."
+    }
+  },
+  "minecraft:story/deflect_arrow": {
+    "dialogue": {
+      "intro": "Skeletons get a lot less annoying once you've got a shield. Try blocking an arrow.",
+      "progress": "Raise your shield to block an arrow.",
+      "complete": "Much better than taking it in the face."
+    }
+  },
+  "minecraft:story/form_obsidian": {
+    "dialogue": {
+      "intro": "Water over a lava source makes obsidian. You'll need a diamond pickaxe to collect it.",
+      "progress": "Collect a block of obsidian.",
+      "complete": "Hang onto it. You'll need more for a portal, or a couple of blocks for an enchanting table."
+    }
+  },
+  "minecraft:story/mine_diamond": {
+    "dialogue": {
+      "intro": "Keep an eye out while you're mining. Bring an iron pickaxe or better so you can actually collect the diamonds.",
+      "progress": "Mine diamond ore and collect a diamond.",
+      "complete": "Check around the ore for lava before you mine the rest."
+    }
+  },
+  "minecraft:story/enter_the_nether": {
+    "dialogue": {
+      "intro": "Get an obsidian portal built, then light it. Bring food, spare blocks and a flint and steel.",
+      "progress": "Step through a Nether portal.",
+      "complete": "Worth writing down where the portal is before you wander off."
+    }
+  },
+  "minecraft:story/shiny_gear": {
+    "dialogue": {
+      "intro": "If you've got enough diamonds left over, some better armor would help.",
+      "progress": "Make or find a piece of diamond armor.",
+      "complete": "A decent upgrade. Enchanting it would make it even better."
+    }
+  },
+  "minecraft:story/enchant_item": {
+    "dialogue": {
+      "intro": "Got an enchanting table set up? Try it on a tool or a piece of armor. You'll need some lapis and levels.",
+      "progress": "Enchant an item at an enchanting table.",
+      "complete": "Check what you got before you start spending the rest of your levels."
+    }
+  },
+  "minecraft:story/cure_zombie_villager": {
+    "dialogue": {
+      "intro": "Found a zombie villager? Get it somewhere safe, give it Weakness, then use a golden apple.",
+      "progress": "Cure a zombie villager.",
+      "complete": "That worked. Keep them somewhere safe while you figure out what to build for them."
+    }
+  },
+  "minecraft:story/follow_ender_eye": {
+    "dialogue": {
+      "intro": "Throw an Eye of Ender and follow where it goes. Bring a few spares; they don't always survive the trip.",
+      "progress": "Follow Eyes of Ender to a stronghold.",
+      "complete": "Have a look around. You can get supplies sorted before using the portal."
+    }
+  },
+  "minecraft:story/enter_the_end": {
+    "dialogue": {
+      "intro": "Get your food, gear and blocks sorted before you jump through the portal.",
+      "progress": "Enter the End through a stronghold portal.",
+      "complete": "Check your footing first. Then deal with the dragon."
+    }
+  },
+  "minecraft:nether/root": {
+    "dialogue": {
+      "intro": "Bring food and some spare blocks. Leave yourself a way to find the portal again.",
+      "progress": "Enter the Nether.",
+      "complete": "Have a look around, but keep track of how you're getting back."
+    }
+  },
+  "minecraft:nether/find_fortress": {
+    "dialogue": {
+      "intro": "You'll need to look around the Nether for a fortress. Bring enough blocks to get across the awkward bits.",
+      "progress": "Find a Nether fortress.",
+      "complete": "Bring back some blaze rods and nether wart while you're here."
+    }
+  },
+  "minecraft:nether/obtain_blaze_rod": {
+    "dialogue": {
+      "intro": "Find some blazes in a fortress. Leave yourself somewhere to hide between shots.",
+      "progress": "Defeat a blaze and collect a blaze rod.",
+      "complete": "Save a rod for a brewing stand. You'll want blaze powder for brewing and Eyes of Ender too."
+    }
+  },
+  "minecraft:nether/brew_potion": {
+    "dialogue": {
+      "intro": "Set up a brewing stand and try making a potion. Fire Resistance is a pretty useful one for Nether trips.",
+      "progress": "Brew a potion in a brewing stand.",
+      "complete": "Take a couple with you. No point leaving them all in a chest."
+    }
+  },
+  "minecraft:end/root": {
+    "dialogue": {
+      "intro": "Get your gear sorted before going through. Bring blocks in case the platform is awkward.",
+      "progress": "Enter the End.",
+      "complete": "Keep an eye on the edge, and try not to stare at the endermen."
+    }
+  },
+  "minecraft:end/kill_dragon": {
+    "dialogue": {
+      "intro": "Take out the Ender Dragon. Food, blocks and a bow will help.",
+      "progress": "Defeat the Ender Dragon.",
+      "complete": "Dragon dealt with. Grab the experience, and take a breather if you need one."
+    }
+  },
+  "minecraft:husbandry/plant_seed": {
+    "dialogue": {
+      "intro": "A small farm saves you having to hunt for food every time you head out. Plant a few seeds near water.",
+      "progress": "Till some soil near water and plant a seed.",
+      "complete": "Let that grow while you're doing something else. Plant more when you've got spare seeds."
+    }
+  }
+}

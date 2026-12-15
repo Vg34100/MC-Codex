@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:story/smelt_iron",
+  "criteria": {
+    "lava_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lava_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Lava works as furnace fuel, and a bucket of it might come in handy for a portal too.",
+    "icon": {
+      "id": "minecraft:lava_bucket"
+    },
+    "title": "A Bucket of Lava"
+  },
+  "requirements": [
+    [
+      "lava_bucket"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

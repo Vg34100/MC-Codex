@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:nether/find_fortress",
+  "criteria": {
+    "blaze_rod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:blaze_rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Find some blazes in a fortress. Leave yourself somewhere to hide between shots.",
+    "icon": {
+      "id": "minecraft:blaze_rod"
+    },
+    "title": "Get a Blaze Rod"
+  },
+  "requirements": [
+    [
+      "blaze_rod"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

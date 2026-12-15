@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:story/mine_diamond",
+  "criteria": {
+    "enchanted_item": {
+      "trigger": "minecraft:enchanted_item"
+    }
+  },
+  "display": {
+    "description": "Got an enchanting table set up? Try it on a tool or a piece of armor. You'll need some lapis and levels.",
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": "Try Enchanting"
+  },
+  "requirements": [
+    [
+      "enchanted_item"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

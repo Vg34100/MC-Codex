@@ -1,0 +1,212 @@
+{
+  "codex_demo:camp_chronicle/root": {
+    "dialogue": {
+      "intro": "You could get a camp sorted, or take some food and keep exploring.\n\nIf you're staying, start with a crafting table, somewhere to put your stuff, and a few torches. It doesn't need to be a whole base yet.\n\nIf you'd rather keep moving, find a forest and see what's around. You can figure out where to settle later.\n\nPick whichever you feel like doing first.",
+      "complete": "You could get a camp sorted, or take some food and keep exploring.\n\nIf you're staying, start with a crafting table, somewhere to put your stuff, and a few torches. It doesn't need to be a whole base yet.\n\nIf you'd rather keep moving, find a forest and see what's around. You can figure out where to settle later.\n\nPick whichever you feel like doing first.",
+      "choices": [
+        {
+          "id": "campkeeper",
+          "label": "Set up camp",
+          "text": "Alright, let's get a camp sorted. Start with a crafting table. You can deal with the rest as you need it.",
+          "next_quest": "codex_demo:camp_chronicle/builder"
+        },
+        {
+          "id": "wanderer",
+          "label": "Keep exploring",
+          "text": "Fair enough. Grab some food and head out. Find a forest to get started.",
+          "next_quest": "codex_demo:camp_chronicle/wanderer"
+        }
+      ],
+      "speaker": "Field Notes",
+      "speaker_icon": "minecraft:book",
+      "animate": true,
+      "progress": "You could get a camp sorted, or take some food and keep exploring.\n\nIf you're staying, start with a crafting table, somewhere to put your stuff, and a few torches. It doesn't need to be a whole base yet.\n\nIf you'd rather keep moving, find a forest and see what's around. You can figure out where to settle later.\n\nPick whichever you feel like doing first."
+    },
+    "quest_tab": true
+  },
+  "codex_demo:camp_chronicle/supply": {
+    "acceptance": true,
+    "repeat": {
+      "enabled": true,
+      "cooldown_seconds": 30
+    },
+    "dialogue": {
+      "intro": "The camp could use a few more supplies. Bring over 4 oak logs and 8 cobblestone when you've got them.",
+      "progress": "Send over what you have. You don't need to deliver it all at once.",
+      "complete": "That's enough for now. Grab your food and satchel. You can do another delivery in a bit.",
+      "speaker": "Field Notes",
+      "speaker_icon": "minecraft:chest",
+      "animate": true
+    }
+  },
+  "codex_demo:camp_chronicle/trail": {
+    "acceptance": true,
+    "repeat": {
+      "enabled": true,
+      "cooldown_seconds": 15
+    },
+    "dialogue": {
+      "intro": "Bit of a warm-up before heading out. Accept this one and jump five times.",
+      "progress": "Five jumps. Only the ones after accepting count.",
+      "complete": "Alright, take the torches and get going."
+    }
+  },
+  "codex_demo:camp_chronicle/builder": {
+    "acceptance": true,
+    "requires_choice": {
+      "quest": "codex_demo:camp_chronicle/root",
+      "choice": "campkeeper"
+    },
+    "dialogue": {
+      "intro": "First thing: a crafting table. Make one, or pick one up if you've already got one nearby.",
+      "complete": "There we go. Take your supplies, then pick a spot for the rest of your camp.",
+      "speaker": "Field Notes",
+      "speaker_icon": "minecraft:crafting_table",
+      "animate": true,
+      "progress": "Get a crafting table into your inventory, then claim your supplies."
+    },
+    "celebration": {
+      "enabled": true,
+      "title": "Camp Started",
+      "sound": "minecraft:ui.toast.challenge_complete"
+    }
+  },
+  "codex_demo:camp_chronicle/wanderer": {
+    "acceptance": true,
+    "requires_choice": {
+      "quest": "codex_demo:camp_chronicle/root",
+      "choice": "wanderer"
+    },
+    "dialogue": {
+      "intro": "Want to keep moving? Accept this one, then find a forest.",
+      "complete": "Found one. Grab what you need, then have a look around.",
+      "speaker": "Field Notes",
+      "speaker_icon": "minecraft:compass",
+      "animate": true,
+      "progress": "Look for a regular forest biome. The other forest types won't count for this one."
+    },
+    "celebration": {
+      "enabled": true,
+      "title": "The road continues",
+      "sound": "minecraft:ui.toast.challenge_complete"
+    }
+  },
+  "codex_demo:camp_chronicle/daily": {
+    "acceptance": true,
+    "repeat": {
+      "enabled": true,
+      "schedule": "daily_utc",
+      "scope": "personal"
+    },
+    "dialogue": {
+      "intro": "Got a couple of spare sticks? Deliver two and take some food for the day.",
+      "progress": "Submit two sticks when you're ready. They'll come out of your inventory.",
+      "complete": "That's today's one done. Grab your food; you can do it again tomorrow."
+    }
+  },
+  "codex_demo:camp_chronicle/communal": {
+    "acceptance": true,
+    "repeat": {
+      "enabled": true,
+      "schedule": "cooldown",
+      "cooldown_seconds": 30,
+      "scope": "party"
+    },
+    "dialogue": {
+      "intro": "The camp needs 8 cobblestone. Bring it together if you're in a party; on your own is fine too.",
+      "progress": "Everyone in the party can chip in. There's one set of rewards to share.",
+      "complete": "Stone delivered. One of you can claim the supplies, then split them however you like."
+    }
+  },
+  "codex_demo:camp_chronicle/timber": {
+    "acceptance": true,
+    "repeat": {
+      "enabled": true,
+      "cooldown_seconds": 15
+    },
+    "requires_choice": {
+      "quest": "codex_demo:camp_chronicle/root",
+      "choice": "campkeeper"
+    },
+    "dialogue": {
+      "intro": "Bring 4 logs of any kind, plus an oak log named Camp Timber. Use an anvil to name that one.",
+      "progress": "The named oak log is a separate part of the delivery. Bring an extra log for it.",
+      "complete": "That's all of it. Grab your supplies."
+    }
+  },
+  "codex_demo:camp_chronicle/everyone": {
+    "acceptance": true,
+    "repeat": {
+      "enabled": true,
+      "scope": "party",
+      "rewards": "each",
+      "cooldown_seconds": 15
+    },
+    "dialogue": {
+      "intro": "Bring 4 sticks between you. Everyone in the party when you accept gets their own apple.",
+      "complete": "Delivery done. Make sure everyone grabs their share before starting another one.",
+      "progress": "You can all contribute to the same delivery. Everyone claims their own reward afterwards."
+    }
+  },
+  "codex_demo:camp_chronicle/letters": {
+    "dialogue": {
+      "intro": "Got something to write home about? Pick a reply below. Locked replies show what you still need to do.",
+      "complete": "Got something to write home about? Pick a reply below.",
+      "choices": [
+        {
+          "id": "camp_report",
+          "label": "Write about the camp",
+          "text": "You've got a start on the camp. There's still plenty to build, but at least there's somewhere to leave your stuff.",
+          "when": [
+            [
+              {
+                "quest": "codex_demo:camp_chronicle/root",
+                "state": "choice",
+                "choice": "campkeeper"
+              }
+            ],
+            [
+              {
+                "quest": "codex_demo:camp_chronicle/timber",
+                "state": "completed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "road_report",
+          "label": "Write about the trip",
+          "text": "Found a forest and had a look around. Might stay a bit longer, or head back once your inventory's full.",
+          "when": [
+            [
+              {
+                "quest": "codex_demo:camp_chronicle/root",
+                "state": "choice",
+                "choice": "wanderer"
+              }
+            ],
+            [
+              {
+                "quest": "codex_demo:camp_chronicle/wanderer",
+                "state": "completed"
+              }
+            ]
+          ]
+        }
+      ],
+      "progress": "Pick whichever reply fits what you've been up to."
+    }
+  },
+  "codex_demo:camp_chronicle/heading": {
+    "dialogue": {
+      "intro": "Make or find a compass. It'll point you towards world spawn, which might help if you've wandered off.",
+      "complete": "Worth keeping on you. Just remember it points to world spawn, not your bed.",
+      "progress": "Get a compass into your inventory."
+    },
+    "celebration": {
+      "enabled": true,
+      "title": "A Way Back",
+      "sound": "minecraft:ui.toast.challenge_complete"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "entered_end": {
+      "conditions": {
+        "to": "minecraft:the_end"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/end",
+    "description": "Get your gear sorted before going through. Bring blocks in case the platform is awkward.",
+    "icon": {
+      "id": "minecraft:end_stone"
+    },
+    "show_toast": false,
+    "title": "The End"
+  },
+  "requirements": [
+    [
+      "entered_end"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

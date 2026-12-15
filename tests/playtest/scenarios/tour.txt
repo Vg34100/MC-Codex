@@ -1,0 +1,72 @@
+# Codex tour: quest book, RPG dialogue and the editor, filmed hidden
+world flat
+wait 120
+run time set noon
+hud off
+gui 3
+client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+wait 40
+screenshot b01_book
+record v01_book 30 2
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/root|The Camp Chronicle|Choose your first chapter.
+wait 2
+client net.vg.codex.playtest.CodexHooks#buttons
+record v02_dialogue_intro 60 1
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+screenshot d01_intro
+client net.vg.codex.playtest.CodexHooks#clickIf Continue
+record v03_dialogue_page2 50 1
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+client net.vg.codex.playtest.CodexHooks#clickIf Continue
+wait 30
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot d02_choices
+client net.vg.codex.playtest.CodexHooks#clickPrefix › Set up camp
+record v04_outcome 50 1
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+screenshot d03_outcome
+client net.vg.codex.playtest.CodexHooks#buttons
+client net.vg.codex.playtest.CodexHooks#clickPrefix Open chapter:
+wait 30
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot d04_chapter
+client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+wait 30
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+screenshot d05_accepted
+screen close
+wait 10
+run codex advancements edit
+wait 60
+client net.vg.codex.playtest.CodexHooks#select codex_demo:camp_chronicle/builder
+wait 20
+screenshot e01_editor
+record v05_editor 20 2
+client net.vg.codex.playtest.CodexHooks#select codex_demo:camp_chronicle/root
+wait 10
+client net.vg.codex.playtest.CodexHooks#click Quest Story & Rules
+wait 20
+screenshot e02_story
+client net.vg.codex.playtest.CodexHooks#click Speaker & Presentation…
+wait 20
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot e03_speaker
+client net.vg.codex.playtest.CodexHooks#clickIf Cancel
+wait 10
+client net.vg.codex.playtest.CodexHooks#buttons
+client net.vg.codex.playtest.CodexHooks#click Choices
+wait 20
+screenshot e04_choices
+client net.vg.codex.playtest.CodexHooks#clickPrefix Set up camp
+wait 20
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot e05_choice_edit
+quit
