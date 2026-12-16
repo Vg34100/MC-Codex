@@ -81,6 +81,8 @@ public final class QuestNetworking {
             failure(p, payload.id(), payload.action(), "Too many quest requests at once. Please retry shortly."); return;
         }
         if (p.level().getServer().getAdvancements().get(payload.id()) == null) {
+            // Pinned or open quests that a pack update removed: background requests stay quiet.
+            if (java.util.Set.of("view", "unview", "watch", "unwatch").contains(payload.action())) return;
             failure(p, payload.id(), payload.action(), "This advancement is no longer available. Return to the advancement tree."); return;
         }
         try {
