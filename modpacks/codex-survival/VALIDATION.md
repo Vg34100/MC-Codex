@@ -1,3 +1,12 @@
+# Moved to 26.3 — December 16, 2026
+
+New Prism instance `CodexSurvival-26.3-Fabric` (**Codex Survival - Playtest (26.3)**), Minecraft 26.3 / Fabric Loader 0.20.1, 22 jars (hashes in `mods.lock.json`). The 26.1.2 instance is untouched.
+
+- 26.3 changed advancement entity conditions (one object, `type` instead of `condition`, `minecraft:entity_type` / `minecraft:location` predicate keys). The old list form made every pack quest fail to load; the generator now writes the new form.
+- Backpacked has no 26.3 build; replaced by Traveler's Backpack.
+- In the 26.3 Fabric dev client with all pack mods (Fabric API 0.169.4): all 8 tabs load with no advancement or recipe errors, every quest shows from the start, and getting a Traveler's Backpack completes "Pack for the Trip". End Remastered logs missing-eye-file errors on the very first launch only (it creates them then).
+- Not done yet: full playthrough, the twelve-eye portal, the custom eye recipes crafted in a table.
+
 # Playtest validation — November3,2026
 
 ## Installed artifact

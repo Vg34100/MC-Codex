@@ -1,10 +1,10 @@
 {
   "display": {
     "icon": {
-      "id": "backpacked:backpack"
+      "id": "travelersbackpack:standard"
     },
     "title": "Pack for the Trip",
-    "description": "Obtain a Backpacked backpack. Its pack recipe uses leather, canvas and bronze; check JEI.",
+    "description": "Make a Traveler's Backpack. It holds a lot, has two fluid tanks, and you can sleep in its sleeping bag. Check JEI for the recipe.",
     "show_toast": true,
     "announce_to_chat": false,
     "frame": "task"
@@ -15,7 +15,7 @@
       "conditions": {
         "items": [
           {
-            "items": "backpacked:backpack",
+            "items": "travelersbackpack:standard",
             "count": {
               "min": 1
             }

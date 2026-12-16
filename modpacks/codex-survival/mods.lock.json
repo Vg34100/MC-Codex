@@ -1,18 +1,18 @@
 {
-  "minecraft": "26.1.2",
+  "minecraft": "26.3",
   "loader": "fabric",
-  "loader_version": "0.19.5",
+  "loader_version": "0.20.1",
   "mods": [
     {
-      "file": "endrem-fabric-26.1-6.2.0.jar",
-      "sha512": "f264089404b27c045acaf6dbe13bae310036ea940ad4c4aa68f8b63c3c0b310ebc9bad0d7a5493ad60ffe28a23355a3b402f261d0baa0696a4b0e25ee541ca4c",
+      "file": "endrem-fabric-26.3-6.2.2.jar",
+      "sha512": "a6f8f57a27f345419cb90b819b77c84f3b37c44507f4adcfaad45509c6b5a7c71cfa864a1fabc706acd96ab462ca1f3aefa3c53019c6040f3bfa147c06b59446",
       "source": "modrinth:ZJTGwAND",
-      "url": "https://cdn.modrinth.com/data/ZJTGwAND/versions/XdJ5l8XO/endrem-fabric-26.1-6.2.0.jar",
-      "version": "6.2.0",
+      "url": "https://cdn.modrinth.com/data/ZJTGwAND/versions/lw9DN2jy/endrem-fabric-26.3-6.2.2.jar",
+      "version": "6.2.2",
       "metadata": {
         "schemaVersion": 1,
         "id": "endrem",
-        "version": "6.2.0",
+        "version": "6.2.2",
         "name": "End Remastered",
         "description": "End Remastered makes your Minecraft experience more challenging by emphasizing the adventurous side of the game. \nExploration is the main focus of End Remastered, and to reach the End and beat the Ender Dragon, you will have to find the 16 custom eyes by exploring vanilla structures and fighting vanilla bosses.",
         "authors": [
@@ -34,12 +34,13 @@
           ]
         },
         "mixins": [
-          "endrem.mixins.json"
+          "endrem.mixins.json",
+          "endrem.fabric.mixins.json"
         ],
         "depends": {
-          "fabricloader": ">=0.19.2",
+          "fabricloader": ">=0.19.5",
           "fabric-api": "*",
-          "minecraft": "~26.1",
+          "minecraft": "~26.3",
           "java": ">=25"
         },
         "suggests": {
@@ -48,16 +49,16 @@
       }
     },
     {
-      "file": "fabric-api-0.155.3+26.1.2.jar",
-      "sha512": "fa0308b42e9cd0dc3ff946f246d199d74547e0c946d7e3c9780a2537155307baf25129f69bd1349273babf879ffb4608b7e4af0740938f9c0f7b371b1c67d6ca",
+      "file": "fabric-api-0.169.4+26.3.jar",
+      "sha512": "a6ac1670aedadd2abd16c50f96f9df762c4ad91755beadebac0e7f7b4fe000ddcb36b166825e10ba1b4049ec2547facc15320d03c7d8303768a7f2cf3af83f6f",
       "source": "modrinth:P7dR8mSH",
-      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/3dM0X6ou/fabric-api-0.155.3%2B26.1.2.jar",
-      "version": "0.155.3+26.1.2",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/wlxCP3za/fabric-api-0.169.4%2B26.3.jar",
+      "version": "0.169.4+26.3",
       "metadata": {
         "schemaVersion": 1,
         "id": "fabric-api",
         "name": "Fabric API",
-        "version": "0.155.3+26.1.2",
+        "version": "0.169.4+26.3",
         "environment": "*",
         "license": "Apache-2.0",
         "icon": "assets/fabric/icon.png",
@@ -71,161 +72,167 @@
           "FabricMC"
         ],
         "depends": {
-          "fabricloader": ">=0.18.4",
+          "fabricloader": ">=0.19.3",
           "java": ">=25",
-          "minecraft": "~26.1-"
+          "minecraft": "~26.3-"
         },
         "description": "Core API module providing key hooks and intercompatibility features.",
         "jars": [
           {
-            "file": "META-INF/jars/fabric-api-base-2.0.3+ece063234c.jar"
+            "file": "META-INF/jars/fabric-advancement-api-v1-1.0.4+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-api-lookup-api-v1-2.0.12+d5a053b64c.jar"
+            "file": "META-INF/jars/fabric-api-base-2.1.1+83db0abb5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-biome-api-v1-18.0.5+2fa62b4e4c.jar"
+            "file": "META-INF/jars/fabric-api-lookup-api-v1-2.0.27+3434d6d95d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-block-api-v1-3.0.2+ec56b6014c.jar"
+            "file": "META-INF/jars/fabric-biome-api-v1-20.2.4+423307765d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-block-getter-api-v2-2.0.6+ec56b6014c.jar"
+            "file": "META-INF/jars/fabric-block-api-v1-3.1.3+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-command-api-v2-3.0.5+e2bdee784c.jar"
+            "file": "META-INF/jars/fabric-block-getter-api-v2-2.0.12+ac417a8a5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-content-registries-v0-11.3.1+af8a297c4c.jar"
+            "file": "META-INF/jars/fabric-command-api-v2-3.1.5+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-convention-tags-v2-4.6.2+4f11f7994c.jar"
+            "file": "META-INF/jars/fabric-content-registries-v0-15.0.11+842b7aa45d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-crash-report-info-v1-1.0.3+9f78a5a84c.jar"
+            "file": "META-INF/jars/fabric-convention-tags-v2-4.10.8+187b64905d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-creative-tab-api-v1-5.0.12+a981f2874c.jar"
+            "file": "META-INF/jars/fabric-crash-report-info-v1-1.0.9+fcdff87f5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-data-attachment-api-v1-2.2.10+44a0bd1d4c.jar"
+            "file": "META-INF/jars/fabric-creative-tab-api-v1-5.0.25+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-data-generation-api-v1-24.3.4+cda368334c.jar"
+            "file": "META-INF/jars/fabric-data-attachment-api-v1-2.2.39+af2d4d095d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-debug-api-v1-1.0.1+c792624d4c.jar"
+            "file": "META-INF/jars/fabric-data-generation-api-v1-27.4.7+187b64905d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-dimensions-v1-5.1.7+ad343a8d4c.jar"
+            "file": "META-INF/jars/fabric-debug-api-v1-1.0.8+5af7744b5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-entity-events-v1-5.0.2+e2bdee784c.jar"
+            "file": "META-INF/jars/fabric-dimensions-v1-5.1.23+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-events-interaction-v0-5.2.3+07b380be4c.jar"
+            "file": "META-INF/jars/fabric-entity-events-v1-6.0.7+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-game-rule-api-v1-4.0.5+d871b99e4c.jar"
+            "file": "META-INF/jars/fabric-events-interaction-v0-5.3.14+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-item-api-v1-14.3.0+6d1aaa724c.jar"
+            "file": "META-INF/jars/fabric-game-rule-api-v1-4.0.13+3434d6d95d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-key-mapping-api-v1-2.0.4+e2bdee784c.jar"
+            "file": "META-INF/jars/fabric-item-api-v1-14.8.4+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-lifecycle-events-v1-4.1.1+df84eb3d4c.jar"
+            "file": "META-INF/jars/fabric-key-mapping-api-v1-2.1.2+eef706a05d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-loot-api-v3-3.0.12+00a1fba64c.jar"
+            "file": "META-INF/jars/fabric-lifecycle-events-v1-4.1.12+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-menu-api-v1-2.0.15+d871b99e4c.jar"
+            "file": "META-INF/jars/fabric-loot-api-v3-4.0.12+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-message-api-v1-7.0.5+dae8ce3e4c.jar"
+            "file": "META-INF/jars/fabric-menu-api-v1-2.0.35+ed66f0a35d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-model-loading-api-v1-8.0.11+c80601bb4c.jar"
+            "file": "META-INF/jars/fabric-message-api-v1-7.1.3+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-networking-api-v1-6.3.2+a217cccf4c.jar"
+            "file": "META-INF/jars/fabric-mod-protocol-api-v1-1.0.3+35b73b605d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-object-builder-api-v1-23.1.1+abb459f14c.jar"
+            "file": "META-INF/jars/fabric-model-loading-api-v1-8.1.4+54bb04825d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-particles-v1-5.0.16+b61fef434c.jar"
+            "file": "META-INF/jars/fabric-networking-api-v1-6.4.5+4db312d15d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-permission-api-v1-1.0.3+5730ecca4c.jar"
+            "file": "META-INF/jars/fabric-object-builder-api-v1-24.1.17+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-recipe-api-v1-9.0.17+be4b75ae4c.jar"
+            "file": "META-INF/jars/fabric-particles-v1-5.0.32+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-registry-sync-v0-7.1.1+2fa62b4e4c.jar"
+            "file": "META-INF/jars/fabric-permission-api-v1-1.0.12+79ffa0b75d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-renderer-api-v1-13.0.8+c80601bb4c.jar"
+            "file": "META-INF/jars/fabric-recipe-api-v1-10.0.16+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-renderer-indigo-8.1.5+1403e82c4c.jar"
+            "file": "META-INF/jars/fabric-registry-sync-v0-8.0.9+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-rendering-fluids-v1-6.0.1+d871b99e4c.jar"
+            "file": "META-INF/jars/fabric-renderer-api-v1-17.0.22+79385d0b5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-rendering-v1-23.3.1+e9207d814c.jar"
+            "file": "META-INF/jars/fabric-renderer-indigo-9.1.30+b9d63e335d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-resource-conditions-api-v1-6.1.0+83dd0ba34c.jar"
+            "file": "META-INF/jars/fabric-rendering-fluids-v1-6.0.9+3434d6d95d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-resource-loader-v0-3.3.17+4fc5413f4c.jar"
+            "file": "META-INF/jars/fabric-rendering-v1-27.3.4+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-resource-loader-v1-2.0.10+7c44c7324c.jar"
+            "file": "META-INF/jars/fabric-resource-conditions-api-v1-6.2.3+fd3b1d565d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-screen-api-v1-5.1.0+981dd9b24c.jar"
+            "file": "META-INF/jars/fabric-resource-loader-v0-3.3.30+4fc5413f5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-serialization-api-v1-2.0.3+11a26f314c.jar"
+            "file": "META-INF/jars/fabric-resource-loader-v1-3.1.3+67333dbc5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-sound-api-v1-2.0.4+11a26f314c.jar"
+            "file": "META-INF/jars/fabric-screen-api-v1-5.2.7+12f409e25d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-tag-api-v1-2.1.1+371cf5db4c.jar"
+            "file": "META-INF/jars/fabric-serialization-api-v1-2.0.10+bb0d41e65d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-transfer-api-v1-8.0.6+357ea7334c.jar"
+            "file": "META-INF/jars/fabric-sound-api-v1-2.0.9+3434d6d95d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-transitive-access-wideners-v1-8.1.3+3ff549fb4c.jar"
+            "file": "META-INF/jars/fabric-tag-api-v1-2.1.14+fcdff87f5d.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-transfer-api-v1-8.0.30+c8357e785d.jar"
+          },
+          {
+            "file": "META-INF/jars/fabric-transitive-access-wideners-v1-8.1.19+e2f63d3e5d.jar"
           }
         ]
       }
     },
     {
-      "file": "FarmersDelight-26.1-3.6.30+refabricated.jar",
-      "sha512": "9d1143a53c8950b8ea57119c2d9d88a9a19089ef5a24869d4fcdba5275fb9c910205b9468de33cb6cc968ba8d3913783d72205a5079db30f61b0de8bcb54e782",
+      "file": "FarmersDelight-26.3-3.6.31+refabricated.jar",
+      "sha512": "06745fcb8e8218db522d8783a8cc18ad8b8c0f58b4088859b5e0961811deea4ffe63b600d42ca28fa05dac25890a8f43132adb5cd8a0f93ff7df3aec2b843ed9",
       "source": "modrinth:7vxePowz",
-      "url": "https://cdn.modrinth.com/data/7vxePowz/versions/3s3vr72P/FarmersDelight-26.1-3.6.30%2Brefabricated.jar",
-      "version": "26.1-3.6.30",
+      "url": "https://cdn.modrinth.com/data/7vxePowz/versions/pHFuMCEs/FarmersDelight-26.3-3.6.31%2Brefabricated.jar",
+      "version": "26.3-3.6.31",
       "metadata": {
         "schemaVersion": 1,
         "id": "farmersdelight",
-        "version": "26.1-3.6.30+refabricated",
+        "version": "26.3-3.6.31+refabricated",
         "name": "Farmer's Delight",
         "description": "A cozy expansion to farming and cooking!",
         "authors": [
-          "MehVahdJukaar, ChrysanthCow, cassiancc"
+          "vectorwing, ChrysanthCow, cassiancc, MehVahdJukaar"
         ],
         "contributors": [
-          "vectorwing, drexhd"
+          "vectorwing, drexhd, moriyashiine, ProbablyEkho"
         ],
         "contact": {
           "homepage": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight-refabricated",
@@ -268,7 +275,7 @@
         "depends": {
           "fabricloader": ">=0.19.5",
           "fabric-api": "*",
-          "minecraft": "~26.1"
+          "minecraft": "~26.3"
         },
         "conflicts": {
           "rrv": "<8.0.0"
@@ -279,22 +286,22 @@
       }
     },
     {
-      "file": "dungeons-and-taverns-5.2.0.jar",
-      "sha512": "fc189a68b4953d3d333b07b8bfa53fe949958c479ac1f0e28b30861d2311d8875368e52d910e03a8701f38d4415becbdd5e58ea5ea8af818e74eee6cba1ca040",
+      "file": "dungeons-and-taverns-6.2.0.jar",
+      "sha512": "50026030aad407fac8cb461d3bc334fd53fc938ead4d80d618fa71c8d020c91c66e77649dea2331e977831d0363e6a39cdb734b8d91060364528baf1ecfc9a0a",
       "source": "modrinth:tpehi7ww",
-      "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/Su1qplQ7/dungeons-and-taverns-5.2.0.jar",
-      "version": "5.2.0+mod",
+      "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/SeFWyzVX/dungeons-and-taverns-6.2.0.jar",
+      "version": "6.2.0+mod",
       "metadata": {
         "schemaVersion": 1,
         "id": "mr_dungeons_andtaverns",
-        "version": "5.2.0",
+        "version": "6.2.0",
         "name": "Dungeons and Taverns",
         "description": "A Structure Datapack adding dungeons, taverns and other structures to find while you explore the world.",
         "authors": [
           "Konci",
-          "NovaWostra",
           "Whity",
-          "MiziraGamez"
+          "MiziraGamez",
+          "NovaWostra"
         ],
         "contact": {
           "homepage": "https://modrinth.com/datapack/dungeons-and-taverns"
@@ -308,15 +315,137 @@
       }
     },
     {
-      "file": "jei-26.1.2-fabric-29.47.0.110.jar",
-      "sha512": "a5c6d16956b0df0d9ac12c73215e8901ea1c4c71a2f8f5d5b7d60f31877b6ab19afaec9b8bee589f89a307e1809c43352b32319ab42c108d3a3c207bb8d38e0a",
+      "file": "travelersbackpack-fabric-26.3-11.4.8.jar",
+      "sha512": "ae929114fd5afead697dd8cf5a8438bbfe4740a0bc49c1e8021ed6cc1795f1579e310a4a718e709813f1f88c3a497ed8199fd44497fd0e08ff8e1a815cfbbf18",
+      "source": "modrinth:rlloIFEV",
+      "url": "https://cdn.modrinth.com/data/rlloIFEV/versions/3Paj7hsT/travelersbackpack-fabric-26.3-11.4.8.jar",
+      "version": "26.3-11.4.8",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "travelersbackpack",
+        "version": "11.4.8",
+        "accessWidener": "travelersbackpack.accesswidener",
+        "name": "Traveler's Backpack",
+        "description": "Unique and upgradeable backpacks with customization, Trinkets/Accessories integration and more!",
+        "authors": [
+          "Tiviacz1337"
+        ],
+        "contact": {
+          "homepage": "https://www.curseforge.com/minecraft/mc-mods/travelers-backpack-fabric",
+          "issues": "https://github.com/Tiviacz1337/Travelers-Backpack/issues"
+        },
+        "license": "GNU LESSER GENERAL PUBLIC LICENSE",
+        "icon": "assets/travelersbackpack/textures/logo.png",
+        "environment": "*",
+        "entrypoints": {
+          "fabric-datagen": [
+            "com.tiviacz.travelersbackpack.datagen.ModDataGeneration"
+          ],
+          "main": [
+            "com.tiviacz.travelersbackpack.TravelersBackpack"
+          ],
+          "client": [
+            "com.tiviacz.travelersbackpack.TravelersBackpackClient"
+          ],
+          "jei_mod_plugin": [
+            "com.tiviacz.travelersbackpack.compat.jei.TravelersBackpackPlugin"
+          ],
+          "lambdynlights:initializer": [
+            "com.tiviacz.travelersbackpack.compat.lambdynamiclight.BackpackDynamicLight"
+          ],
+          "rrv_client": [
+            "com.tiviacz.travelersbackpack.compat.rrv.TravelersBackpackPlugin"
+          ]
+        },
+        "mixins": [
+          "travelersbackpack.mixins.json"
+        ],
+        "depends": {
+          "fabricloader": ">=0.15.11",
+          "fabric-api": ">=0.167.0",
+          "minecraft": "~26.3",
+          "java": ">=25",
+          "forgeconfigapiport": "*"
+        },
+        "custom": {
+          "fabric:mod_protocol_v1": "11.4.8"
+        }
+      }
+    },
+    {
+      "file": "ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+      "sha512": "b9339c21e14beec2eae0ca215317284bcaacef72e1d1dee8b3dfbe2de0eefaa758a172446df85419b6534557c479abe972d7d21f4ec194f2d436f9ed4329cb9f",
+      "source": "modrinth:ohNO6lps",
+      "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/JpKvrr9J/ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+      "version": "26.3.1",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "forgeconfigapiport",
+        "version": "26.3.1",
+        "environment": "*",
+        "entrypoints": {
+          "modmenu": [
+            "fuzs.forgeconfigapiport.fabric.impl.integration.modmenu.ModMenuApiImpl"
+          ],
+          "client": [
+            "fuzs.forgeconfigapiport.fabric.impl.client.ForgeConfigAPIPortFabricClient"
+          ],
+          "main": [
+            "fuzs.forgeconfigapiport.fabric.impl.ForgeConfigAPIPortFabric"
+          ]
+        },
+        "mixins": [
+          "forgeconfigapiport.common.mixins.json",
+          "forgeconfigapiport.fabric.mixins.json"
+        ],
+        "accessWidener": "forgeconfigapiport.classtweaker",
+        "depends": {
+          "minecraft": "~26.3-",
+          "fabricloader": ">=0.19.4",
+          "fabric-api": ">=0.160.6"
+        },
+        "recommends": {
+          "modmenu": "*"
+        },
+        "name": "Forge Config API Port",
+        "description": "Provides NeoForge's & Forge's config systems to other modding ecosystems. Designed for a multi-loader architecture.",
+        "authors": [
+          "Fuzs"
+        ],
+        "contact": {
+          "homepage": "https://modrinth.com/mod/forge-config-api-port",
+          "sources": "https://github.com/Fuzss/forge-config-api-port",
+          "issues": "https://github.com/Fuzss/forge-config-api-port/issues"
+        },
+        "license": "MPL-2.0",
+        "icon": "pack.png",
+        "custom": {
+          "modmenu": {
+            "badges": [
+              "library"
+            ]
+          }
+        },
+        "jars": [
+          {
+            "file": "META-INF/jars/core-3.8.4.jar"
+          },
+          {
+            "file": "META-INF/jars/toml-3.8.4.jar"
+          }
+        ]
+      }
+    },
+    {
+      "file": "jei-26.3-fabric-31.24.0.132.jar",
+      "sha512": "5b23d4d79c29dff1f70bde3d3c71f1adcd9899c7cc5403446ad4af727f17372f3522eb4ee24c475d988a620bd393b8daba32a4d744bcc5522b13be705207f856",
       "source": "modrinth:u6dRKJwZ",
-      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/T8wS82jn/jei-26.1.2-fabric-29.47.0.110.jar",
-      "version": "29.47.0.110",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/s5IfQyC6/jei-26.3-fabric-31.24.0.132.jar",
+      "version": "31.24.0.132",
       "metadata": {
         "schemaVersion": 1,
         "id": "jei",
-        "version": "29.47.0.110",
+        "version": "31.24.0.132",
         "name": "Just Enough Items",
         "description": "JEI is an item and recipe viewing mod for Minecraft, built from the ground up for stability and performance.",
         "authors": [
@@ -343,7 +472,7 @@
             "mezz.jei.gui.plugins.JeiGuiPlugin"
           ],
           "mezz_config_gui_plugin": [
-            "mezz.jei.gui.config.JeiConfigGuiPlugin"
+            "mezz.jei.fabric.input.FabricKeyMappingConfigGuiPlugin"
           ]
         },
         "mixins": [
@@ -351,35 +480,32 @@
         ],
         "accessWidener": "jei.accesswidener",
         "depends": {
-          "mezz_config": ">=0.6.3 <1.0.0",
-          "fabricloader": ">=0.17.0",
-          "fabric-api": ">=0.155.0+26.1.2",
+          "mezz_config": ">=0.6.10 <1.0.0",
+          "fabricloader": ">=0.19.0",
+          "fabric-api": ">=0.156.3+26.3",
           "java": ">=25"
         },
         "suggests": {
-          "mezz_config_gui": ">=0.5.10",
-          "amecs_key_modifiers": ">=1.0.2"
+          "mezz_config_gui": ">=0.6.6 <0.7"
         },
         "breaks": {
-          "mezz_config_gui": "<0.5.10"
-        },
-        "jars": [
-          {
-            "file": "META-INF/jars/mezz_config-26.1.2-fabric-0.6.6.jar"
-          }
-        ]
+          "mezz_config_gui": [
+            "<0.6.6",
+            ">=0.7"
+          ]
+        }
       }
     },
     {
-      "file": "mezz_config-26.1.2-fabric-0.6.10.jar",
-      "sha512": "8a718a8c73b9917a95736a24c43dc963633c266a5c5089b86b7fc01452a9ed9749b8b61ec391e9aa23cc7aad9a1f19800a017bb3c92db1f5129bcdd09abb62af",
+      "file": "mezz_config-26.3-fabric-0.7.4.jar",
+      "sha512": "03d591df1a2c24f3a03c5c6c82937ead570b9a55762e179a93be47c6eb6600dbd8cc53d65482d8fe83d1f18836a514f41369987607985d568f639e629054c6ce",
       "source": "modrinth:7tEfOcA7",
-      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/JpwQcdyO/mezz_config-26.1.2-fabric-0.6.10.jar",
-      "version": "0.6.10",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/nz9emnwA/mezz_config-26.3-fabric-0.7.4.jar",
+      "version": "0.7.4",
       "metadata": {
         "schemaVersion": 1,
         "id": "mezz_config",
-        "version": "0.6.10",
+        "version": "0.7.4",
         "name": "MezzConfig",
         "description": "Lightweight client and server-authoritative config support for Minecraft mods.",
         "authors": [
@@ -400,23 +526,23 @@
           ]
         },
         "depends": {
-          "fabricloader": ">=0.17.0",
-          "fabric-api": ">=0.155.0+26.1.2",
-          "minecraft": "26.1.2",
+          "fabricloader": ">=0.19.0",
+          "fabric-api": ">=0.156.3+26.3",
+          "minecraft": "26.3",
           "java": ">=25"
         }
       }
     },
     {
-      "file": "Jade-mc26.1-Fabric-26.1.9.jar",
-      "sha512": "6b38ad22b3888057c619aeb89eaa78ade68c03dbba8d3758c65b32ad34471378cf222dc1b9108c3107d9739eeeb385476e760c14ccd68afde754660f63cedcce",
+      "file": "Jade-mc26.3-Fabric-26.3.5.jar",
+      "sha512": "2e7331e62eb6658268ae92dc42de8b469f50dd6c6a9d2546a6f649bae97c2cdfd8d4c1560948cf46269175d2c79c6c47a36a02685e39d476768d18fbb2a28703",
       "source": "modrinth:nvQzSEkH",
-      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/fW2xykin/Jade-mc26.1-Fabric-26.1.9.jar",
-      "version": "26.1.9+fabric",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/71CTWqdE/Jade-mc26.3-Fabric-26.3.5.jar",
+      "version": "26.3.5+fabric",
       "metadata": {
         "schemaVersion": 1,
         "id": "jade",
-        "version": "26.1.9+fabric",
+        "version": "26.3.5+fabric",
         "name": "Jade",
         "description": "Minecraft mod shows what you are looking at. (Hwyla fork)",
         "authors": [
@@ -460,8 +586,8 @@
         ],
         "accessWidener": "jade.classtweaker",
         "depends": {
-          "fabric-api": ">=0.144",
-          "minecraft": ">=26.1"
+          "fabric-api": ">=0.160.3",
+          "minecraft": ">=26.3"
         },
         "custom": {
           "modmenu": {
@@ -474,15 +600,15 @@
       }
     },
     {
-      "file": "sodium-fabric-0.9.2+mc26.1.2.jar",
-      "sha512": "9a3cbc8111979fb2cada74d4df24867f4a8a76053b28d76796f0d1c9156cfc96c4f7d88b07072aea8d9574d46b5bc3ebf3b4d23c09c501f0089ee37681743475",
+      "file": "sodium-fabric-0.9.4+mc26.3.jar",
+      "sha512": "d606baea4b347afd1b210e0d27a465946e0ca0a78af61dd25b620c54637e68bdb5bd2075ad9d58b14f859e7ed837babffd746ee3b51fe4e02c00aa09650d0c3b",
       "source": "modrinth:AANobbMI",
-      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/tZQ3jqnf/sodium-fabric-0.9.2%2Bmc26.1.2.jar",
-      "version": "mc26.1.2-0.9.2-fabric",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/WpLMZKBh/sodium-fabric-0.9.4%2Bmc26.3.jar",
+      "version": "mc26.3-0.9.4-fabric",
       "metadata": {
         "schemaVersion": 1,
         "id": "sodium",
-        "version": "0.9.2+mc26.1.2",
+        "version": "0.9.4+mc26.3",
         "name": "Sodium",
         "description": "Sodium is a powerful rendering engine for Minecraft which greatly improves frame rates and micro-stutter, while fixing many graphical issues",
         "authors": [
@@ -553,7 +679,7 @@
           "sodium-fabric.mixins.json"
         ],
         "depends": {
-          "minecraft": "26.1.2",
+          "minecraft": "26.3.x",
           "fabricloader": ">=0.16.0",
           "fabric-block-getter-api-v2": "*",
           "fabric-rendering-fluids-v1": ">=2.0.0",
@@ -567,7 +693,7 @@
           "optimalaim": "<2.0.0",
           "sodium-blendingregistry": "*",
           "ocrenderfix_sodium": "*",
-          "betterfpsdist": "<=1.21-4.5",
+          "betterfpsdist": "<=26.2-6.2",
           "bobby": "<5.2.4",
           "chunksfadein": "<2.0.2-1.21.2",
           "cull-less-leaves": "<=1.3.0",
@@ -575,66 +701,69 @@
           "custom_hud": "<3.4.2",
           "farsight": "<=1.21-4.3",
           "iceberg": "<1.2.7",
-          "iris": "<=1.11.3",
+          "iris": "<=1.12.0",
           "movingelevators": "<=1.4.7",
           "notenoughcrashes": "<4.4.8",
           "noxesium": "<2.3.3",
-          "reeses-sodium-options": "<2.0.2",
+          "reeses-sodium-options": "<=2.2.0",
           "fabric-api": "<0.145.1",
           "sodium-extra": "<0.8.0",
           "audio_engine_tweaks": "<1.2.12",
           "sspb": "<6.0.0",
-          "moreculling": "<1.6.0-beta.2",
+          "moreculling": "<1.9.2",
           "simply-no-shading": "<7.6.2",
           "betterend": "<=21.0.11",
           "enchanteds_sodium_options": "<1.0.1",
-          "betterblockentities": "<1.3.5",
-          "fullscreenfix": "<=2.4.1"
+          "betterblockentities": "<=1.4.0",
+          "fusion": "<=1.3.16",
+          "polytone": "<=26.3-6.8.6",
+          "jsmacros": "<2.2.2",
+          "bigwater": "<1.2.1-fabric"
         },
         "provides": [
           "indium"
         ],
         "jars": [
           {
-            "file": "META-INF/jars/fabric-api-base-2.0.3+ece063234c.jar"
+            "file": "META-INF/jars/fabric-api-base-2.0.6+fcdff87f5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-block-getter-api-v2-2.0.6+ec56b6014c.jar"
+            "file": "META-INF/jars/fabric-block-getter-api-v2-2.0.9+3434d6d95d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-lifecycle-events-v1-4.1.0+6d50a0854c.jar"
+            "file": "META-INF/jars/fabric-lifecycle-events-v1-4.1.9+ffef5f675d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-renderer-api-v1-13.0.3+c80601bb4c.jar"
+            "file": "META-INF/jars/fabric-renderer-api-v1-17.0.19+79385d0b5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-rendering-fluids-v1-6.0.1+d871b99e4c.jar"
+            "file": "META-INF/jars/fabric-rendering-fluids-v1-6.0.6+3434d6d95d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-rendering-v1-23.1.0+1403e82c4c.jar"
+            "file": "META-INF/jars/fabric-rendering-v1-27.3.1+28694c565d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-resource-loader-v0-3.3.16+4fc5413f4c.jar"
+            "file": "META-INF/jars/fabric-resource-loader-v0-3.3.27+4fc5413f5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-resource-loader-v1-2.0.9+d871b99e4c.jar"
+            "file": "META-INF/jars/fabric-resource-loader-v1-3.1.0+5af7744b5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-transitive-access-wideners-v1-8.1.0+acd9108d4c.jar"
+            "file": "META-INF/jars/fabric-transitive-access-wideners-v1-8.1.17+e2f63d3e5d.jar"
           }
         ]
       }
     },
     {
-      "file": "lithium-fabric-0.24.7+mc26.1.2.jar",
-      "sha512": "37240bdbf93c19fdc6aa632d89223639f0ef9d923ee1793b33d624946b0482cc972834049ed07d71db3494e16c9de68e755937aac7c4ac5d7291bd38c1425899",
+      "file": "lithium-fabric-0.26.6+mc26.3.jar",
+      "sha512": "4c607a6088867b424d3b1ada329dc073090c617f85ca4eb8311bf415e57a499d4c0b02d6fbe3a54cadbe57b36cca6e16871371982dc4316bf37075fa95558403",
       "source": "modrinth:gvQqBUqZ",
-      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Oqq8TOAV/lithium-fabric-0.24.7%2Bmc26.1.2.jar",
-      "version": "mc26.1.2-0.24.7-fabric",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/W9og9eYF/lithium-fabric-0.26.6%2Bmc26.3.jar",
+      "version": "mc26.3-0.26.6-fabric",
       "metadata": {
         "schemaVersion": 1,
         "id": "lithium",
-        "version": "0.24.7+mc26.1.2",
+        "version": "0.26.6+mc26.3",
         "name": "Lithium",
         "description": "Lithium is a free and open-source optimization mod for Minecraft which makes a wide range of performance improvements to the game.",
         "authors": [
@@ -660,8 +789,9 @@
         ],
         "accessWidener": "lithium.accesswidener",
         "depends": {
-          "fabricloader": ">=0.15.1",
-          "minecraft": "~26.1"
+          "fabricloader": ">=0.19.5",
+          "minecraft": "~26.3",
+          "mixinextras": ">=0.5.5"
         },
         "breaks": {
           "optifabric": "*"
@@ -708,16 +838,16 @@
       }
     },
     {
-      "file": "modmenu-18.0.2.jar",
-      "sha512": "37393e1d4a23a548463e92eb0687af69034ee7c308bd1d2d27d78df0292f124c4463f19d4b53128b59cda4e02d01d7ae09f06456d10abde19b6e450163e50e97",
+      "file": "modmenu-21.0.3.jar",
+      "sha512": "571e6426c5b1c1ef948a7d98d42a57c24db115ac95ee9da9cab6a48cd153687fd51d248565ab501b6b042a6fbb436ee362b647a1adac887313f0c36492b6005b",
       "source": "modrinth:mOgUt4GM",
-      "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/ZJ6YTrMY/modmenu-18.0.2.jar",
-      "version": "18.0.2",
+      "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/l3vdx2pJ/modmenu-21.0.3.jar",
+      "version": "21.0.3",
       "metadata": {
         "schemaVersion": 1,
         "id": "modmenu",
         "name": "Mod Menu",
-        "version": "18.0.2",
+        "version": "21.0.3",
         "environment": "client",
         "license": "MIT",
         "icon": "assets/modmenu/icon.png",
@@ -739,8 +869,8 @@
           "fabric-screen-api-v1": "*",
           "fabric-key-mapping-api-v1": "*",
           "fabric-lifecycle-events-v1": "*",
-          "fabricloader": ">=0.17.2",
-          "minecraft": ">1.26-"
+          "fabricloader": ">=0.19.2",
+          "minecraft": ">=26.3-"
         },
         "authors": [
           "Prospector",
@@ -817,7 +947,9 @@
           "lowercasebtw",
           "tnoctua",
           "litetex",
-          "Starmoe(Celestia)"
+          "Starmoe(Celestia)",
+          "Coredex",
+          "LostLuma"
         ],
         "description": "Adds a mod menu to view the list of mods you have installed.",
         "mixins": [
@@ -832,36 +964,36 @@
         },
         "jars": [
           {
-            "file": "META-INF/jars/fabric-api-base-2.0.3+ece0632359.jar"
+            "file": "META-INF/jars/fabric-api-base-2.0.6+fcdff87f5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-key-mapping-api-v1-2.0.4+e2bdee7859.jar"
+            "file": "META-INF/jars/fabric-key-mapping-api-v1-2.0.8+3434d6d95d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-lifecycle-events-v1-4.0.6+a9b9c17659.jar"
+            "file": "META-INF/jars/fabric-lifecycle-events-v1-4.1.9+ffef5f675d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-resource-loader-v1-2.0.9+d871b99e59.jar"
+            "file": "META-INF/jars/fabric-resource-loader-v1-3.0.4+fcdff87f5d.jar"
           },
           {
-            "file": "META-INF/jars/fabric-screen-api-v1-5.0.1+d871b99e59.jar"
+            "file": "META-INF/jars/fabric-screen-api-v1-5.2.4+48607d035d.jar"
           },
           {
-            "file": "META-INF/jars/placeholder-api-3.0.0+26.1.jar"
+            "file": "META-INF/jars/placeholder-api-3.2.0+26.3.jar"
           }
         ]
       }
     },
     {
-      "file": "placeholder-api-3.0.0+26.1.jar",
-      "sha512": "b559da0f13fef17967f2aff1d06b00995c7db21d9d5b7b580ab6eafdf2365e4ac86a7d094c2b481160a942f291bc2595f2cb8c91ce5e169f1c2f461782ecd2a8",
+      "file": "placeholder-api-3.2.0+26.3.jar",
+      "sha512": "eb2bb31e51068aad2581b7864ea7b11b1209ba1c2b27551cd5837d9b312b818b73bb47c06374b46b99b73401c62c6b6c115f702c55aed6afd467ad8ad6448de4",
       "source": "modrinth:eXts2L7r",
-      "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/b3IPAHgB/placeholder-api-3.0.0%2B26.1.jar",
-      "version": "3.0.0+26.1",
+      "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar",
+      "version": "3.2.0+26.3",
       "metadata": {
         "schemaVersion": 1,
         "id": "placeholder-api",
-        "version": "3.0.0+26.1",
+        "version": "3.2.0+26.3",
         "name": "Placeholder API",
         "description": "Simple api for mods allowing for user friendly formatting and universal placeholders!",
         "authors": [
@@ -876,7 +1008,7 @@
         "environment": "*",
         "depends": {
           "fabricloader": ">=0.18.4",
-          "minecraft": ">=26.1-"
+          "minecraft": ">=26.2-"
         },
         "custom": {
           "modmenu": {
@@ -888,15 +1020,15 @@
       }
     },
     {
-      "file": "appleskin-fabric-mc26.1.2-3.0.10.jar",
-      "sha512": "eacb134cc9e03a4fd870c3e75fedd3fba6ef9bf1611dcff5b89f0d35b22bda5709f085436ac071c018cf7d3e5a54c9783477c4f091d4ded74deb5292f25f5644",
+      "file": "appleskin-fabric-mc26.3-3.0.10.jar",
+      "sha512": "17d257af419b7530aa8617c2e8c0e4bbfabcf888f26655790e0188e7957e0bcd931f85f9a4c69fd27e889dee5082cf7b2b8741a14a6ed4425e9ef4bfe13a8b8c",
       "source": "modrinth:EsAfCjCV",
-      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/zLlqqiTA/appleskin-fabric-mc26.1.2-3.0.10.jar",
-      "version": "3.0.10+mc26.1.2",
+      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/PHjDtQay/appleskin-fabric-mc26.3-3.0.10.jar",
+      "version": "3.0.10+mc26.3",
       "metadata": {
         "schemaVersion": 1,
         "id": "appleskin",
-        "version": "3.0.10+mc26.1.2",
+        "version": "3.0.10+mc26.3",
         "name": "AppleSkin",
         "description": "Adds various food-related HUD improvements",
         "authors": [
@@ -948,24 +1080,24 @@
       }
     },
     {
-      "file": "cloth-config-26.1.154.jar",
-      "sha512": "8bfb75f2cac0a9910316c6a368a228c0f8f1261ac6f03dec5fba594e1619ac04334a3df4fb29778d61d0b8290d55949371a523d722b35501bf9a2902956d3b17",
+      "file": "cloth-config-fabric-26.3.172.jar",
+      "sha512": "cc6b872837c1c9080a506293cc14dfc9144fa6bc1d0c28ad4cd8ecc88449e71353f30276f7b76078cf06f29cb4b63027c0062955f2ecefc80302f694aad421fc",
       "source": "modrinth:9s6osm5g",
-      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/GFM8zh9J/cloth-config-26.1.154.jar",
-      "version": "26.1.154+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/vlfDgGDj/cloth-config-fabric-26.3.172.jar",
+      "version": "26.3.172+fabric",
       "metadata": {
         "schemaVersion": 1,
         "id": "cloth-config",
-        "name": "Cloth Config v26.1",
+        "name": "Cloth Config v26.3",
         "description": "An API for config screens.",
-        "version": "26.1.154",
+        "version": "26.3.172",
         "authors": [
           "shedaniel"
         ],
         "contact": {
-          "homepage": "https://minecraft.curseforge.com/projects/cloth-config",
-          "sources": "https://github.com/shedaniel/ClothConfig",
-          "issues": "https://github.com/shedaniel/ClothConfig/issues"
+          "homepage": "https://modrinth.com/mod/cloth-config",
+          "sources": "https://github.com/shedaniel/cloth-config",
+          "issues": "https://github.com/shedaniel/cloth-config/issues"
         },
         "license": "GNU LGPLv3",
         "icon": "icon.png",
@@ -982,7 +1114,7 @@
         ],
         "depends": {
           "fabricloader": ">=0.14.0",
-          "minecraft": ">=26.1-"
+          "minecraft": ">=26.3-"
         },
         "accessWidener": "cloth-config.accessWidener",
         "custom": {
@@ -1003,155 +1135,62 @@
       }
     },
     {
-      "file": "backpacked-fabric-3.0.4+26.1.2-signed.jar",
-      "sha512": "e7d88a95b6e26aa5acab95f4266bac166e9ef171edb3df7ae102926ea5565c604fb06c7097a0c445a9cd592a143bf1ddb0d7bd9c2fb51db0bfcd6462258309fb",
-      "source": "github:MrCrayfish/Backpacked",
-      "url": "https://github.com/MrCrayfish/Backpacked/releases/download/v3.0.4%2B26.1.2/backpacked-fabric-3.0.4%2B26.1.2-signed.jar",
-      "version": "3.0.4+26.1.2",
+      "file": "spelunkery-fabric-26.3-1.5.0.jar",
+      "sha512": "a8786d4d21a8fa584df32b2e5daec9f2780e16628b82ac3c91a418262a0afb01162d1b46a5faa81b826f264fcfd21ca16b8976cfd080752e128997b9bdcff377",
+      "source": "modrinth:RLyGc4q3",
+      "url": "https://cdn.modrinth.com/data/RLyGc4q3/versions/QfCFcL97/spelunkery-fabric-26.3-1.5.0.jar",
+      "version": "1.5.0-26.3-fabric",
       "metadata": {
         "schemaVersion": 1,
-        "id": "backpacked",
-        "version": "3.0.4",
-        "name": "Backpacked",
-        "description": "A vanilla-friendly backpack mod, featuring an unlock-based progression system, special augments that can be applied to backpacks to enhance gameplay, and a data-driven cosmetic system to unlock new backpack styles.",
+        "id": "spelunkery",
+        "version": "1.5.0",
+        "name": "The Spelunker Update",
+        "description": "",
         "authors": [
-          "MrCrayfish"
+          "VgLevelUp"
         ],
         "contact": {
-          "homepage": "https://mrcrayfish.com/mods?id=backpacked",
-          "sources": "https://github.com/MrCrayfish/Backpacked",
-          "issues": "https://github.com/MrCrayfish/Backpacked/issues"
+          "homepage": "https://github.com/Vg34100"
         },
-        "license": "GNU Lesser General Public License v2.1",
-        "icon": "assets/backpacked/icon.png",
+        "license": "MIT",
+        "icon": "assets/spelunkery/icon.png",
         "environment": "*",
         "entrypoints": {
           "main": [
-            "com.mrcrayfish.backpacked.Backpacked"
+            "net.vg.spelunkery.fabric.SpelunkeryFabric"
           ],
           "client": [
-            "com.mrcrayfish.backpacked.client.ClientHandler"
-          ],
-          "fabric-datagen": [
-            "com.mrcrayfish.backpacked.datagen.DataGeneration"
+            "net.vg.spelunkery.fabric.client.SpelunkeryFabricClient"
           ],
           "jei_mod_plugin": [
-            "com.mrcrayfish.backpacked.integrations.jei.Plugin"
+            "net.vg.spelunkery.compat.jei.SpelunkeryJeiPlugin"
           ]
         },
         "mixins": [
-          "backpacked.fabric.mixins.json",
-          "backpacked.common.mixins.json"
+          "spelunkery.mixins.json",
+          "spelunkery.fabric.mixins.json"
         ],
         "depends": {
-          "fabricloader": ">=0.18.6",
-          "fabric-api": ">=0.145.4+26.1.2",
-          "minecraft": "~26.1-",
+          "fabricloader": ">=0.19.5",
+          "minecraft": "26.3",
           "java": ">=25",
-          "framework": ">=0.13.22"
-        },
-        "recommends": {
-          "yigd": ">=2.4.18"
-        },
-        "accessWidener": "backpacked.accesswidener",
-        "custom": {
-          "framework": {
-            "containers": [
-              "com.mrcrayfish.backpacked.core",
-              "com.mrcrayfish.backpacked.network"
-            ],
-            "configs": [
-              "com.mrcrayfish.backpacked.Config"
-            ]
-          },
-          "configured": {
-            "background": "minecraft:textures/block/dirt.png"
-          },
-          "catalogue": {
-            "banner": "assets/backpacked/banner.png",
-            "background": "assets/backpacked/background.png"
-          }
+          "architectury": ">=22.0.5",
+          "fabric-api": "*"
         }
       }
     },
     {
-      "file": "framework-fabric-0.13.23+26.1.2-signed.jar",
-      "sha512": "4d511543e9af7528632c5d8b4ae1cf42b709e2a04146f3a06e10458c909f743627b85d146314953687b0de32a0ffde7911e6c54ff3a8690d82b84a298bc69385",
-      "source": "github:MrCrayfish/Framework",
-      "url": "https://github.com/MrCrayfish/Framework/releases/download/v0.13.23%2B26.1.2/framework-fabric-0.13.23%2B26.1.2-signed.jar",
-      "version": "0.13.23+26.1.2",
-      "metadata": {
-        "schemaVersion": 1,
-        "id": "framework",
-        "version": "0.13.23",
-        "name": "Framework",
-        "description": "A library providing powerful utilities for developers",
-        "authors": [
-          "MrCrayfish"
-        ],
-        "contact": {
-          "homepage": "https://mrcrayfish.com/mods?id=framework",
-          "sources": "https://github.com/MrCrayfish/Framework"
-        },
-        "license": "LGPLv2.1",
-        "icon": "assets/framework/icon.png",
-        "environment": "*",
-        "entrypoints": {
-          "main": [
-            "com.mrcrayfish.framework.FrameworkFabric",
-            "com.mrcrayfish.framework.event.FabricEvents"
-          ],
-          "client": [
-            "com.mrcrayfish.framework.client.ClientFrameworkFabric",
-            "com.mrcrayfish.framework.client.FabricClientEvents"
-          ]
-        },
-        "mixins": [
-          "framework.common.mixins.json",
-          "framework.fabric.mixins.json"
-        ],
-        "depends": {
-          "fabricloader": ">=0.18.6",
-          "fabric-api": ">=0.145.4+26.1.2",
-          "minecraft": "~26.1-",
-          "java": ">=25"
-        },
-        "accessWidener": "framework.accesswidener",
-        "custom": {
-          "framework": {
-            "containers": [
-              "com.mrcrayfish.framework.network"
-            ]
-          }
-        },
-        "jars": [
-          {
-            "file": "META-INF/jars/core-3.8.3.jar"
-          },
-          {
-            "file": "META-INF/jars/javassist-3.30.2-GA.jar"
-          },
-          {
-            "file": "META-INF/jars/reflections-0.10.2.jar"
-          },
-          {
-            "file": "META-INF/jars/toml-3.8.3.jar"
-          }
-        ]
-      }
-    },
-    {
-      "file": "architectury-fabric-20.1.17.jar",
-      "sha512": "8ad5988c4d01c4396d67da1143d812507f515ab8d808147babb404978130662c146e4edad2cd415e928722105fbbae27507fd14eadcf05bc4d0fdc15bc6d4034",
+      "file": "architectury-fabric-22.1.7.jar",
+      "sha512": "fb3f351c63ce6dea91b71b596a63a540e72c964522d537af1ca0f12ca09e57d06d418f9d89463cc5042ad0f6ec4ca9db07dae9f1225928ebdb1669d7bb902bdb",
       "source": "modrinth:lhGA9TYQ",
-      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/9kMQ7HXI/architectury-fabric-20.1.17.jar",
-      "version": "20.1.17+fabric",
+      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/BqvOgTp1/architectury-fabric-22.1.7.jar",
+      "version": "22.1.7+fabric",
       "metadata": {
         "schemaVersion": 1,
         "id": "architectury",
-        "version": "20.1.17",
+        "version": "22.1.7",
         "name": "Architectury",
-        "description": "A intermediary api aimed to ease developing multiplatform mods.",
+        "description": "An intermediary api aimed to ease developing multiplatform mods.",
         "authors": [
           "shedaniel"
         ],
@@ -1182,9 +1221,9 @@
         },
         "icon": "icon.png",
         "depends": {
-          "minecraft": ">=26.1.2",
-          "fabricloader": ">=0.18.5",
-          "fabric-api": ">=0.154.0"
+          "minecraft": ">=26.3",
+          "fabricloader": ">=0.19.5",
+          "fabric-api": ">=0.160.5"
         },
         "custom": {
           "modmenu": {
@@ -1197,94 +1236,15 @@
       }
     },
     {
-      "file": "codex-fabric-26.1.2-0.1.0.jar",
-      "sha512": "a05f9455bc1852abb3740131ae2239cc82d94cb9df91a00ffd252847da119539129bfa243b64041f93bc3e9a5239b952bd2a4a1fbd9aa2bb7180de65ad91aa29",
-      "source": "local:codex",
-      "version": "0.1.0",
-      "metadata": {
-        "schemaVersion": 1,
-        "id": "codex",
-        "version": "0.1.0",
-        "name": "Codex",
-        "description": "Minecraft-native advancement and quest authoring, party progression, and claimable rewards.",
-        "authors": [
-          "Vg34100"
-        ],
-        "license": "MIT",
-        "environment": "*",
-        "entrypoints": {
-          "main": [
-            "net.vg.codex.fabric.ModMainFabric"
-          ],
-          "client": [
-            "net.vg.codex.fabric.client.ModMainFabricClient"
-          ]
-        },
-        "mixins": [
-          "codex.mixins.json"
-        ],
-        "depends": {
-          "fabricloader": ">=0.19.3",
-          "minecraft": "26.1.2",
-          "java": ">=25",
-          "architectury": ">=20.0.0",
-          "fabric-api": "*"
-        }
-      }
-    },
-    {
-      "file": "spelunkery-fabric-26.1.2-1.0.2.jar",
-      "sha512": "9bcec3d09f7290578d90c0b0280ca8d126a41513fabf53046cdf111e3cbf225ebf148c07acbe402c5699d25c8aef00a8f6e4376523e967c0d9dcda38884b29ee",
-      "source": "local:spelunkery",
-      "version": "1.0.2",
-      "metadata": {
-        "schemaVersion": 1,
-        "id": "spelunkery",
-        "version": "1.0.2",
-        "name": "The Spelunker Update",
-        "description": "",
-        "authors": [
-          "VgLevelUp"
-        ],
-        "contact": {
-          "homepage": "https://github.com/Vg34100"
-        },
-        "license": "MIT",
-        "icon": "assets/spelunkery/icon.png",
-        "environment": "*",
-        "entrypoints": {
-          "main": [
-            "net.vg.spelunkery.fabric.SpelunkeryFabric"
-          ],
-          "client": [
-            "net.vg.spelunkery.fabric.client.SpelunkeryFabricClient"
-          ],
-          "jei_mod_plugin": [
-            "net.vg.spelunkery.compat.jei.SpelunkeryJeiPlugin"
-          ]
-        },
-        "mixins": [
-          "spelunkery.mixins.json",
-          "spelunkery.fabric.mixins.json"
-        ],
-        "depends": {
-          "fabricloader": ">=0.19.3",
-          "minecraft": "26.1.2",
-          "java": ">=25",
-          "architectury": ">=20.0.7",
-          "fabric-api": "*"
-        }
-      }
-    },
-    {
-      "file": "fishingfrenzy-fabric-26.1.2-1.2.3.jar",
-      "sha512": "95b8bd61699e18518e0a6b4e5f016ef7861203f7fd5064dd38c47b6c1b495ce7b46bd654e8c77501dc3e8bfadc55acccfd05b1aeda037a22590220b34bfa31c7",
-      "source": "local:fishingfrenzy",
-      "version": "1.2.3",
+      "file": "fishingfrenzy-fabric-26.3-2.0.0.jar",
+      "sha512": "1cf59093c42479ba670c2520f19c9ab66e0b2e29246560e52c79815d699a41be715fa2218f12f16c73fb1db1089ddb74dcda5c16cc8cd451e4b2cf0c0d9c781c",
+      "source": "modrinth:nyk5Yv39",
+      "url": "https://cdn.modrinth.com/data/nyk5Yv39/versions/sZPaawU8/fishingfrenzy-fabric-26.3-2.0.0.jar",
+      "version": "2.0.0-26.3-fabric",
       "metadata": {
         "schemaVersion": 1,
         "id": "fishingfrenzy",
-        "version": "1.2.3",
+        "version": "2.0.0",
         "name": "Fishing Frenzy",
         "description": "A fishing expansion mod adding a wide variety of new fish, baits, and fishing mechanics.",
         "authors": [
@@ -1306,6 +1266,15 @@
           "modmenu": [
             "net.vg.fishingfrenzy.fabric.client.FishingFrenzyModMenu"
           ],
+          "jei_mod_plugin": [
+            "net.vg.fishingfrenzy.compat.jei.FishingFrenzyJeiPlugin"
+          ],
+          "emi": [
+            "net.vg.fishingfrenzy.compat.emi.FishingFrenzyEmiPlugin"
+          ],
+          "rei_client": [
+            "net.vg.fishingfrenzy.compat.rei.FishingFrenzyReiPlugin"
+          ],
           "fabric-datagen": [
             "net.vg.fishingfrenzy.fabric.data.ModDataGenerator"
           ]
@@ -1315,10 +1284,10 @@
           "fishingfrenzy-fabric.mixins.json"
         ],
         "depends": {
-          "fabricloader": ">=0.19.3",
-          "minecraft": "26.1.2",
+          "fabricloader": ">=0.19.5",
+          "minecraft": "26.3",
           "java": ">=25",
-          "architectury": ">=20.0.7",
+          "architectury": ">=22.0.5",
           "fabric-api": "*"
         },
         "suggests": {
@@ -1327,57 +1296,15 @@
       }
     },
     {
-      "file": "combo-fabric-26.1.2-0.1.0.jar",
-      "sha512": "0910776ea80c4b50c9ff90a9398437219021b5bcda7df8f21b73ee14cce72783a8ff7f68108bac4889029e959fefd0b7c5b324f006394669928ebab34b335345",
-      "source": "local:combo",
-      "version": "0.1.0",
-      "metadata": {
-        "schemaVersion": 1,
-        "id": "combo",
-        "version": "0.1.0",
-        "name": "Combo",
-        "description": "Starter Architectury mod template for Minecraft 26.1.2.",
-        "authors": [
-          "Replace Me"
-        ],
-        "license": "MIT",
-        "icon": "assets/combo/icon.png",
-        "environment": "*",
-        "entrypoints": {
-          "main": [
-            "net.vg.combo.fabric.ComboFabric"
-          ],
-          "client": [
-            "net.vg.combo.fabric.client.ComboFabricClient"
-          ],
-          "modmenu": [
-            "net.vg.combo.fabric.client.ComboModMenu"
-          ]
-        },
-        "mixins": [
-          "combo.mixins.json"
-        ],
-        "depends": {
-          "fabricloader": ">=0.19.3",
-          "minecraft": "26.1.2",
-          "java": ">=25",
-          "architectury": ">=20.0.0",
-          "fabric-api": "*"
-        },
-        "suggests": {
-          "modmenu": "*"
-        }
-      }
-    },
-    {
-      "file": "sagittary-fabric-26.1.2-2.0.1.jar",
-      "sha512": "4e84deedc7d56b2aa6cf520b4087d6b10debeb076e357b2047d10acd896192de17450280bfdeab15a254db724d30c4a9bcd07dca6f18941e6c58864b18a7bbaa",
-      "source": "local:sagittary",
-      "version": "2.0.1",
+      "file": "sagittary-fabric-26.3-2.1.1.jar",
+      "sha512": "a7466e7d5665b81ff24bff1c4b34f850f9a73a16ffe9b00d8f71cb5a926872df4598d3466834ce3eb90df629f1b5a235a3890ea279c65a8b69482e04034cdefe",
+      "source": "modrinth:kh5dbjUL",
+      "url": "https://cdn.modrinth.com/data/kh5dbjUL/versions/oSRKzIYl/sagittary-fabric-26.3-2.1.1.jar",
+      "version": "2.1.1-26.3-fabric",
       "metadata": {
         "schemaVersion": 1,
         "id": "sagittary",
-        "version": "2.0.1",
+        "version": "2.1.1",
         "name": "Sagittary",
         "description": "",
         "authors": [
@@ -1408,10 +1335,10 @@
           "sagittary-fabric.mixins.json"
         ],
         "depends": {
-          "fabricloader": ">=0.19.3",
-          "minecraft": "26.1.2",
+          "fabricloader": ">=0.19.5",
+          "minecraft": "26.3",
           "java": ">=25",
-          "architectury": ">=20.0.7",
+          "architectury": ">=22.0.5",
           "fabric-api": "*"
         },
         "suggests": {
@@ -1420,6 +1347,88 @@
           "spelunkery": "*"
         },
         "breaks": {}
+      }
+    },
+    {
+      "file": "codex-fabric-26.3-0.1.0.jar",
+      "sha512": "373afa4b64f81b0875738ed1f365b03410aaf2e5325338b959b64b379b5bb95119069aced4052376cc677e3710cfa7bb81cf967b2866e0f8c032a1d9beec872d",
+      "source": "local:codex",
+      "version": "0.1.0",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "codex",
+        "version": "0.1.0",
+        "name": "Codex",
+        "description": "Minecraft-native advancement and quest authoring, party progression, and claimable rewards.",
+        "authors": [
+          "Vg34100"
+        ],
+        "license": "MIT",
+        "environment": "*",
+        "entrypoints": {
+          "jei_mod_plugin": [
+            "net.vg.codex.client.compat.jei.CodexJeiPlugin"
+          ],
+          "main": [
+            "net.vg.codex.fabric.ModMainFabric"
+          ],
+          "client": [
+            "net.vg.codex.fabric.client.ModMainFabricClient"
+          ]
+        },
+        "mixins": [
+          "codex.mixins.json"
+        ],
+        "depends": {
+          "fabricloader": ">=0.19.5",
+          "minecraft": "26.3",
+          "java": ">=25",
+          "architectury": ">=22.0.5",
+          "fabric-api": "*"
+        }
+      }
+    },
+    {
+      "file": "combo-fabric-26.3-0.1.2.jar",
+      "sha512": "3959d811d7dac9638f14eca1088601c7ef92156548a755e3b85369b301dfbc45a279e07359ffce7793c4f5f9d21daae6453f779593ad8a54103763233ed7dc50",
+      "source": "local:combo",
+      "version": "0.1.2",
+      "metadata": {
+        "schemaVersion": 1,
+        "id": "combo",
+        "version": "0.1.2",
+        "name": "Combo",
+        "description": "Melee combos, finishers, timed parries, stealth takedowns, stamina and directional dodges.",
+        "authors": [
+          "Vg34100"
+        ],
+        "license": "MIT",
+        "icon": "assets/combo/icon.png",
+        "environment": "*",
+        "entrypoints": {
+          "main": [
+            "net.vg.combo.fabric.ComboFabric"
+          ],
+          "client": [
+            "net.vg.combo.fabric.client.ComboFabricClient"
+          ],
+          "modmenu": [
+            "net.vg.combo.fabric.client.ComboModMenu"
+          ]
+        },
+        "mixins": [
+          "combo.mixins.json"
+        ],
+        "depends": {
+          "fabricloader": ">=0.19.5",
+          "minecraft": "26.3",
+          "java": ">=25",
+          "architectury": ">=22.0.5",
+          "fabric-api": "*"
+        },
+        "suggests": {
+          "modmenu": "*"
+        }
       }
     }
   ]

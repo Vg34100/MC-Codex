@@ -6,8 +6,9 @@ NS='codex_survival';entries=[];quests={};claims={};submissions={};stats={};posit
 def write(path,value):
  path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
 def inv(item,count=1):return {'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':item,'count':{'min':count}}]}}
-def kill(entity):return {'trigger':'minecraft:player_killed_entity','conditions':{'entity':[{'condition':'minecraft:entity_properties','entity':'this','predicate':{'type':entity}}]}}
-def visit(structure):return {'trigger':'minecraft:location','conditions':{'player':[{'condition':'minecraft:entity_properties','entity':'this','predicate':{'location':{'structures':structure}}}]}}
+# 26.3 format: one condition object, 'type' key, namespaced predicate fields.
+def kill(entity):return {'trigger':'minecraft:player_killed_entity','conditions':{'entity':{'type':'minecraft:entity_properties','entity':'this','predicate':{'minecraft:entity_type':entity}}}}
+def visit(structure):return {'trigger':'minecraft:location','conditions':{'player':{'type':'minecraft:entity_properties','entity':'this','predicate':{'minecraft:location':{'structures':structure}}}}}
 def dimension(name):return {'trigger':'minecraft:changed_dimension','conditions':{'to':name}}
 def eat(item):return {'trigger':'minecraft:consume_item','conditions':{'item':{'items':item}}}
 def add(group,key,title,text,icon,criteria=None,parent=None,reward=None,challenge=False,narrative=None):
@@ -42,7 +43,7 @@ obtain(g,'table','A Working Surface','Obtain a crafting table. JEI shows recipes
 obtain(g,'iron','First Iron','Obtain four iron ingots for equipment and tools.','minecraft:iron_ingot',count=4,reward=R(('minecraft:coal',4)))
 add(g,'bed','Somewhere to Return','Obtain any bed and establish a respawn point before a long trip.','minecraft:red_bed',{'bed':inv('#minecraft:beds')})
 obtain(g,'shield','Bring a Shield','Obtain a shield. Combo adds timed parries and stamina; its Mod Menu settings explain the controls. Practice blocking before your next expedition.','minecraft:shield',parent='iron',reward=R(('minecraft:cooked_beef',4)))
-obtain(g,'backpack','Pack for the Trip','Obtain a Backpacked backpack. Its pack recipe uses leather, canvas and bronze; check JEI.','backpacked:backpack',parent='iron',reward=R(('minecraft:lead',2)))
+obtain(g,'backpack','Pack for the Trip','Make a Traveler\'s Backpack. It holds a lot, has two fluid tanks, and you can sleep in its sleeping bag. Check JEI for the recipe.','travelersbackpack:standard',parent='iron',reward=R(('minecraft:lead',2)))
 delivery(g,'supplies','Spare Building Supplies','Optional exchange: deliver 16 cobblestone and 8 oak logs for 8 coal. Your equipment progression does not depend on this contract.',[('minecraft:cobblestone',16),('minecraft:oak_log',8)],[('minecraft:coal',8)])
 # 12: Spelunker Update is the main materials progression, not a decorative extra.
 g='workshop';root(g,'Underground Workshop','Find the Spelunker Update ores, build a foundry, and turn underground discoveries into expedition equipment. Check JEI for foundry and smithing recipes.','spelunkery:foundry')
@@ -133,10 +134,9 @@ def recipe_for(modid,output):
      if isinstance(r,dict) and r.get('id')==output:
       bits=name.split('/');return bits[1]+':'+ '/'.join(bits[3:])[:-5]
  raise RuntimeError('Native recipe missing: '+output)
-shaped(recipe_for('backpacked','backpacked:backpack'),['LCL','LBL','LLL'],{'L':'minecraft:leather','C':'farmersdelight:canvas','B':'spelunkery:bronze_ingot'},'backpacked:backpack')
 shaped(recipe_for('fishingfrenzy','fishingfrenzy:deluxe_fishing_rod'),['  B',' BS','B S'],{'B':'spelunkery:bronze_ingot','S':'minecraft:string'},'fishingfrenzy:deluxe_fishing_rod')
 shaped('codex_survival:survival_star',['BIE','RSC','HDT'],{'B':'spelunkery:bronze_block','I':'spelunkery:invar_block','E':'spelunkery:electrum_block','R':'fishingfrenzy:deluxe_fishing_rod','S':'minecraft:nether_star','C':'sagittary:compound_bow','H':'minecraft:heart_of_the_sea','D':'minecraft:dragon_breath','T':'minecraft:diamond_block'},'minecraft:nether_star',components={'minecraft:custom_name':{'text':'Survival Star'},'minecraft:lore':[{'text':'Codex Survival — completed'}],'minecraft:custom_data':{'codex_survival_finale':True}})
-write(PACK/'pack.mcmeta',{'pack':{'description':'Codex Survival playtest —80 quests, Fabric26.1.2','min_format':[101,1],'max_format':[101,1]}})
+write(PACK/'pack.mcmeta',{'pack':{'description':'Codex Survival playtest — 80 quests, Fabric 26.3','min_format':121,'max_format':[121,0]}})
 for name,data in [('quests',quests),('claimable_rewards',claims),('submission_tasks',submissions),('statistic_tasks',stats),('layout',{'positions':positions})]:write(PACK/f'codex/{name}.json',data)
 # Recipe-book discovery for edited/new recipes, separate from real crafting restrictions.
 for file in PACK.glob('data/*/recipe/**/*.json'):
@@ -153,4 +153,4 @@ for group in dict.fromkeys(e['group'] for e in entries):
   if e['group']==group:lines+=['- **'+e['title']+'** — '+e['description']]
  lines+=['']
 (ROOT/'modpacks/codex-survival/QUESTS.md').write_text('\n'.join(lines),encoding='utf8')
-print('Built',len(entries),'quests in8 sections and7 custom/overridden recipes',flush=True)
+print('Built',len(entries),'quests in 8 sections and 6 custom/overridden recipes',flush=True)

@@ -45,7 +45,7 @@
     "id": "codex_survival:start/backpack",
     "group": "start",
     "title": "Pack for the Trip",
-    "description": "Obtain a Backpacked backpack. Its pack recipe uses leather, canvas and bronze; check JEI.",
+    "description": "Make a Traveler's Backpack. It holds a lot, has two fluid tanks, and you can sleep in its sleeping bag. Check JEI for the recipe.",
     "parent": "codex_survival:start/iron"
   },
   {

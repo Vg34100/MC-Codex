@@ -1,10 +1,10 @@
-# Codex Survival — playtest0.1
+# Codex Survival — playtest 0.1
 
-Minecraft **26.1.2**, **Fabric Loader0.19.5**, **Java25**. This is a separate pack, not content added to every Codex installation.
+Minecraft **26.3**, **Fabric Loader 0.20.1**, **Java 25**. Moved from 26.1.2 on 2026-12-16: Codex launches on 26.3 first and the pack follows it. This is a separate pack, not content added to every Codex installation.
 
 ## Play
 
-Select **Codex Survival - Playtest** in Prism and create a **new Survival world**. Existing worlds are not included or modified. If Prism was already open when the instance was added, refresh its instance list or restart the launcher.
+Select **Codex Survival - Playtest (26.3)** in Prism and create a **new Survival world**. Existing worlds are not included or modified. If Prism was already open when the instance was added, refresh its instance list or restart the launcher.
 
 Open Advancements (normally **L**) and read **Start Here**. Eight pack tabs contain80 quests; Minecraft and installed mods retain their native advancement tabs. Deep branches reveal through normal advancement visibility. Edit Mode with commands/operator permissions exposes every definition for authoring.
 
@@ -14,24 +14,23 @@ JEI shows recipes. Press the recipe-view key shown in its controls (normally R o
 
 ## Included content
 
-- Codex, The Spelunker Update, Fishing Frenzy, Combo and Sagittary from local26.1.2 Fabric distribution builds.
-- End Remastered, Farmer's Delight Refabricated, Dungeons and Taverns, Backpacked.
+- The Spelunker Update 1.5.0, Fishing Frenzy 2.0.0 and Sagittary 2.1.1 from Modrinth; Codex 0.1.0 and Combo 0.1.2 from local 26.3 Fabric builds (not released yet).
+- End Remastered, Farmer's Delight Refabricated, Dungeons and Taverns, Traveler's Backpack (replaces Backpacked, which has no 26.3 build).
 - JEI, Jade, AppleSkin, Mod Menu, Sodium, Lithium, FerriteCore and required libraries.
 - Exact builds/sources/hashes in `mods.lock.json`. No versions from other Minecraft releases are selected.
 
-Combo0.1.0 is the existing compatible local26.1.2 build. Its melee, parry, stamina and dodge controls are available in Controls/Mod Menu. Combat quests honestly track normal kills/equipment; they do not detect a finisher or parry. The Spelunker Update foundry uses its native mechanics and JEI integration. Fishing Frenzy uses its native bait/rod mechanics and tooltips.
+Combo 0.1.2 is the local 26.3 build. Its melee, parry, stamina and dodge controls are available in Controls/Mod Menu. Combat quests honestly track normal kills/equipment; they do not detect a finisher or parry. The Spelunker Update foundry uses its native mechanics and JEI integration. Fishing Frenzy uses its native bait/rod mechanics and tooltips.
 
 ## Pack changes
 
-Seven shaped crafting recipes are authored through ordinary native recipe JSON:
+Six shaped crafting recipes are authored through ordinary native recipe JSON:
 
 1. Additional **Cryptic Eye** route: electrum, lapis block, diamonds, book, Ender Pearl.
 2. Additional **Undead Eye** route: invar, wither skeleton skull, bone block, Ender Pearl.
 3. Additional **Cold Eye** route: packed ice, tin, Ender Pearl.
 4. Revised **Exotic Eye**: carp, bream, nautilus shells, electrum, Ender Pearl.
-5. **Backpack**: leather, Farmer's Delight canvas, bronze.
-6. **Deluxe fishing rod**: bronze and string.
-7. **Survival Star**: bronze/invar/electrum blocks, deluxe rod, compound bow, nether star, heart of the sea, dragon's breath, diamond block.
+5. **Deluxe fishing rod**: bronze and string.
+6. **Survival Star**: bronze/invar/electrum blocks, deluxe rod, compound bow, nether star, heart of the sea, dragon's breath, diamond block.
 
 Inspect actual quantities and arrangements in JEI or Codex's Recipe Editor. Native eye sources still work. Core mining, farming, combat, equipment and structure mechanics otherwise remain owned by their mods. No compulsory map, NPCs, scripted locations or invented story campaign is required.
 
@@ -63,3 +62,5 @@ On Windows, `tools/pack/stage-survival-pack.py` checks locked JAR hashes and sta
 Nothing has been published. A public Modrinth release would need a full playthrough/balance review and a distribution/export pass for all dependency download sources.
 
 Quest tabs use darker gray frames. Their icons gently pulse for specific pending actions, explained in the tab tooltip. The entire frame turns advancement gold after all objectives, rewards and required decisions are finished. Hover an item in a quest card and press JEI's recipe/uses keys (normally R/U) to inspect it. Claim and Claim All show custom reward receipts. These UI changes require restarting Minecraft after updating Codex; quest-text changes require leaving and rejoining the world.
+
+Traveler's Backpack keeps its own recipes: it crafts backpacks with its own recipe type, so the old canvas-and-bronze backpack recipe was dropped rather than risk a broken backpack.

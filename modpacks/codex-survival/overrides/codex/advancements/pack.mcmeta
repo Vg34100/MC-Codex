@@ -1,13 +1,10 @@
 {
   "pack": {
-    "description": "Codex Survival playtest —80 quests, Fabric26.1.2",
-    "min_format": [
-      101,
-      1
-    ],
+    "description": "Codex Survival playtest — 80 quests, Fabric 26.3",
+    "min_format": 121,
     "max_format": [
-      101,
-      1
+      121,
+      0
     ]
   }
 }

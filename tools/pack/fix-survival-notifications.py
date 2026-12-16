@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,shutil,os,tempfile
 ROOT=Path(__file__).resolve().parents[2]
-roots=[ROOT/'modpacks/codex-survival/overrides/codex/advancements',Path(os.environ.get('CODEX_PRISM_ROOT','C:/Studio/Arcade/Minecraft/Prism'))/'instances/CodexSurvival-26.1.2-Fabric/minecraft/codex/advancements']
+roots=[ROOT/'modpacks/codex-survival/overrides/codex/advancements',Path(os.environ.get('CODEX_PRISM_ROOT','C:/Studio/Arcade/Minecraft/Prism'))/'instances/CodexSurvival-26.3-Fabric/minecraft/codex/advancements']
 for root in roots:
  changed=0
  for file in (root/'data/codex_survival/advancement').rglob('*.json'):

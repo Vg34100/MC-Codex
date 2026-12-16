@@ -1,4 +1,5 @@
-"""Resolve exact Fabric26.1.2 artifacts; download only to the disposable staging directory."""
+"""Resolve exact Fabric artifacts for the pack version; download only to the disposable staging directory."""
+MC='26.3';LOADER='0.20.1'
 import hashlib,json,shutil,urllib.request,urllib.parse,zipfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];DEST=ROOT/'runs/survival-pack/game/mods';DEST.mkdir(parents=True,exist_ok=True)
@@ -34,35 +35,24 @@ def fetch(url,filename,hashes,source,version):
 def resolve(project=None,version_id=None):
  if version_id:v=api('version/'+version_id)
  else:
-  versions=api('project/'+project+'/version?'+urllib.parse.urlencode({'loaders':json.dumps(['fabric']),'game_versions':json.dumps(['26.1.2'])}))
-  if not versions:raise RuntimeError('No Fabric26.1.2 artifact for '+project)
+  versions=api('project/'+project+'/version?'+urllib.parse.urlencode({'loaders':json.dumps(['fabric']),'game_versions':json.dumps([MC])}))
+  if not versions:raise RuntimeError('No Fabric '+MC+' artifact for '+project)
   versions.sort(key=lambda v:(v['version_type']=='release',v['date_published']),reverse=True);v=versions[0]
  if v['project_id'] in seen:return
- assert '26.1.2' in v['game_versions'] and 'fabric' in v['loaders'],v['name']
+ assert MC in v['game_versions'] and 'fabric' in v['loaders'],v['name']
  seen.add(v['project_id'])
  f=next((f for f in v['files'] if f.get('primary')),v['files'][0]);fetch(f['url'],f['filename'],f['hashes'],'modrinth:'+v['project_id'],v['version_number'])
  for d in v['dependencies']:
   if d['dependency_type']=='required':resolve(d.get('project_id'),d.get('version_id'))
-for project in ['endrem','farmers-delight-refabricated','dungeons-and-taverns','jei','jade','sodium','lithium','ferrite-core','modmenu','appleskin','cloth-config']:
+# Released suite mods come from Modrinth, like any other player would get them.
+for project in ['endrem','farmers-delight-refabricated','dungeons-and-taverns','travelersbackpack','jei','jade','sodium','lithium','ferrite-core','modmenu','appleskin','cloth-config','spelunker-update','fishingfrenzy','sagittary']:
  resolve(project)
-# Reuse previously verified GitHub artifacts; fetch release metadata only on first resolution.
-def github(repository,tag,version):
- previous_path=ROOT/'modpacks/codex-survival/mods.lock.json'
- previous=json.loads(previous_path.read_text())['mods'] if previous_path.exists() else []
- prior=next((m for m in previous if m['source']=='github:'+repository and m['version']==version),None)
- if prior:
-  fetch(prior['url'],prior['file'],{'sha512':prior['sha512']},prior['source'],version);return
- release=json.loads(get('https://api.github.com/repos/'+repository+'/releases/tags/'+urllib.parse.quote(tag,safe='')))
- a=next(a for a in release['assets'] if 'fabric' in a['name'].lower() and a['name'].endswith('.jar'))
- digest=a.get('digest') or '';hashes={'sha256':digest.split(':',1)[1]} if digest.startswith('sha256:') else {}
- fetch(a['browser_download_url'],a['name'],hashes,'github:'+repository,version)
-github('MrCrayfish/Backpacked','v3.0.4+26.1.2','3.0.4+26.1.2')
-github('MrCrayfish/Framework','v0.13.23+26.1.2','0.13.23+26.1.2')
 resolve('architectury-api')
 # Existing local distribution artifacts; never select raw/source/dev or another game version.
-for mod,pattern in [('codex','build/libs/26.1.2-fabric/codex-fabric-26.1.2-0.1.0.jar'),('spelunkery','../spelunkery/build/publishing/github-assets/spelunkery-fabric-26.1.2-1.0.2.jar'),('fishingfrenzy','../fishingfrenzy/build/publishing/github-assets/fishingfrenzy-fabric-26.1.2-1.2.3.jar'),('combo','../combo/fabric/build/libs/combo-fabric-26.1.2-0.1.0.jar'),('sagittary','../sagittary/build/publishing/github-assets/sagittary-fabric-26.1.2-2.0.1.jar')]:
+# Unreleased suite mods: local distribution builds for this exact version.
+for mod,pattern in [('codex',f'build/libs/{MC}-fabric/codex-fabric-{MC}-0.1.0.jar'),('combo',f'../combo/build/libs/{MC}-fabric/combo-fabric-{MC}-0.1.2.jar')]:
  p=(ROOT/pattern).resolve();assert p.is_file(),p
  with zipfile.ZipFile(p) as z:meta=json.loads(z.read('fabric.mod.json'));assert meta['id']==mod
  shutil.copy2(p,DEST/p.name);lock.append({'file':p.name,'sha512':hashlib.sha512(p.read_bytes()).hexdigest(),'source':'local:'+mod,'version':meta['version'],'metadata':meta})
-(ROOT/'modpacks/codex-survival/mods.lock.json').write_text(json.dumps({'minecraft':'26.1.2','loader':'fabric','loader_version':'0.19.5','mods':lock},indent=2)+'\n')
+(ROOT/'modpacks/codex-survival/mods.lock.json').write_text(json.dumps({'minecraft':MC,'loader':'fabric','loader_version':LOADER,'mods':lock},indent=2)+'\n')
 print('LOCKED',len(lock),'artifacts',flush=True)
