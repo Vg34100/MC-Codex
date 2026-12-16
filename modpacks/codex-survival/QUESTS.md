@@ -10,7 +10,7 @@
 - **First Iron** — Obtain four iron ingots for equipment and tools.
 - **Somewhere to Return** — Obtain any bed and establish a respawn point before a long trip.
 - **Bring a Shield** — Obtain a shield. Combo adds timed parries and stamina; its Mod Menu settings explain the controls. Practice blocking before your next expedition.
-- **Pack for the Trip** — Obtain a Backpacked backpack. Its pack recipe uses leather, canvas and bronze; check JEI.
+- **Pack for the Trip** — Make a Traveler's Backpack. It holds a lot, has two fluid tanks, and you can sleep in its sleeping bag. Check JEI for the recipe.
 - **Spare Building Supplies** — Optional exchange: deliver 16 cobblestone and 8 oak logs for 8 coal. Your equipment progression does not depend on this contract.
 
 ## workshop
