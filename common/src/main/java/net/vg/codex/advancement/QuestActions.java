@@ -45,7 +45,7 @@ public final class QuestActions {
     }
     private static String unavailable(ServerPlayer p, Identifier id, JsonObject q, JsonObject s, String fallback) {
         if (!QuestCycles.eligible(p, id, s)) return "You joined after this party cycle began. Join the next cycle.";
-        if (!QuestRuntime.unlocked(p, q)) return "Choose the required story chapter first.";
+        if (!QuestRuntime.unlocked(p, q)) return "This quest is locked.";
         if (QuestDefinitions.managedLocal(q) && !QuestDefinitions.flag(s, "accepted")) return "Accept the quest first.";
         if (s.has("next_available") && s.get("next_available").getAsLong() > System.currentTimeMillis()) return "Not available yet.";
         return fallback;

@@ -4,17 +4,20 @@
       "id": "minecraft:crafting_table"
     },
     "title": "Set Up Camp",
-    "description": "Make or pick up a crafting table to get your camp started.",
+    "description": "Get a crafting table and a chest.",
     "show_toast": true,
     "announce_to_chat": false
   },
   "criteria": {
-    "table": {
+    "camp": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "minecraft:crafting_table"
+          },
+          {
+            "items": "minecraft:chest"
           }
         ]
       }

@@ -27,10 +27,33 @@ public final class QuestRuntime {
         JsonObject all = states(p, id); all.add(id.toString(), state); AtomicJson.write(QuestCycles.file(p, id), all);
     }
     public static boolean unlocked(ServerPlayer p, JsonObject definition) {
+        return choiceMet(p, definition) && missing(p, definition) == null;
+    }
+    private static boolean choiceMet(ServerPlayer p, JsonObject definition) {
         if (!definition.has("requires_choice")) return true;
         JsonObject gate = definition.getAsJsonObject("requires_choice");
         JsonObject prior = state(p, Identifier.parse(gate.get("quest").getAsString()));
         return prior.has("choice") && prior.get("choice").getAsString().equals(gate.get("choice").getAsString());
+    }
+    /** First unfinished entry of "requires" (a quest id, or a list where any one is enough), or null. */
+    private static JsonElement missing(ServerPlayer p, JsonObject definition) {
+        if (!definition.has("requires")) return null;
+        for (JsonElement need : definition.getAsJsonArray("requires")) {
+            boolean met = false;
+            if (need.isJsonArray()) { for (JsonElement any : need.getAsJsonArray()) met |= finished(p, Identifier.parse(any.getAsString())); }
+            else met = finished(p, Identifier.parse(need.getAsString()));
+            if (!met) return need;
+        }
+        return null;
+    }
+    private static boolean finished(ServerPlayer p, Identifier id) {
+        AdvancementHolder h = p.level().getServer().getAdvancements().get(id);
+        if (h != null && p.getAdvancements().getOrStartProgress(h).isDone()) return true;
+        return QuestDefinitions.get(id) != null && QuestDefinitions.managed(id) && QuestDefinitions.flag(state(p, id), "completed");
+    }
+    private static String questTitle(ServerPlayer p, String id) {
+        var h = p.level().getServer().getAdvancements().get(Identifier.parse(id));
+        return h != null && h.value().display().isPresent() ? h.value().display().get().getTitle().getString() : id;
     }
     public static boolean ready(ServerPlayer p, Identifier id) {
         JsonObject definition = QuestDefinitions.get(id);
@@ -210,7 +233,14 @@ public final class QuestRuntime {
             for (JsonElement choice : q.getAsJsonObject("dialogue").getAsJsonArray("choices")) choicePending |= QuestConditions.available(p, choice.getAsJsonObject()) && QuestDefinitions.choiceAvailable(choice.getAsJsonObject(), ready, dialogueStarted(p, id, q, s));
         out.addProperty("choice_pending", choicePending);
         out.addProperty("choice", s.has("choice")); out.addProperty("available_in", wait);
-        if (!unlocked) out.addProperty("reason", excluded ? "Unavailable: you chose the other story branch." : "Choose this story branch first.");
+        JsonElement need = choiceMet(p, q) ? missing(p, q) : null;
+        if (need != null) {
+            java.util.List<String> names = new java.util.ArrayList<>();
+            if (need.isJsonArray()) for (JsonElement any : need.getAsJsonArray()) names.add(questTitle(p, any.getAsString()));
+            else names.add(questTitle(p, need.getAsString()));
+            out.addProperty("reason", "Locked. Finish " + String.join(" or ", names) + " first.");
+        }
+        else if (!unlocked) out.addProperty("reason", excluded ? "Unavailable: you chose the other story branch." : "Choose this story branch first.");
         else if (!eligible) out.addProperty("reason", "You joined after this round started. You can take part in the next one.");
         return out;
     }

@@ -1,11 +1,10 @@
 {
-  "parent": "codex_demo:camp_chronicle/communal",
   "display": {
     "icon": {
-      "id": "minecraft:apple"
+      "id": "minecraft:hay_block"
     },
     "title": "A Share for Everyone",
-    "description": "Deliver 4 sticks between you. Each party member gets an apple. Leaving the party gives up an unclaimed share.",
+    "description": "Deliver 12 wheat as a party. Everyone gets their own reward.",
     "show_toast": true,
     "announce_to_chat": false
   },
@@ -14,9 +13,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "requirements": [
-    [
-      "deliver"
-    ]
-  ]
+  "parent": "codex_demo:camp_chronicle/farm"
 }

@@ -1,27 +1,93 @@
 {
-  "codex_demo:camp_chronicle/review_kit": {
+  "codex_demo:camp_chronicle/builder": {
+    "experience": 10,
     "codex_items": [
       {
-        "id": "minecraft:oak_log",
+        "id": "minecraft:bread",
+        "count": 3
+      },
+      {
+        "id": "minecraft:torch",
+        "count": 8
+      }
+    ]
+  },
+  "codex_demo:camp_chronicle/wanderer": {
+    "experience": 10,
+    "codex_items": [
+      {
+        "id": "minecraft:bread",
+        "count": 3
+      },
+      {
+        "id": "minecraft:torch",
+        "count": 8
+      }
+    ]
+  },
+  "codex_demo:camp_chronicle/stone": {
+    "experience": 10,
+    "codex_items": [
+      {
+        "id": "minecraft:furnace",
+        "count": 1
+      },
+      {
+        "id": "minecraft:coal",
+        "count": 8
+      }
+    ]
+  },
+  "codex_demo:camp_chronicle/iron": {
+    "experience": 15,
+    "codex_items": [
+      {
+        "id": "minecraft:bucket",
+        "count": 1
+      }
+    ]
+  },
+  "codex_demo:camp_chronicle/diamonds": {
+    "experience": 20,
+    "codex_items": [
+      {
+        "id": "minecraft:torch",
+        "count": 16
+      },
+      {
+        "id": "minecraft:bread",
+        "count": 4
+      }
+    ]
+  },
+  "codex_demo:camp_chronicle/obsidian": {
+    "experience": 20,
+    "codex_items": [
+      {
+        "id": "minecraft:flint_and_steel",
+        "count": 1
+      }
+    ]
+  },
+  "codex_demo:camp_chronicle/nether": {
+    "experience": 30,
+    "codex_items": [
+      {
+        "id": "minecraft:golden_helmet",
+        "count": 1
+      }
+    ]
+  },
+  "codex_demo:camp_chronicle/farm": {
+    "experience": 10,
+    "codex_items": [
+      {
+        "id": "minecraft:carrot",
         "count": 4
       },
       {
-        "id": "minecraft:cobblestone",
-        "count": 8
-      },
-      {
-        "id": "codex:treasure_bag",
-        "count": 1,
-        "components": {
-          "minecraft:custom_data": {
-            "codex_pool": "codex_demo:codex_treasure/field_provisions"
-          },
-          "minecraft:custom_name": {
-            "text": "Camp Satchel"
-          }
-        },
-        "bag_pool": "codex_demo:codex_treasure/field_provisions",
-        "bag_name": "Camp Satchel"
+        "id": "minecraft:potato",
+        "count": 4
       }
     ]
   },
@@ -42,42 +108,22 @@
         "bag_pool": "codex_demo:codex_treasure/field_provisions",
         "bag_name": "Camp Satchel"
       }
-    ],
-    "loot": [
-      "codex_demo:codex_treasure/field_provisions"
     ]
   },
-  "codex_demo:camp_chronicle/trail": {
-    "codex_items": [
-      {
-        "id": "minecraft:torch",
-        "count": 4
-      }
-    ]
-  },
-  "codex_demo:camp_chronicle/builder": {
+  "codex_demo:camp_chronicle/shelter": {
     "experience": 10,
     "codex_items": [
       {
-        "id": "minecraft:bread",
-        "count": 3
+        "id": "minecraft:white_bed",
+        "count": 1
       }
     ]
   },
-  "codex_demo:camp_chronicle/wanderer": {
-    "experience": 10,
+  "codex_demo:camp_chronicle/night_watch": {
+    "experience": 15,
     "codex_items": [
       {
-        "id": "minecraft:apple",
-        "count": 3
-      }
-    ]
-  },
-  "codex_demo:camp_chronicle/daily": {
-    "experience": 2,
-    "codex_items": [
-      {
-        "id": "minecraft:bread",
+        "id": "minecraft:shield",
         "count": 1
       }
     ]
@@ -85,29 +131,48 @@
   "codex_demo:camp_chronicle/communal": {
     "codex_items": [
       {
-        "id": "minecraft:bread",
-        "count": 4
+        "id": "minecraft:torch",
+        "count": 16
       },
       {
-        "id": "minecraft:torch",
-        "count": 8
+        "id": "minecraft:bread",
+        "count": 4
       }
     ]
   },
-  "codex_demo:camp_chronicle/timber": {
+  "codex_demo:camp_chronicle/heading": {
+    "experience": 5,
     "codex_items": [
       {
-        "id": "minecraft:apple",
-        "count": 2
+        "id": "minecraft:map",
+        "count": 1
       }
-    ],
-    "experience": 3
+    ]
+  },
+  "codex_demo:camp_chronicle/daily": {
+    "experience": 2,
+    "codex_items": [
+      {
+        "id": "codex:treasure_bag",
+        "count": 1,
+        "components": {
+          "minecraft:custom_data": {
+            "codex_pool": "codex_demo:codex_treasure/field_provisions"
+          },
+          "minecraft:custom_name": {
+            "text": "Camp Satchel"
+          }
+        },
+        "bag_pool": "codex_demo:codex_treasure/field_provisions",
+        "bag_name": "Camp Satchel"
+      }
+    ]
   },
   "codex_demo:camp_chronicle/everyone": {
     "codex_items": [
       {
-        "id": "minecraft:apple",
-        "count": 1
+        "id": "minecraft:bread",
+        "count": 3
       }
     ]
   }

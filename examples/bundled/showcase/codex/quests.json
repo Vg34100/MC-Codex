@@ -1,54 +1,25 @@
 {
   "codex_demo:camp_chronicle/root": {
+    "quest_tab": true,
     "dialogue": {
-      "intro": "Pick how you want to start.\n\nSet up camp: make a crafting table, a chest and a few torches.\n\nKeep exploring: take some food and find a forest.\n\nYou can only pick one.",
-      "complete": "Pick how you want to start.\n\nSet up camp: make a crafting table, a chest and a few torches.\n\nKeep exploring: take some food and find a forest.\n\nYou can only pick one.",
+      "intro": "Time to get started. You can set up camp here, or keep exploring for now.\n\nSetting up camp means getting a crafting table and a chest. Exploring means finding a forest first.\n\nEither way you end up on the same quests after. You can only pick one though.",
+      "speaker": "Field Notes",
+      "speaker_icon": "minecraft:book",
+      "animate": true,
       "choices": [
         {
           "id": "campkeeper",
           "label": "Set up camp",
-          "text": "Camp it is. Start with a crafting table.",
+          "text": "Camp it is. Grab a crafting table and a chest.",
           "next_quest": "codex_demo:camp_chronicle/builder"
         },
         {
           "id": "wanderer",
           "label": "Keep exploring",
-          "text": "Take some food and find a forest.",
+          "text": "Exploring it is. Go find a forest.",
           "next_quest": "codex_demo:camp_chronicle/wanderer"
         }
-      ],
-      "speaker": "Field Notes",
-      "speaker_icon": "minecraft:book",
-      "animate": true,
-      "progress": "Pick how you want to start.\n\nSet up camp: make a crafting table, a chest and a few torches.\n\nKeep exploring: take some food and find a forest.\n\nYou can only pick one."
-    },
-    "quest_tab": true
-  },
-  "codex_demo:camp_chronicle/supply": {
-    "acceptance": true,
-    "repeat": {
-      "enabled": true,
-      "cooldown_seconds": 30
-    },
-    "dialogue": {
-      "intro": "Bring 4 oak logs and 8 cobblestone for the camp.",
-      "progress": "You can hand them in a few at a time.",
-      "complete": "Done. Take the food and the Camp Satchel. You can do this again in 30 seconds.",
-      "speaker": "Field Notes",
-      "speaker_icon": "minecraft:chest",
-      "animate": true
-    }
-  },
-  "codex_demo:camp_chronicle/trail": {
-    "acceptance": true,
-    "repeat": {
-      "enabled": true,
-      "cooldown_seconds": 15
-    },
-    "dialogue": {
-      "intro": "Accept, then jump five times.",
-      "progress": "Five jumps. Only the ones after accepting count.",
-      "complete": "Done. Take the torches."
+      ]
     }
   },
   "codex_demo:camp_chronicle/builder": {
@@ -58,17 +29,11 @@
       "choice": "campkeeper"
     },
     "dialogue": {
-      "intro": "Make a crafting table, or pick one up.",
-      "complete": "Done. Take the supplies.",
+      "intro": "First things first, get a crafting table and a chest.",
+      "progress": "Still need a crafting table and a chest in your inventory.",
+      "complete": "Nice, that's the camp started. Next up is stone tools.",
       "speaker": "Field Notes",
-      "speaker_icon": "minecraft:crafting_table",
-      "animate": true,
-      "progress": "Get a crafting table into your inventory."
-    },
-    "celebration": {
-      "enabled": true,
-      "title": "Camp Started",
-      "sound": "minecraft:ui.toast.challenge_complete"
+      "speaker_icon": "minecraft:crafting_table"
     }
   },
   "codex_demo:camp_chronicle/wanderer": {
@@ -78,135 +43,239 @@
       "choice": "wanderer"
     },
     "dialogue": {
-      "intro": "Find a forest.",
-      "complete": "Done. Claim your reward.",
+      "intro": "Go find a forest and see what's out there.",
+      "progress": "It has to be a regular Forest. Birch and dark forests don't count.",
+      "complete": "Nice find. Next up is stone tools.",
       "speaker": "Field Notes",
-      "speaker_icon": "minecraft:compass",
-      "animate": true,
-      "progress": "It has to be a normal Forest biome. Birch and dark forests don't count."
+      "speaker_icon": "minecraft:compass"
+    }
+  },
+  "codex_demo:camp_chronicle/stone": {
+    "acceptance": true,
+    "requires": [
+      [
+        "codex_demo:camp_chronicle/builder",
+        "codex_demo:camp_chronicle/wanderer"
+      ]
+    ],
+    "dialogue": {
+      "intro": "Wooden tools won't last long. Make a wooden pickaxe if you don't have one and mine 16 stone.",
+      "progress": "Keep mining. Only stone you mine after accepting counts.",
+      "complete": "Good job. Here's a furnace and some coal, you'll need them for iron."
+    }
+  },
+  "codex_demo:camp_chronicle/iron": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/stone"
+    ],
+    "dialogue": {
+      "intro": "Time for iron. Mine some iron ore and smelt it. 3 ingots is enough for an iron pickaxe.",
+      "progress": "Get 3 iron ingots in your inventory.",
+      "complete": "Nice progress. Take this bucket, it's for the farm."
+    }
+  },
+  "codex_demo:camp_chronicle/diamonds": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/iron"
+    ],
+    "dialogue": {
+      "intro": "Diamonds are deep, mostly around Y -58. You'll need an iron pickaxe to mine them, and 3 makes a pickaxe.",
+      "progress": "Keep digging. You need 3 diamonds.",
+      "complete": "Nice, diamonds! Make a diamond pickaxe, you need it for obsidian."
+    }
+  },
+  "codex_demo:camp_chronicle/obsidian": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/diamonds"
+    ],
+    "dialogue": {
+      "intro": "Pour water on still lava to make obsidian, then mine it with your diamond pickaxe. A portal needs 10.",
+      "progress": "Get 10 obsidian in your inventory.",
+      "complete": "That's enough for a portal. Here's a flint and steel to light it."
+    }
+  },
+  "codex_demo:camp_chronicle/nether": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/obsidian"
+    ],
+    "dialogue": {
+      "intro": "Build a 4 by 5 obsidian frame and light it. Bring food and spare blocks, it's rough in there.",
+      "progress": "Go through the portal.",
+      "complete": "You made it! Wear this gold helmet and piglins will leave you alone."
     },
     "celebration": {
       "enabled": true,
-      "title": "The road continues",
+      "title": "Into the Nether",
       "sound": "minecraft:ui.toast.challenge_complete"
     }
   },
-  "codex_demo:camp_chronicle/daily": {
+  "codex_demo:camp_chronicle/farm": {
     "acceptance": true,
-    "repeat": {
-      "enabled": true,
-      "schedule": "daily_utc",
-      "scope": "personal"
-    },
+    "requires": [
+      "codex_demo:camp_chronicle/iron"
+    ],
     "dialogue": {
-      "intro": "Deliver 2 sticks for some food. Resets every day.",
-      "progress": "Deliver 2 sticks.",
-      "complete": "Done for today. Resets at 00:00 UTC."
-    }
-  },
-  "codex_demo:camp_chronicle/communal": {
-    "acceptance": true,
-    "repeat": {
-      "enabled": true,
-      "schedule": "cooldown",
-      "cooldown_seconds": 30,
-      "scope": "party"
-    },
-    "dialogue": {
-      "intro": "Deliver 8 cobblestone. If you're in a party, everyone's deliveries count.",
-      "progress": "Everyone in your party can deliver to this. There's one reward for the whole party.",
-      "complete": "Done. One person claims the reward for the party."
-    }
-  },
-  "codex_demo:camp_chronicle/timber": {
-    "acceptance": true,
-    "repeat": {
-      "enabled": true,
-      "cooldown_seconds": 15
-    },
-    "requires_choice": {
-      "quest": "codex_demo:camp_chronicle/root",
-      "choice": "campkeeper"
-    },
-    "dialogue": {
-      "intro": "Deliver 4 logs of any kind and 1 oak log named Camp Timber. Name it with an anvil.",
-      "progress": "The named log doesn't count toward the 4 logs.",
-      "complete": "Done. Claim your reward."
-    }
-  },
-  "codex_demo:camp_chronicle/everyone": {
-    "acceptance": true,
-    "repeat": {
-      "enabled": true,
-      "scope": "party",
-      "rewards": "each",
-      "cooldown_seconds": 15
-    },
-    "dialogue": {
-      "intro": "Deliver 4 sticks as a party. Everyone in the party when you accept gets an apple.",
-      "complete": "Done. Everyone claims their own apple before you start the next one.",
-      "progress": "Everyone's sticks count. Each player claims their own apple."
+      "intro": "Hunting for food gets old. Plant some seeds next to water and harvest 16 wheat. You can fill that bucket at any water source.",
+      "progress": "Get 16 wheat in your inventory.",
+      "complete": "Good job. Plant these carrots and potatoes too."
     }
   },
   "codex_demo:camp_chronicle/letters": {
     "dialogue": {
-      "intro": "Write a letter home. The camp and trip letters unlock after those quests.",
+      "intro": "Want to write a letter home? More letters unlock as you go.",
+      "progress": "Pick what to write about.",
       "complete": "Write a letter home.",
       "choices": [
         {
           "id": "camp_report",
           "label": "Write about the camp",
-          "text": "Got the camp started. Not much yet, but there's somewhere to keep my stuff.",
+          "text": "Set up a camp. Got a crafting table and a chest so far.",
           "when": [
             [
               {
-                "quest": "codex_demo:camp_chronicle/root",
-                "state": "choice",
-                "choice": "campkeeper"
-              }
-            ],
-            [
-              {
-                "quest": "codex_demo:camp_chronicle/timber",
+                "quest": "codex_demo:camp_chronicle/builder",
                 "state": "completed"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "road_report",
-          "label": "Write about the trip",
-          "text": "Found a forest and looked around. Might stay a while.",
-          "when": [
-            [
-              {
-                "quest": "codex_demo:camp_chronicle/root",
-                "state": "choice",
-                "choice": "wanderer"
-              }
-            ],
-            [
+              },
               {
                 "quest": "codex_demo:camp_chronicle/wanderer",
                 "state": "completed"
               }
             ]
           ]
+        },
+        {
+          "id": "diamond_report",
+          "label": "Write about the diamonds",
+          "text": "Found diamonds today. Made a pickaxe with them.",
+          "when": [
+            [
+              {
+                "quest": "codex_demo:camp_chronicle/diamonds",
+                "state": "completed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nether_report",
+          "label": "Write about the Nether",
+          "text": "Went through a Nether portal. Wearing gold so the piglins leave me alone.",
+          "when": [
+            [
+              {
+                "quest": "codex_demo:camp_chronicle/nether",
+                "state": "completed"
+              }
+            ]
+          ]
         }
-      ],
-      "progress": "Pick what to write about."
+      ]
+    }
+  },
+  "codex_demo:camp_chronicle/supply": {
+    "acceptance": true,
+    "requires": [
+      [
+        "codex_demo:camp_chronicle/builder",
+        "codex_demo:camp_chronicle/wanderer"
+      ]
+    ],
+    "repeat": {
+      "enabled": true,
+      "cooldown_seconds": 300
+    },
+    "dialogue": {
+      "intro": "The camp could use some materials. Bring 16 cobblestone and 8 logs of any kind for a Camp Satchel.",
+      "progress": "You can hand them in a few at a time.",
+      "complete": "Thanks! Use the satchel to open it. You can do this again in 5 minutes.",
+      "speaker": "Field Notes",
+      "speaker_icon": "minecraft:chest"
+    }
+  },
+  "codex_demo:camp_chronicle/shelter": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/supply"
+    ],
+    "dialogue": {
+      "intro": "Let's make the camp a bit nicer. Bring 32 planks of any kind and 8 glass.",
+      "progress": "You can hand them in a few at a time.",
+      "complete": "Looks way better. Here's a bed so you can skip the night."
+    }
+  },
+  "codex_demo:camp_chronicle/night_watch": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/stone"
+    ],
+    "dialogue": {
+      "intro": "Zombies keep wandering into camp. Kill 5 of them.",
+      "progress": "Only zombies you kill after accepting count.",
+      "complete": "Good job. Here's a shield, hold it in your off hand and right-click to block."
+    }
+  },
+  "codex_demo:camp_chronicle/communal": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/stone"
+    ],
+    "repeat": {
+      "enabled": true,
+      "schedule": "cooldown",
+      "cooldown_seconds": 600,
+      "scope": "party"
+    },
+    "dialogue": {
+      "intro": "The camp needs a lot of stone. Bring 64 cobblestone. If you're in a party, everyone's deliveries count.",
+      "progress": "Anyone in your party can hand stone in. There's one reward for the whole party.",
+      "complete": "That's a lot of stone, thanks! One of you claims the reward for the party."
     }
   },
   "codex_demo:camp_chronicle/heading": {
+    "requires": [
+      "codex_demo:camp_chronicle/iron"
+    ],
     "dialogue": {
-      "intro": "Make or find a compass. It points to world spawn.",
-      "complete": "Done. Remember it points to spawn, not your bed.",
-      "progress": "Get a compass into your inventory."
-    },
-    "celebration": {
+      "intro": "Make a compass from 4 iron and 1 redstone.",
+      "progress": "Get a compass in your inventory.",
+      "complete": "Nice. Here's a map to go with it."
+    }
+  },
+  "codex_demo:camp_chronicle/daily": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/farm"
+    ],
+    "repeat": {
       "enabled": true,
-      "title": "A Way Back",
-      "sound": "minecraft:ui.toast.challenge_complete"
+      "schedule": "daily_utc",
+      "scope": "personal"
+    },
+    "dialogue": {
+      "intro": "Deliver 6 wheat for a Camp Satchel. Resets every day.",
+      "progress": "Deliver 6 wheat.",
+      "complete": "Done for today. Resets at 00:00 UTC."
+    }
+  },
+  "codex_demo:camp_chronicle/everyone": {
+    "acceptance": true,
+    "requires": [
+      "codex_demo:camp_chronicle/farm"
+    ],
+    "repeat": {
+      "enabled": true,
+      "scope": "party",
+      "rewards": "each",
+      "cooldown_seconds": 300
+    },
+    "dialogue": {
+      "intro": "Deliver 12 wheat as a party. Everyone in the party when you accept gets 3 bread.",
+      "progress": "Everyone's wheat counts. Each player claims their own bread.",
+      "complete": "Nice teamwork! Everyone claims their own bread before you start the next one."
     }
   }
 }

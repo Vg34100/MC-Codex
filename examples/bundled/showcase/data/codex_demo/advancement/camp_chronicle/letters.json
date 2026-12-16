@@ -1,12 +1,11 @@
 {
-  "parent": "codex_demo:camp_chronicle/root",
   "display": {
     "icon": {
-      "id": "minecraft:writable_book"
+      "id": "minecraft:paper"
     },
-    "title": "Checking In",
-    "description": "Write about the camp or your trip. Replies unlock as you finish the related quests.",
-    "show_toast": false,
+    "title": "Letters Home",
+    "description": "Write a letter home. More letters unlock as you go.",
+    "show_toast": true,
     "announce_to_chat": false
   },
   "criteria": {
@@ -14,9 +13,5 @@
       "trigger": "minecraft:tick"
     }
   },
-  "requirements": [
-    [
-      "open_journal"
-    ]
-  ]
+  "parent": "codex_demo:camp_chronicle/root"
 }
