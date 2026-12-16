@@ -2,7 +2,7 @@
   "codex_demo:camp_chronicle/root": {
     "quest_tab": true,
     "dialogue": {
-      "intro": "Pick how you want to start.\n\nSet up camp: get a crafting table and a chest.\n\nKeep exploring: find a forest.\n\nBoth lead to the same quests after that. You can only pick one.",
+      "intro": "Time to get started. You can set up camp here, or keep exploring for now.\n\nSetting up camp means getting a crafting table and a chest. Exploring means finding a forest first.\n\nEither way you end up on the same quests after. You can only pick one though.",
       "speaker": "Field Notes",
       "speaker_icon": "minecraft:book",
       "animate": true,
@@ -10,13 +10,13 @@
         {
           "id": "campkeeper",
           "label": "Set up camp",
-          "text": "Get a crafting table and a chest.",
+          "text": "Camp it is. Grab a crafting table and a chest.",
           "next_quest": "codex_demo:camp_chronicle/builder"
         },
         {
           "id": "wanderer",
           "label": "Keep exploring",
-          "text": "Find a forest.",
+          "text": "Exploring it is. Go find a forest.",
           "next_quest": "codex_demo:camp_chronicle/wanderer"
         }
       ]
@@ -29,9 +29,9 @@
       "choice": "campkeeper"
     },
     "dialogue": {
-      "intro": "Get a crafting table and a chest.",
-      "progress": "Get a crafting table and a chest into your inventory.",
-      "complete": "Done. Next: stone tools.",
+      "intro": "First things first, get a crafting table and a chest.",
+      "progress": "Still need a crafting table and a chest in your inventory.",
+      "complete": "Nice, that's the camp started. Next up is stone tools.",
       "speaker": "Field Notes",
       "speaker_icon": "minecraft:crafting_table"
     }
@@ -43,9 +43,9 @@
       "choice": "wanderer"
     },
     "dialogue": {
-      "intro": "Find a forest.",
-      "progress": "It has to be a normal Forest. Birch and dark forests don't count.",
-      "complete": "Done. Next: stone tools.",
+      "intro": "Go find a forest and see what's out there.",
+      "progress": "It has to be a regular Forest. Birch and dark forests don't count.",
+      "complete": "Nice find. Next up is stone tools.",
       "speaker": "Field Notes",
       "speaker_icon": "minecraft:compass"
     }
@@ -59,9 +59,9 @@
       ]
     ],
     "dialogue": {
-      "intro": "Make a wooden pickaxe if you don't have one, then mine 16 stone.",
-      "progress": "16 stone. Only the stone mined after accepting counts.",
-      "complete": "Done. Use the furnace and coal to smelt iron."
+      "intro": "Wooden tools won't last long. Make a wooden pickaxe if you don't have one and mine 16 stone.",
+      "progress": "Keep mining. Only stone you mine after accepting counts.",
+      "complete": "Good job. Here's a furnace and some coal, you'll need them for iron."
     }
   },
   "codex_demo:camp_chronicle/iron": {
@@ -70,9 +70,9 @@
       "codex_demo:camp_chronicle/stone"
     ],
     "dialogue": {
-      "intro": "Mine iron ore and smelt it. 3 ingots is enough for an iron pickaxe.",
-      "progress": "Get 3 iron ingots into your inventory.",
-      "complete": "Done. Use the bucket for the farm."
+      "intro": "Time for iron. Mine some iron ore and smelt it. 3 ingots is enough for an iron pickaxe.",
+      "progress": "Get 3 iron ingots in your inventory.",
+      "complete": "Nice progress. Take this bucket, it's for the farm."
     }
   },
   "codex_demo:camp_chronicle/diamonds": {
@@ -81,9 +81,9 @@
       "codex_demo:camp_chronicle/iron"
     ],
     "dialogue": {
-      "intro": "Diamonds are deep, mostly around Y -58. You need an iron pickaxe to mine them. 3 makes a pickaxe.",
-      "progress": "Get 3 diamonds into your inventory.",
-      "complete": "Done. Make a diamond pickaxe. You need it to mine obsidian."
+      "intro": "Diamonds are deep, mostly around Y -58. You'll need an iron pickaxe to mine them, and 3 makes a pickaxe.",
+      "progress": "Keep digging. You need 3 diamonds.",
+      "complete": "Nice, diamonds! Make a diamond pickaxe, you need it for obsidian."
     }
   },
   "codex_demo:camp_chronicle/obsidian": {
@@ -92,9 +92,9 @@
       "codex_demo:camp_chronicle/diamonds"
     ],
     "dialogue": {
-      "intro": "Pour water on still lava to make obsidian, then mine it with a diamond pickaxe. A portal needs 10.",
-      "progress": "Get 10 obsidian into your inventory.",
-      "complete": "Done. Build the portal and light it with the flint and steel."
+      "intro": "Pour water on still lava to make obsidian, then mine it with your diamond pickaxe. A portal needs 10.",
+      "progress": "Get 10 obsidian in your inventory.",
+      "complete": "That's enough for a portal. Here's a flint and steel to light it."
     }
   },
   "codex_demo:camp_chronicle/nether": {
@@ -103,9 +103,9 @@
       "codex_demo:camp_chronicle/obsidian"
     ],
     "dialogue": {
-      "intro": "Build a 4 by 5 obsidian frame and light it. Bring food and spare blocks.",
+      "intro": "Build a 4 by 5 obsidian frame and light it. Bring food and spare blocks, it's rough in there.",
       "progress": "Go through the portal.",
-      "complete": "Done. Piglins leave you alone if you wear gold. Take the helmet."
+      "complete": "You made it! Wear this gold helmet and piglins will leave you alone."
     },
     "celebration": {
       "enabled": true,
@@ -119,14 +119,14 @@
       "codex_demo:camp_chronicle/iron"
     ],
     "dialogue": {
-      "intro": "Plant seeds next to water and harvest 16 wheat. Fill the bucket at any water source.",
-      "progress": "Get 16 wheat into your inventory.",
-      "complete": "Done. Plant the carrots and potatoes too."
+      "intro": "Hunting for food gets old. Plant some seeds next to water and harvest 16 wheat. You can fill that bucket at any water source.",
+      "progress": "Get 16 wheat in your inventory.",
+      "complete": "Good job. Plant these carrots and potatoes too."
     }
   },
   "codex_demo:camp_chronicle/letters": {
     "dialogue": {
-      "intro": "Write a letter home. More letters unlock as you finish quests.",
+      "intro": "Want to write a letter home? More letters unlock as you go.",
       "progress": "Pick what to write about.",
       "complete": "Write a letter home.",
       "choices": [
@@ -186,29 +186,25 @@
     ],
     "repeat": {
       "enabled": true,
-      "cooldown_seconds": 30
+      "cooldown_seconds": 300
     },
     "dialogue": {
-      "intro": "Deliver 16 cobblestone and 8 logs of any kind for a Camp Satchel.",
+      "intro": "The camp could use some materials. Bring 16 cobblestone and 8 logs of any kind for a Camp Satchel.",
       "progress": "You can hand them in a few at a time.",
-      "complete": "Done. Use the satchel to open it. You can do this again in 30 seconds.",
+      "complete": "Thanks! Use the satchel to open it. You can do this again in 5 minutes.",
       "speaker": "Field Notes",
       "speaker_icon": "minecraft:chest"
     }
   },
-  "codex_demo:camp_chronicle/timber": {
+  "codex_demo:camp_chronicle/shelter": {
     "acceptance": true,
     "requires": [
       "codex_demo:camp_chronicle/supply"
     ],
-    "repeat": {
-      "enabled": true,
-      "cooldown_seconds": 15
-    },
     "dialogue": {
-      "intro": "Deliver 4 logs of any kind and 1 oak log named Camp Timber. Name it with an anvil.",
-      "progress": "The named log doesn't count toward the 4 logs.",
-      "complete": "Done. Claim your reward."
+      "intro": "Let's make the camp a bit nicer. Bring 32 planks of any kind and 8 glass.",
+      "progress": "You can hand them in a few at a time.",
+      "complete": "Looks way better. Here's a bed so you can skip the night."
     }
   },
   "codex_demo:camp_chronicle/night_watch": {
@@ -217,9 +213,9 @@
       "codex_demo:camp_chronicle/stone"
     ],
     "dialogue": {
-      "intro": "Kill 5 zombies. They come out at night.",
-      "progress": "Only zombies killed after accepting count.",
-      "complete": "Done. Hold the shield in your off hand and right-click to block."
+      "intro": "Zombies keep wandering into camp. Kill 5 of them.",
+      "progress": "Only zombies you kill after accepting count.",
+      "complete": "Good job. Here's a shield, hold it in your off hand and right-click to block."
     }
   },
   "codex_demo:camp_chronicle/communal": {
@@ -230,13 +226,13 @@
     "repeat": {
       "enabled": true,
       "schedule": "cooldown",
-      "cooldown_seconds": 30,
+      "cooldown_seconds": 600,
       "scope": "party"
     },
     "dialogue": {
-      "intro": "Deliver 32 cobblestone. If you're in a party, everyone's deliveries count.",
-      "progress": "Everyone in your party can deliver to this. There's one reward for the whole party.",
-      "complete": "Done. One person claims the reward for the party."
+      "intro": "The camp needs a lot of stone. Bring 64 cobblestone. If you're in a party, everyone's deliveries count.",
+      "progress": "Anyone in your party can hand stone in. There's one reward for the whole party.",
+      "complete": "That's a lot of stone, thanks! One of you claims the reward for the party."
     }
   },
   "codex_demo:camp_chronicle/heading": {
@@ -244,9 +240,9 @@
       "codex_demo:camp_chronicle/iron"
     ],
     "dialogue": {
-      "intro": "Make a compass from 4 iron and 1 redstone. It points to world spawn.",
-      "progress": "Get a compass into your inventory.",
-      "complete": "Done. It points to spawn, not your bed."
+      "intro": "Make a compass from 4 iron and 1 redstone.",
+      "progress": "Get a compass in your inventory.",
+      "complete": "Nice. Here's a map to go with it."
     }
   },
   "codex_demo:camp_chronicle/daily": {
@@ -274,12 +270,12 @@
       "enabled": true,
       "scope": "party",
       "rewards": "each",
-      "cooldown_seconds": 15
+      "cooldown_seconds": 300
     },
     "dialogue": {
       "intro": "Deliver 12 wheat as a party. Everyone in the party when you accept gets 3 bread.",
       "progress": "Everyone's wheat counts. Each player claims their own bread.",
-      "complete": "Done. Everyone claims their own bread before you start the next one."
+      "complete": "Nice teamwork! Everyone claims their own bread before you start the next one."
     }
   }
 }

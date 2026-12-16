@@ -3,8 +3,8 @@
     "icon": {
       "id": "minecraft:compass"
     },
-    "title": "A Way Back",
-    "description": "Get a compass. It points to world spawn, not your bed.",
+    "title": "Find Your Way",
+    "description": "Make a compass.",
     "show_toast": true,
     "announce_to_chat": false
   },

@@ -110,12 +110,12 @@
       }
     ]
   },
-  "codex_demo:camp_chronicle/timber": {
-    "experience": 3,
+  "codex_demo:camp_chronicle/shelter": {
+    "experience": 10,
     "codex_items": [
       {
-        "id": "minecraft:apple",
-        "count": 2
+        "id": "minecraft:white_bed",
+        "count": 1
       }
     ]
   },
@@ -131,7 +131,11 @@
   "codex_demo:camp_chronicle/communal": {
     "codex_items": [
       {
-        "id": "minecraft:iron_ingot",
+        "id": "minecraft:torch",
+        "count": 16
+      },
+      {
+        "id": "minecraft:bread",
         "count": 4
       }
     ]

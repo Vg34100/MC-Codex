@@ -4,7 +4,7 @@
       "id": "minecraft:cobblestone"
     },
     "title": "For Everyone at Camp",
-    "description": "Deliver 32 cobblestone, alone or with your party. One reward for the whole party.",
+    "description": "Deliver 64 cobblestone, alone or with your party. Repeatable every 10 minutes.",
     "show_toast": true,
     "announce_to_chat": false
   },

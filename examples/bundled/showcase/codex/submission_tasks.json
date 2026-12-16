@@ -11,18 +11,15 @@
       }
     ]
   },
-  "codex_demo:camp_chronicle/timber#deliver": {
+  "codex_demo:camp_chronicle/shelter#deliver": {
     "items": [
       {
-        "tag": "minecraft:logs",
-        "count": 4
+        "tag": "minecraft:planks",
+        "count": 32
       },
       {
-        "id": "minecraft:oak_log",
-        "components": {
-          "minecraft:custom_name": "Camp Timber"
-        },
-        "count": 1
+        "id": "minecraft:glass",
+        "count": 8
       }
     ]
   },
@@ -30,7 +27,7 @@
     "items": [
       {
         "id": "minecraft:cobblestone",
-        "count": 32
+        "count": 64
       }
     ]
   },

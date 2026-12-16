@@ -1,10 +1,10 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:oak_log"
+      "id": "minecraft:glass"
     },
-    "title": "Marked Timber",
-    "description": "Deliver 4 logs and 1 oak log named Camp Timber. Name it with an anvil.",
+    "title": "A Proper Shelter",
+    "description": "Deliver 32 planks and 8 glass.",
     "show_toast": true,
     "announce_to_chat": false
   },
