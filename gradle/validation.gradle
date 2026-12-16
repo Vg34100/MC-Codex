@@ -56,7 +56,7 @@ loom {
             server()
             if (recipeProbe) vmArg '-Dcodex.test.recipe_probe=true'
             if (bundledProbe) vmArg '-Dcodex.test.bundled_probe=true'
-            else vmArg '-Dcodex.examples.disabled=true'
+            else if (recipeProbe || migrationProbe) vmArg '-Dcodex.examples.disabled=true'
             source scenarios
             runDir = testDirectory
             vmArg "-Dcodex.test.phase=${providers.gradleProperty('codex_test_phase').getOrElse('initial')}"

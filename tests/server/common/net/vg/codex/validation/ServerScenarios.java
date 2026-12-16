@@ -82,7 +82,12 @@ public final class ServerScenarios {
 
     private static void fixtures() {
         Path pack = AdvancementPackSync.externalPackDir();
-        for (String name : List.of("delivery", "reward", "normal", "random_auto", "partial", "failed_reward", "identity", "feedback_delivery", "predicate_delivery", "each_delivery", "conditional_story", "gui_story", "gui_chapter")) {
+        // Forge builds mods in parallel; let Codex finish installing its examples so neither write is lost.
+        Path ledger = pack.getParent().resolve("bundled_examples.json");
+        for (int i = 0; i < 300 && !Boolean.getBoolean("codex.examples.disabled") && !Files.exists(ledger); i++) {
+            try { Thread.sleep(100); } catch (InterruptedException error) { Thread.currentThread().interrupt(); break; }
+        }
+        for (String name : List.of("delivery", "reward", "normal", "random_auto", "partial", "failed_reward", "identity", "feedback_delivery", "predicate_delivery", "each_delivery", "jump_cycle", "conditional_story", "gui_story", "gui_chapter")) {
             JsonObject definition = json("""
                 {"criteria":{"done":{"trigger":"minecraft:impossible"}},
                  "display":{"icon":{"id":"minecraft:book"},"title":"Server scenario","description":"test","background":"minecraft:block/stone","show_toast":false,"announce_to_chat":false}}
@@ -96,7 +101,9 @@ public final class ServerScenarios {
             if (name.equals("random_auto")) definition.add("rewards", json("{\"loot\":[\"codex_test:codex_treasure/trial\"]}"));
             AtomicJson.write(pack.resolve("data/codex_test/advancement/" + name + ".json"), definition);
         }
-        JsonObject scaleRules=QuestDefinitions.all();
+        // Merge with the rules file on disk: on some loaders this runs before Codex loads it into memory.
+        JsonObject scaleRules=QuestDefinitions.all().deepCopy();
+        try { Path onDisk=pack.resolve("codex/quests.json"); if(Files.isRegularFile(onDisk)) json(Files.readString(onDisk)).entrySet().forEach(e->{ if(!scaleRules.has(e.getKey())) scaleRules.add(e.getKey(),e.getValue()); }); } catch (Exception error) { throw new IllegalStateException(error); }
         for (String key : List.of("root", "child", "hidden")) {
             JsonObject definition = json("{\"criteria\":{\"done\":{\"trigger\":\"minecraft:impossible\"}},\"display\":{\"icon\":{\"id\":\"minecraft:book\"},\"title\":\"Tab summary test\",\"description\":\"test\",\"background\":\"minecraft:block/stone\"}}");
             if (!key.equals("root")) { definition.addProperty("parent", "codex_test:tab/root"); definition.getAsJsonObject("display").remove("background"); }
@@ -104,20 +111,36 @@ public final class ServerScenarios {
             AtomicJson.write(pack.resolve("data/codex_test/advancement/tab/"+key+".json"), definition);
         }
         scaleRules.add("codex_test:tab/root", json("{\"quest_tab\":true}"));
+        scaleRules.add("codex_test:jump_cycle", json("{\"acceptance\":true,\"repeat\":{\"enabled\":true,\"cooldown_seconds\":15}}"));
         for(int i=0;i<=500;i++) {
             String path=i==0?"scale/root":"scale/node_"+i;
             JsonObject d=json("{\"criteria\":{\"done\":{\"trigger\":\"minecraft:impossible\"}},\"display\":{\"icon\":{\"id\":\"minecraft:book\"},\"title\":\"Scale scenario\",\"description\":\"Test-only overview node\",\"show_toast\":false,\"announce_to_chat\":false}}");
             if(i>0)d.addProperty("parent","codex_test:scale/root");else d.getAsJsonObject("display").addProperty("background","minecraft:block/stone");
             AtomicJson.write(pack.resolve("data/codex_test/advancement/"+path+".json"),d);scaleRules.add("codex_test:"+path,json("{\"acceptance\":true}"));
         }
+        // Repeat, party and daily mechanics use their own fixtures so showcase tuning can't break them.
+        for (String name : List.of("supply_cycle", "communal_cycle", "daily_cycle"))
+            AtomicJson.write(pack.resolve("data/codex_test/advancement/" + name + ".json"), json("{\"criteria\":{\"deliver\":{\"trigger\":\"minecraft:impossible\"}},\"display\":{\"icon\":{\"id\":\"minecraft:chest\"},\"title\":\"Cycle scenario\",\"description\":\"test\",\"background\":\"minecraft:block/stone\",\"show_toast\":false,\"announce_to_chat\":false}}"));
+        scaleRules.add("codex_test:supply_cycle", json("{\"acceptance\":true,\"repeat\":{\"enabled\":true,\"cooldown_seconds\":30}}"));
+        scaleRules.add("codex_test:communal_cycle", json("{\"acceptance\":true,\"repeat\":{\"enabled\":true,\"schedule\":\"cooldown\",\"cooldown_seconds\":30,\"scope\":\"party\"}}"));
+        scaleRules.add("codex_test:daily_cycle", json("{\"acceptance\":true,\"repeat\":{\"enabled\":true,\"schedule\":\"daily_utc\",\"scope\":\"personal\"}}"));
         AtomicJson.write(pack.resolve("codex/quests.json"),scaleRules);
         JsonObject rewards = json("{\"experience\":7,\"codex_items\":[{\"id\":\"minecraft:diamond\",\"count\":2}],\"recipes\":[\"minecraft:crafting_table\"],\"function\":\"codex_test:reward\"}");
         rewards.add("loot", JsonParser.parseString("[\"codex_test:codex_treasure/trial\"]"));
         TreasureLists.save(pack, Identifier.parse("codex_test:trial"), json("{\"name\":\"Trial Supplies\",\"rolls\":1,\"entries\":[{\"id\":\"minecraft:apple\",\"min\":2,\"max\":4,\"weight\":1},{\"id\":\"minecraft:bread\",\"min\":2,\"max\":4,\"weight\":3}]}"), Set.of());
         var rewardDefinitions = CodexQuestIO.readClaimableRewards(pack); rewardDefinitions.put(REWARD, rewards);
+        rewardDefinitions.put(Identifier.parse("codex_test:supply_cycle"), json("{\"experience\":5,\"codex_items\":[{\"id\":\"codex:treasure_bag\",\"count\":1,\"components\":{\"minecraft:custom_data\":{\"codex_pool\":\"codex_test:codex_treasure/trial\"},\"minecraft:custom_name\":{\"text\":\"Camp Satchel\"}},\"bag_pool\":\"codex_test:codex_treasure/trial\",\"bag_name\":\"Camp Satchel\"}],\"loot\":[\"codex_test:codex_treasure/trial\"]}"));
+        rewardDefinitions.put(Identifier.parse("codex_test:communal_cycle"), json("{\"codex_items\":[{\"id\":\"minecraft:bread\",\"count\":4},{\"id\":\"minecraft:torch\",\"count\":8}]}"));
+        rewardDefinitions.put(Identifier.parse("codex_test:daily_cycle"), json("{\"experience\":2,\"codex_items\":[{\"id\":\"minecraft:bread\",\"count\":1}]}"));
+        rewardDefinitions.put(Identifier.parse("codex_test:jump_cycle"), json("{\"codex_items\":[{\"id\":\"minecraft:torch\",\"count\":4}]}"));
+        var statisticDefinitions = CodexQuestIO.readStatisticTasks(pack); statisticDefinitions.put(CodexQuestIO.taskKey(Identifier.parse("codex_test:jump_cycle"), "done"), json("{\"id\":\"custom|minecraft:jump\",\"target\":5}"));
+        CodexQuestIO.writeStatisticTasks(pack, statisticDefinitions);
         CodexQuestIO.writeClaimableRewards(pack, rewardDefinitions);
         var submissionDefinitions = CodexQuestIO.readSubmissionTasks(pack); submissionDefinitions.put(CodexQuestIO.taskKey(DELIVERY, "done"), json("{\"items\":[{\"id\":\"minecraft:iron_ingot\",\"count\":5},{\"id\":\"minecraft:gold_ingot\",\"count\":2}]}"));
         submissionDefinitions.put(CodexQuestIO.taskKey(Identifier.parse("codex_test:feedback_delivery"), "done"), json("{\"items\":[{\"id\":\"minecraft:iron_ingot\",\"count\":1}]}"));
+        submissionDefinitions.put(CodexQuestIO.taskKey(Identifier.parse("codex_test:supply_cycle"), "deliver"), json("{\"items\":[{\"id\":\"minecraft:oak_log\",\"count\":4},{\"id\":\"minecraft:cobblestone\",\"count\":8}]}"));
+        submissionDefinitions.put(CodexQuestIO.taskKey(Identifier.parse("codex_test:communal_cycle"), "deliver"), json("{\"items\":[{\"id\":\"minecraft:cobblestone\",\"count\":8}]}"));
+        submissionDefinitions.put(CodexQuestIO.taskKey(Identifier.parse("codex_test:daily_cycle"), "deliver"), json("{\"items\":[{\"id\":\"minecraft:stick\",\"count\":2}]}"));
         CodexQuestIO.writeSubmissionTasks(pack, submissionDefinitions);
         try {
             Path function = pack.resolve("data/codex_test/function/reward.mcfunction");
@@ -173,9 +196,9 @@ public final class ServerScenarios {
         }
         if (phase.equals("restart")) {
             check("Advancement completion survives dedicated restart", a.getAdvancements().getOrStartProgress(server.getAdvancements().get(REWARD)).isDone());
-            Identifier supply = Identifier.parse("codex_demo:camp_chronicle/supply");
+            Identifier supply = Identifier.parse("codex_test:supply_cycle");
             check("Personal repeat cycle and claim survive restart", QuestRuntime.cycle(QuestRuntime.state(a, supply)) == 1 && QuestRuntime.ready(a, supply) && QuestTransactions.claim(a, supply, -1) == 0);
-            Identifier communal = Identifier.parse("codex_demo:camp_chronicle/communal"), daily = Identifier.parse("codex_demo:camp_chronicle/daily");
+            Identifier communal = Identifier.parse("codex_test:communal_cycle"), daily = Identifier.parse("codex_test:daily_cycle");
             check("Shared cycle and group claim survive restart", QuestRuntime.ready(a, communal) && QuestRuntime.ready(b, communal) && QuestTransactions.claim(b, communal, -1) == 0);
             check("Daily schedule and claim survive restart", QuestRuntime.ready(a, daily) && !QuestRuntime.accept(a, daily) && QuestTransactions.claim(a, daily, -1) == 0);
             check("Dialogue choice survives restart", QuestRuntime.state(a, Identifier.parse("codex_demo:camp_chronicle/root")).get("choice").getAsString().equals("campkeeper"));
@@ -189,7 +212,7 @@ public final class ServerScenarios {
         /*PacketFragmentScenarios.run(ServerScenarios::check);
         *///?}
         check("Incomplete advancement cannot claim", QuestTransactions.claim(a, REWARD, -1) == 0);
-        check("Separate story-demo tree loads as ordinary advancements", server.getAdvancements().get(Identifier.parse("codex_demo:field_journal/root")) != null && server.getAdvancements().get(Identifier.parse("codex_demo:field_journal/workshop")) != null);
+        check("Camp Chronicle example chain loads as ordinary advancements", server.getAdvancements().get(Identifier.parse("codex_demo:camp_chronicle/root")) != null && server.getAdvancements().get(Identifier.parse("codex_demo:camp_chronicle/nether")) != null && server.getAdvancements().get(Identifier.parse("codex_demo:field_journal/root")) == null);
         Identifier enhancedVanillaId=Identifier.parse("minecraft:story/mine_stone");
         var enhancedVanilla=server.getAdvancements().get(enhancedVanillaId);
         check("Vanilla enhancement loads without replacing vanilla objectives", enhancedVanilla.value().criteria().containsKey("get_stone"));
@@ -533,14 +556,16 @@ public final class ServerScenarios {
         request(a, root, "watch", "confirm-choice");
         var confirmed = questPackets(a).stream().filter(p -> p instanceof net.vg.codex.network.QuestInfoPayload).map(p -> json(((net.vg.codex.network.QuestInfoPayload)p).json())).filter(i -> i.has("request")).findFirst();
         check("Read-only choice recovery observes saved state without replay", confirmed.isPresent() && confirmed.get().getAsJsonObject("state").get("choice").getAsString().equals("campkeeper") && confirmed.get().get("request").getAsString().equals("confirm-choice"));
-        request(a, Identifier.parse("codex_test:no_longer_exists"), "watch", "missing");
+        request(a, Identifier.parse("codex_test:no_longer_exists"), "accept", "missing");
         var missing = questPackets(a).stream().filter(p -> p instanceof net.vg.codex.network.QuestInfoPayload).map(p -> json(((net.vg.codex.network.QuestInfoPayload)p).json())).findFirst();
-        check("Unavailable advancement reads return an explicit failure", missing.isPresent() && !missing.get().getAsJsonObject("result").get("success").getAsBoolean());
+        check("Unavailable advancement actions return an explicit failure", missing.isPresent() && !missing.get().getAsJsonObject("result").get("success").getAsBoolean());
+        request(a, Identifier.parse("codex_test:no_longer_exists"), "watch", "missing");
+        check("Pinned quests a pack removed are dropped quietly", questPackets(a).stream().noneMatch(p -> p instanceof net.vg.codex.network.QuestInfoPayload));
         QuestReset.everything(a); net.vg.codex.network.QuestNetworking.reset(); questPackets(a);
     }
 
     private static void resetAndBranchScenarios(MinecraftServer server, ServerPlayer a, ServerPlayer b) throws Exception {
-        Identifier root = Identifier.parse("codex_demo:camp_chronicle/root"), supply = Identifier.parse("codex_demo:camp_chronicle/supply"),
+        Identifier root = Identifier.parse("codex_demo:camp_chronicle/root"), supply = Identifier.parse("codex_test:supply_cycle"),
             builder = Identifier.parse("codex_demo:camp_chronicle/builder"), wanderer = Identifier.parse("codex_demo:camp_chronicle/wanderer");
         var builderHolder = server.getAdvancements().get(builder); var wandererHolder = server.getAdvancements().get(wanderer);
         String builderCriterion = builderHolder.value().criteria().keySet().iterator().next();
@@ -571,7 +596,7 @@ public final class ServerScenarios {
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "advancement revoke CodexAlice everything");
         check("Repeated reset cannot resurrect completed sidecar criteria", !QuestRuntime.refresh(a, supply).has("accepted") && !a.getAdvancements().getOrStartProgress(server.getAdvancements().get(supply)).isDone());
         CodexPartyService.invite(a, b); CodexPartyService.accept(b);
-        Identifier communal = Identifier.parse("codex_demo:camp_chronicle/communal");
+        Identifier communal = Identifier.parse("codex_test:communal_cycle");
         QuestRuntime.choose(b, root, "wanderer"); QuestRuntime.accept(a, communal);
         a.getInventory().add(new ItemStack(Items.COBBLESTONE, 8)); QuestTransactions.submit(a, communal, "deliver", Optional.empty()); QuestTransactions.claim(a, communal, -1);
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "advancement revoke CodexAlice everything");
@@ -588,13 +613,13 @@ public final class ServerScenarios {
     }
 
     private static void lifecycleScenarios(MinecraftServer server, ServerPlayer a, ServerPlayer b) throws Exception {
-        Identifier root = Identifier.parse("codex_demo:camp_chronicle/root"), supply = Identifier.parse("codex_demo:camp_chronicle/supply"), trail = Identifier.parse("codex_demo:camp_chronicle/trail"), builder = Identifier.parse("codex_demo:camp_chronicle/builder");
+        Identifier root = Identifier.parse("codex_demo:camp_chronicle/root"), supply = Identifier.parse("codex_test:supply_cycle"), trail = Identifier.parse("codex_test:jump_cycle"), builder = Identifier.parse("codex_demo:camp_chronicle/builder");
         check("Camp Chronicle story and native branch advancements load", server.getAdvancements().get(root) != null && server.getAdvancements().get(builder) != null);
         check("Branch cannot accept before its required choice", !QuestRuntime.accept(a, builder));
         check("Dialogue choice persists and cannot be changed by replay", QuestRuntime.choose(a, root, "campkeeper") && !QuestRuntime.choose(a, root, "wanderer") && QuestRuntime.state(a, root).get("choice").getAsString().equals("campkeeper"));
         check("Chosen branch opens only for the choosing player", QuestRuntime.accept(a, builder) && !QuestRuntime.accept(b, builder));
         JsonObject beforeAcceptance = QuestActions.perform(a, supply, "submit", "deliver", Optional.empty(), -1);
-        check("Rejected delivery returns an accept-first GUI result without consumption", !beforeAcceptance.get("success").getAsBoolean() && beforeAcceptance.get("message").getAsString().contains("Accept this quest first") && (beforeAcceptance.getAsJsonObject("items").size() == 0));
+        check("Rejected delivery returns an accept-first GUI result without consumption", !beforeAcceptance.get("success").getAsBoolean() && beforeAcceptance.get("message").getAsString().contains("Accept the quest first") && (beforeAcceptance.getAsJsonObject("items").size() == 0));
         check("Saved story outcome links only the chosen chapter", java.util.stream.StreamSupport.stream(QuestRuntime.info(a, root).getAsJsonArray("outcomes").spliterator(),false).anyMatch(e -> e.getAsJsonObject().get("id").getAsString().equals(builder.toString())) && java.util.stream.StreamSupport.stream(QuestRuntime.info(a, root).getAsJsonArray("outcomes").spliterator(),false).noneMatch(e -> e.getAsJsonObject().get("id").getAsString().endsWith("/wanderer")));
         check("Unaccepted repeat quest cannot consume items or grant rewards", QuestTransactions.submit(a, supply, "deliver", Optional.empty()) == 0 && QuestTransactions.claim(a, supply, -1) == 0);
         JsonObject rule = QuestDefinitions.get(supply); rule.getAsJsonObject("repeat").addProperty("cooldown_seconds", 0); QuestDefinitions.save(supply, rule);
@@ -675,7 +700,7 @@ public final class ServerScenarios {
     }
 
     private static void sharedCycleScenarios(MinecraftServer server, ServerPlayer a, ServerPlayer b) throws Exception {
-        Identifier group = Identifier.parse("codex_demo:camp_chronicle/communal"), daily = Identifier.parse("codex_demo:camp_chronicle/daily"), trail = Identifier.parse("codex_demo:camp_chronicle/trail");
+        Identifier group = Identifier.parse("codex_test:communal_cycle"), daily = Identifier.parse("codex_test:daily_cycle"), trail = Identifier.parse("codex_test:jump_cycle");
         JsonObject groupRule = QuestDefinitions.get(group); groupRule.getAsJsonObject("repeat").addProperty("cooldown_seconds", 0); QuestDefinitions.save(group, groupRule);
         check("One acceptance starts the party's shared cycle", QuestRuntime.accept(a, group) && QuestRuntime.state(b, group).get("accepted").getAsBoolean() && QuestRuntime.state(b, group).getAsJsonArray("participants").size() == 2);
         a.getInventory().add(new ItemStack(Items.COBBLESTONE, 3)); b.getInventory().add(new ItemStack(Items.COBBLESTONE, 5));

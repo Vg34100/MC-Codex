@@ -63,7 +63,7 @@ quest("stone", parent="builder", x=180, y=90, icon="stone_pickaxe", title="Stone
           "complete": "Good job. Here's a furnace and some coal, you'll need them for iron."}},
       rewards={"experience": 10, "codex_items": items(("furnace", 1), ("coal", 8))})
 
-quest("iron", parent="stone", x=270, y=90, icon="iron_ingot", title="First Iron",
+quest("iron", parent="stone", x=270, y=30, icon="iron_ingot", title="First Iron",
       desc="Get 3 iron ingots.", criteria={"ingots": has(("iron_ingot", 3))},
       quest={"acceptance": True, "requires": [NS + "stone"], "dialogue": {
           "intro": "Time for iron. Mine some iron ore and smelt it. 3 ingots is enough for an iron pickaxe.",
@@ -71,7 +71,7 @@ quest("iron", parent="stone", x=270, y=90, icon="iron_ingot", title="First Iron"
           "complete": "Nice progress. Take this bucket, it's for the farm."}},
       rewards={"experience": 15, "codex_items": items(("bucket", 1))})
 
-quest("diamonds", parent="iron", x=360, y=60, icon="diamond", title="Diamonds", frame="goal",
+quest("diamonds", parent="iron", x=360, y=0, icon="diamond", title="Diamonds", frame="goal",
       desc="Get 3 diamonds.", criteria={"diamonds": has(("diamond", 3))},
       quest={"acceptance": True, "requires": [NS + "iron"], "dialogue": {
           "intro": "Diamonds are deep, mostly around Y -58. You'll need an iron pickaxe to mine them, and 3 makes a pickaxe.",
@@ -79,7 +79,7 @@ quest("diamonds", parent="iron", x=360, y=60, icon="diamond", title="Diamonds", 
           "complete": "Nice, diamonds! Make a diamond pickaxe, you need it for obsidian."}},
       rewards={"experience": 20, "codex_items": items(("torch", 16), ("bread", 4))})
 
-quest("obsidian", parent="diamonds", x=450, y=60, icon="obsidian", title="Obsidian",
+quest("obsidian", parent="diamonds", x=450, y=0, icon="obsidian", title="Obsidian",
       desc="Get 10 obsidian.", criteria={"obsidian": has(("obsidian", 10))},
       quest={"acceptance": True, "requires": [NS + "diamonds"], "dialogue": {
           "intro": "Pour water on still lava to make obsidian, then mine it with your diamond pickaxe. A portal needs 10.",
@@ -87,7 +87,7 @@ quest("obsidian", parent="diamonds", x=450, y=60, icon="obsidian", title="Obsidi
           "complete": "That's enough for a portal. Here's a flint and steel to light it."}},
       rewards={"experience": 20, "codex_items": items(("flint_and_steel", 1))})
 
-quest("nether", parent="obsidian", x=540, y=60, icon="netherrack", title="Into the Nether", frame="challenge",
+quest("nether", parent="obsidian", x=540, y=0, icon="netherrack", title="Into the Nether", frame="challenge",
       desc="Go through a Nether portal.",
       criteria={"nether": {"trigger": "minecraft:changed_dimension", "conditions": {"to": "minecraft:the_nether"}}},
       quest={"acceptance": True, "requires": [NS + "obsidian"], "dialogue": {
@@ -97,7 +97,7 @@ quest("nether", parent="obsidian", x=540, y=60, icon="netherrack", title="Into t
           "celebration": {"enabled": True, "title": "Into the Nether", "sound": "minecraft:ui.toast.challenge_complete"}},
       rewards={"experience": 30, "codex_items": items(("golden_helmet", 1))})
 
-quest("farm", parent="iron", x=360, y=120, icon="wheat", title="A Small Farm",
+quest("farm", parent="iron", x=360, y=60, icon="wheat", title="A Small Farm",
       desc="Get 16 wheat.", criteria={"wheat": has(("wheat", 16))},
       quest={"acceptance": True, "requires": [NS + "iron"], "dialogue": {
           "intro": "Hunting for food gets old. Plant some seeds next to water and harvest 16 wheat. You can fill that bucket at any water source.",
@@ -120,7 +120,7 @@ quest("letters", parent="root", x=0, y=180, icon="paper", title="Letters Home",
                "when": [[{"quest": NS + "nether", "state": "completed"}]]}]}})
 
 # Side quests: each shows one feature.
-quest("supply", parent="builder", x=180, y=0, icon="chest", title="Camp Supplies",
+quest("supply", parent="builder", x=180, y=-30, icon="chest", title="Camp Supplies",
       desc="Deliver 16 cobblestone and 8 logs. Repeatable every 5 minutes.", criteria={"deliver": IMPOSSIBLE},
       deliver=[{"id": "minecraft:cobblestone", "count": 16}, {"tag": "minecraft:logs", "count": 8}],
       quest={"acceptance": True, "requires": [[NS + "builder", NS + "wanderer"]], "repeat": {"enabled": True, "cooldown_seconds": 300}, "dialogue": {
@@ -130,7 +130,7 @@ quest("supply", parent="builder", x=180, y=0, icon="chest", title="Camp Supplies
           "speaker": "Field Notes", "speaker_icon": "minecraft:chest"}},
       rewards={"experience": 5, "codex_items": [SATCHEL]})
 
-quest("shelter", parent="supply", x=270, y=0, icon="glass", title="A Proper Shelter",
+quest("shelter", parent="supply", x=270, y=-30, icon="glass", title="A Proper Shelter",
       desc="Deliver 32 planks and 8 glass.", criteria={"deliver": IMPOSSIBLE},
       deliver=[{"tag": "minecraft:planks", "count": 32}, {"id": "minecraft:glass", "count": 8}],
       quest={"acceptance": True, "requires": [NS + "supply"], "dialogue": {
@@ -148,7 +148,7 @@ quest("night_watch", parent="stone", x=270, y=150, icon="stone_sword", title="Ni
           "complete": "Good job. Here's a shield, hold it in your off hand and right-click to block."}},
       rewards={"experience": 15, "codex_items": items(("shield", 1))})
 
-quest("communal", parent="stone", x=270, y=210, icon="cobblestone", title="For Everyone at Camp",
+quest("communal", parent="stone", x=180, y=150, icon="cobblestone", title="For Everyone at Camp",
       desc="Deliver 64 cobblestone, alone or with your party. Repeatable every 10 minutes.", criteria={"deliver": IMPOSSIBLE},
       deliver=[{"id": "minecraft:cobblestone", "count": 64}],
       quest={"acceptance": True, "requires": [NS + "stone"], "repeat": {"enabled": True, "schedule": "cooldown", "cooldown_seconds": 600, "scope": "party"}, "dialogue": {
@@ -157,7 +157,7 @@ quest("communal", parent="stone", x=270, y=210, icon="cobblestone", title="For E
           "complete": "That's a lot of stone, thanks! One of you claims the reward for the party."}},
       rewards={"codex_items": items(("torch", 16), ("bread", 4))})
 
-quest("heading", parent="iron", x=360, y=0, icon="compass", title="Find Your Way",
+quest("heading", parent="iron", x=450, y=30, icon="compass", title="Find Your Way",
       desc="Make a compass.", criteria={"compass": has("compass")},
       quest={"requires": [NS + "iron"], "dialogue": {
           "intro": "Make a compass from 4 iron and 1 redstone.",
@@ -165,7 +165,7 @@ quest("heading", parent="iron", x=360, y=0, icon="compass", title="Find Your Way
           "complete": "Nice. Here's a map to go with it."}},
       rewards={"experience": 5, "codex_items": items(("map", 1))})
 
-quest("daily", parent="farm", x=450, y=120, icon="bread", title="Daily Bread",
+quest("daily", parent="farm", x=450, y=90, icon="bread", title="Daily Bread",
       desc="Deliver 6 wheat. Resets every day at 00:00 UTC.", criteria={"deliver": IMPOSSIBLE},
       deliver=[{"id": "minecraft:wheat", "count": 6}],
       quest={"acceptance": True, "requires": [NS + "farm"], "repeat": {"enabled": True, "schedule": "daily_utc", "scope": "personal"}, "dialogue": {
@@ -173,7 +173,7 @@ quest("daily", parent="farm", x=450, y=120, icon="bread", title="Daily Bread",
           "progress": "Deliver 6 wheat.", "complete": "Done for today. Resets at 00:00 UTC."}},
       rewards={"experience": 2, "codex_items": [SATCHEL]})
 
-quest("everyone", parent="farm", x=450, y=180, icon="hay_block", title="A Share for Everyone",
+quest("everyone", parent="farm", x=360, y=120, icon="hay_block", title="A Share for Everyone",
       desc="Deliver 12 wheat as a party. Everyone gets their own reward.", criteria={"deliver": IMPOSSIBLE},
       deliver=[{"id": "minecraft:wheat", "count": 12}],
       quest={"acceptance": True, "requires": [NS + "farm"], "repeat": {"enabled": True, "scope": "party", "rewards": "each", "cooldown_seconds": 300}, "dialogue": {

@@ -18,23 +18,23 @@
     },
     "codex_demo:camp_chronicle/iron": {
       "x": 270,
-      "y": 90
+      "y": 30
     },
     "codex_demo:camp_chronicle/diamonds": {
       "x": 360,
-      "y": 60
+      "y": 0
     },
     "codex_demo:camp_chronicle/obsidian": {
       "x": 450,
-      "y": 60
+      "y": 0
     },
     "codex_demo:camp_chronicle/nether": {
       "x": 540,
-      "y": 60
+      "y": 0
     },
     "codex_demo:camp_chronicle/farm": {
       "x": 360,
-      "y": 120
+      "y": 60
     },
     "codex_demo:camp_chronicle/letters": {
       "x": 0,
@@ -42,31 +42,31 @@
     },
     "codex_demo:camp_chronicle/supply": {
       "x": 180,
-      "y": 0
+      "y": -30
     },
     "codex_demo:camp_chronicle/shelter": {
       "x": 270,
-      "y": 0
+      "y": -30
     },
     "codex_demo:camp_chronicle/night_watch": {
       "x": 270,
       "y": 150
     },
     "codex_demo:camp_chronicle/communal": {
-      "x": 270,
-      "y": 210
+      "x": 180,
+      "y": 150
     },
     "codex_demo:camp_chronicle/heading": {
-      "x": 360,
-      "y": 0
+      "x": 450,
+      "y": 30
     },
     "codex_demo:camp_chronicle/daily": {
       "x": 450,
-      "y": 120
+      "y": 90
     },
     "codex_demo:camp_chronicle/everyone": {
-      "x": 450,
-      "y": 180
+      "x": 360,
+      "y": 120
     }
   }
 }
