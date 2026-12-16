@@ -23,6 +23,12 @@ public final class QuestPropertiesScreen extends CodexScreen {
     public QuestPropertiesScreen(Screen parent, Identifier currentQuest, JsonObject metadata, Map<Identifier, JsonObject> definitions, Consumer<JsonObject> apply) {
         super(Component.literal("Quest Story & Rules")); this.parent = parent; this.currentQuest = currentQuest; this.apply = apply; this.definitions = definitions; draft = metadata.deepCopy();
     }
+    private void tabOption(String key, String label, int y, boolean root, String help) {
+        String value = draft.has(key) ? (draft.get(key).getAsBoolean() ? "on" : "off") : "default";
+        CycleButton<String> button = addRenderableWidget(CycleButton.builder((String v) -> Component.literal(switch (v) { case "on" -> "On"; case "off" -> "Off"; default -> "Default"; }), value)
+            .withValues("default", "on", "off").create(left, y, size, 20, Component.literal(label), (b, v) -> { if (v.equals("default")) draft.remove(key); else draft.addProperty(key, v.equals("on")); }));
+        button.active = root; button.setTooltip(Tooltip.create(Component.literal(help)));
+    }
     private JsonObject dialogue() { if (!draft.has("dialogue")) draft.add("dialogue", new JsonObject()); return draft.getAsJsonObject("dialogue"); }
     private JsonArray choices() { JsonObject d = dialogue(); if (!d.has("choices")) d.add("choices", new JsonArray()); return d.getAsJsonArray("choices"); }
     @Override protected void init() {
@@ -35,6 +41,10 @@ public final class QuestPropertiesScreen extends CodexScreen {
                 boolean root = definition != null && !definition.has("parent");
                 addRenderableWidget(CycleButton.onOffBuilder(QuestDefinitions.flag(draft, "quest_tab")).create(left, 64, size, 20,
                     Component.literal("Codex quest tab"), (b, value) -> draft.addProperty("quest_tab", value))).active = root;
+                tabOption("show_tab_early", "Show tab from the start", 94, root,
+                    "On: the tab is there before players earn anything in it. Default: on for tabs made in Codex, off for vanilla and other mods' tabs.");
+                tabOption("show_all_quests", "Show every quest", 124, root,
+                    "On: every quest in the tab shows from the start, greyed out until done. Off: vanilla's rule, quests appear two steps ahead of your progress. Default: on for tabs made in Codex, off for vanilla and other mods' tabs.");
             }
             case "Story" -> {
                 addRenderableWidget(CycleButton.builder((String v) -> Component.literal(switch (v) { case "intro" -> "Introduction"; case "progress" -> "In Progress"; default -> "Completion"; }), page).withValues("intro", "progress", "complete").create(left, 64, size, 20, Component.literal("Text"), (b, value) -> { page = value; rebuildWidgets(); }));

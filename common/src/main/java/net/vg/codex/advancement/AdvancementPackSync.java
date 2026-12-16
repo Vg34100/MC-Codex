@@ -67,6 +67,7 @@ public final class AdvancementPackSync {
         /*net.vg.codex.compat.v120.LegacyAdvancements.start(server);
         *///?}
         QuestState.initialize(server);
+        TabVisibility.attach(server);
         reload(server, () -> { });
     }
 
