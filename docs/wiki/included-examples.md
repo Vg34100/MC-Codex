@@ -1,6 +1,6 @@
 # What comes with Codex
 
-The downloaded mod includes six enhanced vanilla advancements and one separate, twelve-quest **Camp Chronicle** tab. These are small editable examples, not a complete modpack. No content mods, changed recipes, fixed map, NPCs, or mandatory quest board are included.
+The downloaded mod includes 24 enhanced vanilla advancements and one separate, twelve-quest **Camp Chronicle** tab. These are small editable examples, not a complete modpack. No content mods, changed recipes, fixed map, NPCs, or mandatory quest board are included.
 
 ## Vanilla field notes
 
@@ -15,7 +15,7 @@ These retain the original identifiers, parents, objectives, requirement groups a
 | We Need to Go Deeper | Into the Nether | Journal entry |
 | A Seedy Place | Grow Some Food | Journal entry |
 
-The rest of the vanilla trees keep their normal presentation. Vanilla advancement progress remains vanilla progress; the optional bread/XP claim is separate Codex state.
+The full set covers 24 advancements across the Story, Nether, End, Adventure and Husbandry tabs; the table shows the first six. The rest of the vanilla trees keep their normal presentation. Vanilla advancement progress remains vanilla progress; the optional bread/XP claim is separate Codex state.
 
 ## The Camp Chronicle
 

@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:story/follow_ender_eye",
+  "criteria": {
+    "entered_end": {
+      "conditions": {
+        "to": "minecraft:the_end"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": "Go through the End portal.",
+    "icon": {
+      "id": "minecraft:end_stone"
+    },
+    "title": "Into the End"
+  },
+  "requirements": [
+    [
+      "entered_end"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

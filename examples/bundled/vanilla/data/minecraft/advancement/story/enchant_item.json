@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:story/mine_diamond",
+  "criteria": {
+    "enchanted_item": {
+      "trigger": "minecraft:enchanted_item"
+    }
+  },
+  "display": {
+    "description": "Enchant an item at an enchanting table.",
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": "Enchanting"
+  },
+  "requirements": [
+    [
+      "enchanted_item"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

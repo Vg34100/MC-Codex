@@ -40,5 +40,124 @@
       "complete": "Done. 3 ingots make an iron pickaxe or a bucket.",
       "progress": "Smelt raw iron and take the ingot out."
     }
+  },
+  "minecraft:end/kill_dragon": {
+    "dialogue": {
+      "intro": "Kill the Ender Dragon. Destroy the End Crystals on the pillars first, or it keeps healing.",
+      "progress": "Kill the Ender Dragon.",
+      "complete": "Done. The exit portal in the middle takes you home."
+    }
+  },
+  "minecraft:end/root": {
+    "dialogue": {
+      "intro": "Go through the End portal in the stronghold. Bring blocks; you can land on an island away from the main one.",
+      "progress": "Enter the End.",
+      "complete": "Done. Don't look endermen in the eye."
+    }
+  },
+  "minecraft:nether/brew_potion": {
+    "dialogue": {
+      "intro": "Brew a potion. You need a brewing stand, blaze powder for fuel, water bottles and nether wart.",
+      "progress": "Take a brewed potion out of a brewing stand.",
+      "complete": "Done. Fire Resistance (magma cream) is the most useful one for the Nether."
+    }
+  },
+  "minecraft:nether/find_fortress": {
+    "dialogue": {
+      "intro": "Find a Nether fortress. They're dark brick and usually far from the portal.",
+      "progress": "Enter a Nether fortress.",
+      "complete": "Done. Blazes spawn here, and nether wart grows on the stairs."
+    }
+  },
+  "minecraft:nether/obtain_blaze_rod": {
+    "dialogue": {
+      "intro": "Kill a blaze in a fortress to get a blaze rod. Snowballs hurt them.",
+      "progress": "Get a blaze rod into your inventory.",
+      "complete": "Done. Blaze powder fuels brewing stands and makes Eyes of Ender."
+    }
+  },
+  "minecraft:nether/root": {
+    "dialogue": {
+      "intro": "Build a Nether portal and go through. Bring food and spare blocks.",
+      "progress": "Enter the Nether.",
+      "complete": "Done. Write down the portal's coordinates."
+    }
+  },
+  "minecraft:story/cure_zombie_villager": {
+    "dialogue": {
+      "intro": "Throw a Splash Potion of Weakness at a zombie villager, then use a golden apple on it. It takes a few minutes to cure.",
+      "progress": "Cure a zombie villager.",
+      "complete": "Done. Cured villagers give you cheaper trades."
+    }
+  },
+  "minecraft:story/deflect_arrow": {
+    "dialogue": {
+      "intro": "Hold a shield in your off hand and right-click to block an arrow.",
+      "progress": "Block a projectile with a shield.",
+      "complete": "Done."
+    }
+  },
+  "minecraft:story/enchant_item": {
+    "dialogue": {
+      "intro": "Enchant something at an enchanting table. You need lapis lazuli and levels.",
+      "progress": "Enchant an item.",
+      "complete": "Done. Bookshelves around the table give better enchantments."
+    }
+  },
+  "minecraft:story/enter_the_end": {
+    "dialogue": {
+      "intro": "Fill the End portal frame with Eyes of Ender and jump in.",
+      "progress": "Enter the End.",
+      "complete": "Done."
+    }
+  },
+  "minecraft:story/follow_ender_eye": {
+    "dialogue": {
+      "intro": "Throw Eyes of Ender and follow them to a stronghold. Bring spares; some break.",
+      "progress": "Enter a stronghold.",
+      "complete": "Done. The portal room needs up to 12 eyes."
+    }
+  },
+  "minecraft:story/form_obsidian": {
+    "dialogue": {
+      "intro": "Pour water on still lava to make obsidian, then mine it with a diamond pickaxe.",
+      "progress": "Get obsidian into your inventory.",
+      "complete": "Done. A Nether portal needs 10."
+    }
+  },
+  "minecraft:story/iron_tools": {
+    "dialogue": {
+      "intro": "Make an iron pickaxe. You need it to mine diamonds.",
+      "progress": "Craft an iron pickaxe.",
+      "complete": "Done."
+    }
+  },
+  "minecraft:story/lava_bucket": {
+    "dialogue": {
+      "intro": "Fill a bucket with lava. One bucket smelts 100 items in a furnace.",
+      "progress": "Fill a bucket with lava.",
+      "complete": "Done."
+    }
+  },
+  "minecraft:story/mine_diamond": {
+    "dialogue": {
+      "intro": "Diamonds are deep, mostly around Y -58. Mine them with an iron pickaxe or better.",
+      "progress": "Get a diamond into your inventory.",
+      "complete": "Done. Check for lava before you dig around the ore."
+    }
+  },
+  "minecraft:story/obtain_armor": {
+    "dialogue": {
+      "intro": "Make or find a piece of iron armor.",
+      "progress": "Get a piece of iron armor.",
+      "complete": "Done."
+    }
+  },
+  "minecraft:story/shiny_gear": {
+    "dialogue": {
+      "intro": "Make or find a piece of diamond armor.",
+      "progress": "Get a piece of diamond armor.",
+      "complete": "Done."
+    }
   }
 }
