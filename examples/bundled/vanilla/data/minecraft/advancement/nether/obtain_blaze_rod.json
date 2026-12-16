@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:nether/find_fortress",
+  "criteria": {
+    "blaze_rod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:blaze_rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Get a blaze rod.",
+    "icon": {
+      "id": "minecraft:blaze_rod"
+    },
+    "title": "Blaze Rods"
+  },
+  "requirements": [
+    [
+      "blaze_rod"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

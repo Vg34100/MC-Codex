@@ -48,6 +48,8 @@ public final class QuestDefinitions {
     }
     public static void validate(JsonObject object) {
         if (object.has("quest_tab")) flag(object, "quest_tab");
+        if (object.has("show_tab_early")) flag(object, "show_tab_early");
+        if (object.has("show_all_quests")) flag(object, "show_all_quests");
         if (object.toString().length() > 32_000) throw new IllegalArgumentException("Quest presentation is too large");
         if (object.has("celebration")) {
             JsonObject c=object.getAsJsonObject("celebration"); flag(c,"enabled");

@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:story/smelt_iron",
+  "criteria": {
+    "lava_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lava_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Fill a bucket with lava.",
+    "icon": {
+      "id": "minecraft:lava_bucket"
+    },
+    "title": "Lava Bucket"
+  },
+  "requirements": [
+    [
+      "lava_bucket"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -36,7 +36,7 @@ The optional story example includes **Field Provisions**, an editable weighted p
 
 ### Included showcase and development clients
 
-The downloaded mod and regular IDE clients now use the same **six vanilla enhancements and twelve-quest Camp Chronicle** selection. See [Included examples](included-examples.md) for the exact list, configuration, ownership protection and fresh-install behavior. No manual installer is needed.
+The downloaded mod and regular IDE clients now use the same **24 vanilla enhancements and twelve-quest Camp Chronicle** selection. See [Included examples](included-examples.md) for the exact list, configuration, ownership protection and fresh-install behavior. No manual installer is needed.
 
 Regular IntelliJ/Gradle client configurations may additionally load local unmodified Sagittary and Sleep Cycle companion JARs. Those JARs are not shipped with Codex. Their native tabs keep their original visibility rules; optional narrative sidecars are installed only when the corresponding mod is present. Disable development companion loading with `-Pcodex_dev_demo=false`; this does not disable bundled content. Use `config/codex-examples.json` for that.
 
@@ -71,6 +71,15 @@ Existing conflicting files or sidecar entries require `--replace`, which creates
 
 - **vanilla-enhanced** expands 24 existing vanilla advancements, retaining native objectives, parents and requirement groups. Getting cobblestone gains a small claimable provisions reward. This is a progression sample, not a complete rework of every vanilla tree.
 - **framework-showcase** creates the independent **Camp Chronicle** tab. It demonstrates GUI-authored choices, exclusive branches, delivery/statistic repeats, group/individual party rewards, treasure bags, conditional letters and milestone effects without NPCs, quest boards or fixed locations. The old **story-demo / Field Journal** remains a standalone legacy installer example; it is not added alongside Chronicle on fresh development launches.
+
+## Tab visibility
+
+Each tab's root quest has two options on the **Tab** page of Quest Story & Rules:
+
+- **Show tab from the start**: the tab is there before players earn anything in it.
+- **Show every quest**: every quest shows from the start, greyed out until done. Off uses vanilla's rule, where quests appear two steps ahead of your progress.
+
+Both default to on for tabs made in Codex and off for vanilla and other mods' tabs. In `codex/quests.json` they are `show_tab_early` and `show_all_quests` on the root quest.
 
 ## Parties and storage
 

@@ -13,6 +13,8 @@
   "mixins": [
     "ServerPlayerReceiptMixin",
     "AdvancementResetMixin",
-    "AdvancementBranchMixin"
+    "AdvancementBranchMixin",
+    "TabVisibilityMixin",
+    "TabRefreshMixin"
   ]
 }
