@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:netherrack"
+    },
+    "title": "Into the Nether",
+    "description": "Go through a Nether portal.",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "frame": "challenge"
+  },
+  "criteria": {
+    "nether": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_nether"
+      }
+    }
+  },
+  "parent": "codex_demo:camp_chronicle/obsidian"
+}

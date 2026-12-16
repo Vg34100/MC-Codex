@@ -1,11 +1,10 @@
 {
-  "parent": "codex_demo:camp_chronicle/root",
   "display": {
     "icon": {
-      "id": "minecraft:stick"
+      "id": "minecraft:bread"
     },
-    "title": "A Little Kindling",
-    "description": "Deliver 2 sticks for some food. Resets every day at 00:00 UTC.",
+    "title": "Daily Bread",
+    "description": "Deliver 6 wheat. Resets every day at 00:00 UTC.",
     "show_toast": true,
     "announce_to_chat": false
   },
@@ -13,5 +12,6 @@
     "deliver": {
       "trigger": "minecraft:impossible"
     }
-  }
+  },
+  "parent": "codex_demo:camp_chronicle/farm"
 }

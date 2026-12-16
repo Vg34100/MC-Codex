@@ -160,7 +160,7 @@ public final class QuestDetailsScreen extends CodexScreen {
         JsonObject q = info.getAsJsonObject("definition"), s = info.getAsJsonObject("state");
         if (!info.get("unlocked").getAsBoolean()) {
             JsonObject cached = ClientQuests.presentation(id);
-            text.append(cached.has("reason") ? cached.get("reason").getAsString() : "This quest needs a different story choice.").append("\n\n");
+            text.append(cached.has("reason") ? cached.get("reason").getAsString() : "This quest is locked.").append("\n\n");
         }
         String page = info.get("ready").getAsBoolean() ? "complete" : QuestDefinitions.flag(s, "accepted") ? "progress" : "intro";
         String said = "";

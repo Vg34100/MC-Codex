@@ -1,0 +1,87 @@
+# prototype quest line: locked chain, choice, unlocks, late tree
+world flat
+wait 120
+run time set noon
+run gamemode survival
+gui 3
+hud on
+chat clear
+toasts clear
+client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+wait 40
+screenshot p01_tree_start
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/stone|Stone Tools|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 8
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+screenshot p02_stone_locked
+screen close
+wait 5
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/root|The Camp Chronicle|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+client net.vg.codex.playtest.CodexHooks#clickIf Continue
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+client net.vg.codex.playtest.CodexHooks#clickIf Continue
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot p03_choices
+client net.vg.codex.playtest.CodexHooks#clickPrefix › Set up camp
+wait 20
+screen close
+wait 5
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/builder|Set Up Camp|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 8
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+wait 20
+screen close
+run give @s minecraft:crafting_table
+run give @s minecraft:chest
+wait 40
+toasts clear
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/stone|Stone Tools|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 8
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+screenshot p04_stone_unlocked
+screen close
+client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+wait 40
+screenshot p05_tree_after_camp
+screen close
+run advancement grant @s through codex_demo:camp_chronicle/farm
+run advancement grant @s through codex_demo:camp_chronicle/nether
+wait 40
+toasts clear
+client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+wait 40
+screenshot p06_tree_late
+screen close
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/nether|Into the Nether|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 8
+client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+wait 15
+screenshot p07_nether_card
+screen close
+client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/letters|Letters Home|
+wait 15
+client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+wait 10
+client net.vg.codex.playtest.CodexHooks#buttons
+screenshot p08_letters
+quit

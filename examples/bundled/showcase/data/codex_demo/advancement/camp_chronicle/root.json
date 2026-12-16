@@ -4,7 +4,7 @@
       "id": "minecraft:writable_book"
     },
     "title": "The Camp Chronicle",
-    "description": "Set up a camp or keep exploring. The other quests here can be done any time.",
+    "description": "Start here. Pick how you want to begin.",
     "show_toast": true,
     "announce_to_chat": false,
     "background": "minecraft:block/stone"

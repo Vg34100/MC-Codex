@@ -2,15 +2,7 @@
   "positions": {
     "codex_demo:camp_chronicle/root": {
       "x": 0,
-      "y": 80
-    },
-    "codex_demo:camp_chronicle/review_kit": {
-      "x": 0,
-      "y": 0
-    },
-    "codex_demo:camp_chronicle/supply": {
-      "x": 90,
-      "y": 0
+      "y": 90
     },
     "codex_demo:camp_chronicle/builder": {
       "x": 90,
@@ -20,33 +12,61 @@
       "x": 90,
       "y": 120
     },
-    "codex_demo:camp_chronicle/timber": {
+    "codex_demo:camp_chronicle/stone": {
       "x": 180,
+      "y": 90
+    },
+    "codex_demo:camp_chronicle/iron": {
+      "x": 270,
+      "y": 30
+    },
+    "codex_demo:camp_chronicle/diamonds": {
+      "x": 360,
+      "y": 0
+    },
+    "codex_demo:camp_chronicle/obsidian": {
+      "x": 450,
+      "y": 0
+    },
+    "codex_demo:camp_chronicle/nether": {
+      "x": 540,
+      "y": 0
+    },
+    "codex_demo:camp_chronicle/farm": {
+      "x": 360,
       "y": 60
     },
     "codex_demo:camp_chronicle/letters": {
-      "x": 180,
-      "y": 120
+      "x": 0,
+      "y": 180
     },
-    "codex_demo:camp_chronicle/heading": {
+    "codex_demo:camp_chronicle/supply": {
+      "x": 180,
+      "y": -30
+    },
+    "codex_demo:camp_chronicle/shelter": {
       "x": 270,
-      "y": 90
+      "y": -30
     },
-    "codex_demo:camp_chronicle/trail": {
-      "x": 90,
-      "y": 160
-    },
-    "codex_demo:camp_chronicle/daily": {
-      "x": 180,
-      "y": 160
+    "codex_demo:camp_chronicle/night_watch": {
+      "x": 270,
+      "y": 150
     },
     "codex_demo:camp_chronicle/communal": {
-      "x": 270,
-      "y": 160
+      "x": 180,
+      "y": 150
+    },
+    "codex_demo:camp_chronicle/heading": {
+      "x": 450,
+      "y": 30
+    },
+    "codex_demo:camp_chronicle/daily": {
+      "x": 450,
+      "y": 90
     },
     "codex_demo:camp_chronicle/everyone": {
       "x": 360,
-      "y": 160
+      "y": 120
     }
   }
 }

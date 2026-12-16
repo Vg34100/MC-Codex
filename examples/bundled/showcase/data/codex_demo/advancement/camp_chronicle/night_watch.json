@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:stone_sword"
+    },
+    "title": "Night Watch",
+    "description": "Kill 5 zombies. Only kills after accepting count.",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "zombies": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "codex_demo:camp_chronicle/stone"
+}

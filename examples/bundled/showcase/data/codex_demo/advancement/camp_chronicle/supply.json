@@ -4,7 +4,7 @@
       "id": "minecraft:chest"
     },
     "title": "Camp Supplies",
-    "description": "Deliver 4 oak logs and 8 cobblestone. Repeatable every 30 seconds.",
+    "description": "Deliver 16 cobblestone and 8 logs. Repeatable every 5 minutes.",
     "show_toast": true,
     "announce_to_chat": false
   },
@@ -13,5 +13,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "codex_demo:camp_chronicle/root"
+  "parent": "codex_demo:camp_chronicle/builder"
 }
