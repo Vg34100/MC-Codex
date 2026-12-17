@@ -79,7 +79,7 @@ public final class CodexHooks {
     private static AbstractButton find(Minecraft mc, String text, boolean prefix) {
         for (var c : Playtest.screen(mc).children()) {
             if (c instanceof AbstractButton b) {
-                String s = b.getMessage().getString();
+                String s = b.getMessage().getString().strip();
                 if (prefix ? s.startsWith(text) : s.equals(text)) return b;
             }
         }
