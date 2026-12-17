@@ -1,6 +1,6 @@
 # What comes with Codex
 
-The downloaded mod includes 24 enhanced vanilla advancements and one separate, twelve-quest **Camp Chronicle** tab. These are small editable examples, not a complete modpack. No content mods, changed recipes, fixed map, NPCs, or mandatory quest board are included.
+The downloaded mod includes 24 enhanced vanilla advancements and one separate, 17-quest **Camp Chronicle** tab. These are small editable examples, not a complete modpack. No content mods, changed recipes, fixed map, NPCs, or mandatory quest board are included.
 
 ## Vanilla field notes
 
@@ -19,26 +19,31 @@ The full set covers 24 advancements across the Story, Nether, End, Adventure and
 
 ## The Camp Chronicle
 
-This independent tab opens automatically in a fresh world. Its twelve quests demonstrate:
+This is its own tab and shows up in a fresh world. It's a short early-game line, from a crafting table to the Nether, and each quest shows off a different Codex feature.
 
-| Quest | What to try |
-| --- | --- |
-| The Camp Chronicle | Page through Field Notes in the RPG dialogue panel; choose campkeeper or wanderer, read the confirmed outcome and open the linked chapter |
-| A Small Head Start | Optional one-time starter gift: 4 logs, 8 cobblestone and a treasure satchel |
-| Set Up Camp | Campkeeper branch: obtain a crafting table |
-| Keep Exploring | Wanderer branch: find a forest |
-| Camp Supplies | Accept, deliver 4 oak logs/8 cobblestone, claim provisions, repeat |
-| Stretch Your Legs | Accept, jump five times, claim, repeat after cooldown |
-| A Little Kindling | Personal daily stick delivery, resetting at 00:00 UTC |
-| For Everyone at Camp | Shared cobblestone delivery; one group reward set |
-| A Share for Everyone | Shared stick delivery; a reward for each participant |
-| Marked Timber | Deliver any logs plus an oak log named Camp Timber |
-| Checking In | Dialogue replies that depend on your story progress |
-| A Way Back | Obtain a compass; see an optional completion celebration |
+| Quest | What it does | What it shows |
+| --- | --- | --- |
+| The Camp Chronicle | Pick "Set up camp" or "Keep exploring" | Story panel with a choice |
+| Set Up Camp | Get a crafting table and a chest | Only unlocks if you picked camp |
+| Keep Exploring | Find a Forest biome | Only unlocks if you picked exploring |
+| Letters Home | Write a letter home | Dialogue choices that change as you progress |
+| Stone Tools | Mine 16 stone after accepting | Accepting a quest, counting only after you accept |
+| Camp Supplies | Deliver 16 cobblestone and 8 logs | Deliveries, a treasure bag, repeats every 5 minutes |
+| A Proper Shelter | Deliver 32 planks and 8 glass | Delivering a few at a time |
+| First Iron | Get 3 iron ingots | Needs Stone Tools first |
+| Night Watch | Kill 5 zombies after accepting | Kill counting |
+| For Everyone at Camp | Deliver 64 cobblestone | Party delivery, one shared reward, repeats every 10 minutes |
+| A Small Farm | Get 16 wheat | |
+| Find Your Way | Make a compass | A quest with no accept step |
+| Daily Bread | Deliver 6 wheat | Resets every day at 00:00 UTC |
+| A Share for Everyone | Deliver 12 wheat as a party | Everyone in the party gets their own reward |
+| Diamonds | Get 3 diamonds | |
+| Obsidian | Get 10 obsidian | |
+| Into the Nether | Go through a Nether portal | End of the line |
 
-The opening journal demonstrates a book icon, speaker label, skippable text reveal, multiple pages and saved branch outcomes. The camp/trail chapters and supply contract use their own item icons. To recreate these settings, use Edit Mode → Quest Story & Rules → Story → Speaker & Presentation. Untouched installer-owned examples update automatically; author-edited entries are preserved.
+Each quest unlocks once the one before it is done. Stone Tools and Camp Supplies open after either starting choice. You can do the party quests alone too.
 
-Solo players can try party contracts alone. The tab includes a compact authored layout. All examples are editable with Codex's existing GUI; advanced JSON remains available. Dots/hover text explain acceptance, dialogue, delivery and repeatability. A branch choice shapes the sample story without limiting ordinary Minecraft exploration.
+All of it can be changed in Edit Mode, and the advanced JSON is there if you need it. Codex keeps track of which examples you've edited. When you update the mod, examples you haven't touched update with it, and the ones you've edited stay as you left them.
 
 ## Configure or remove the examples
 

@@ -36,7 +36,7 @@ The optional story example includes **Field Provisions**, an editable weighted p
 
 ### Included showcase and development clients
 
-The downloaded mod and regular IDE clients now use the same **24 vanilla enhancements and twelve-quest Camp Chronicle** selection. See [Included examples](included-examples.md) for the exact list, configuration, ownership protection and fresh-install behavior. No manual installer is needed.
+The downloaded mod and regular IDE clients now use the same **24 vanilla enhancements and 17-quest Camp Chronicle** selection. See [Included examples](included-examples.md) for the exact list, configuration, ownership protection and fresh-install behavior. No manual installer is needed.
 
 Regular IntelliJ/Gradle client configurations may additionally load local unmodified Sagittary and Sleep Cycle companion JARs. Those JARs are not shipped with Codex. Their native tabs keep their original visibility rules; optional narrative sidecars are installed only when the corresponding mod is present. Disable development companion loading with `-Pcodex_dev_demo=false`; this does not disable bundled content. Use `config/codex-examples.json` for that.
 
