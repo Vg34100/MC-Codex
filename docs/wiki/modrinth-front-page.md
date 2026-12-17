@@ -35,7 +35,7 @@ Needs Architectury API (except on NeoForge 26.1 and 26.1.1), and Fabric API on F
 ## Screenshots
 
 1. The Camp Chronicle tab
-2. A quest card with a delivery
+2. A quest card halfway through a delivery
 3. The story panel with a choice
 4. Edit Mode
-5. The reward editor
+5. The recipe editor
