@@ -222,4 +222,65 @@ public final class CodexHooks {
         }
         throw new IllegalStateException("no delivery item in the hovered tooltip");
     }
+    private static void clickAt(Screen screen, double x, double y, int button, boolean shift) throws Exception {
+        for (Method m : screen.getClass().getMethods()) {
+            if (!m.getName().equals("mouseClicked")) continue;
+            Class<?>[] p = m.getParameterTypes();
+            if (p.length == 3 && p[0] == double.class) { m.invoke(screen, x, y, button); return; }
+            if (p.length == 2 && p[1] == boolean.class) {
+                Class<?> info = Class.forName("net.minecraft.client.input.MouseButtonInfo");
+                Object event = p[0].getConstructor(double.class, double.class, info).newInstance(x, y, info.getConstructor(int.class, int.class).newInstance(button, shift ? 1 : 0));
+                m.invoke(screen, event, false); return;
+            }
+        }
+        throw new IllegalStateException("no mouseClicked to call");
+    }
+
+    /** Clicks the screen at GUI coords: args = x y [button] (0 left, 1 right). */
+    public static void mouse(Minecraft mc, String args) throws Exception {
+        String[] p = args.trim().split("\\s+");
+        double x = Double.parseDouble(p[0]), y = Double.parseDouble(p[1]);
+        moveMouse(mc, x, y);
+        clickAt(Playtest.screen(mc), x, y, p.length > 2 ? Integer.parseInt(p[2]) : 0, false);
+    }
+
+    /** Right-clicks an empty spot of the editor canvas, offset from its top-left: args = dx dy. */
+    public static void canvasRight(Minecraft mc, String args) throws Exception {
+        Screen screen = Playtest.screen(mc);
+        String[] p = args.trim().split("\\s+");
+        int left = (int) call(screen, "windowLeft"), top = (int) call(screen, "windowTop");
+        double x = left + 9 + Double.parseDouble(p[0]), y = top + 18 + Double.parseDouble(p[1]);
+        moveMouse(mc, x, y);
+        clickAt(screen, x, y, 1, false);
+    }
+
+    /** Clicks the "+" new-tab slot at the end of the tab row. */
+    public static void addTab(Minecraft mc, String args) throws Exception {
+        Screen screen = Playtest.screen(mc);
+        int left = (int) call(screen, "windowLeft"), top = (int) call(screen, "windowTop");
+        for (int x = left; x < left + 400; x += 4) {
+            for (int dy : new int[] {-20, -16, -12, -8}) {
+                Object before = field(screen, "creationMode");
+                clickAt(screen, x, top + dy, 0, false);
+                if (!field(screen, "creationMode").toString().equals(before.toString())) { Playtest.note("add tab at " + x + "," + (top + dy)); return; }
+            }
+        }
+        throw new IllegalStateException("no + tab slot found");
+    }
+
+    /** Sets the Nth text box (0-based): args = N|text. */
+    public static void typeN(Minecraft mc, String args) {
+        String[] p = args.split("\\|", 2);
+        int n = Integer.parseInt(p[0].trim()), i = 0;
+        for (var c : Playtest.screen(mc).children()) if (c instanceof EditBox e) { if (i++ == n) { e.setValue(p[1]); return; } }
+        throw new IllegalStateException("no text box " + n);
+    }
+
+    /** Logs every text box with its value. */
+    public static void boxes(Minecraft mc, String args) {
+        StringBuilder sb = new StringBuilder("boxes on " + Playtest.screen(mc).getClass().getSimpleName() + ": ");
+        int i = 0;
+        for (var c : Playtest.screen(mc).children()) if (c instanceof EditBox e) sb.append(i++).append("='").append(e.getValue()).append("' ");
+        Playtest.note(sb.toString());
+    }
 }
