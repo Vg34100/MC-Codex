@@ -14,11 +14,15 @@ Requires Architectury API (not needed on NeoForge 26.1 and 26.1.1), plus Fabric 
 - Rewards you claim when you're ready, including random treasure bags.
 - Repeatable quests, with cooldowns or daily resets.
 - Story quests with a dialogue panel and choices that unlock different paths.
+- Quests that stay locked until other quests are done.
 - Parties: invite friends with `/codex party invite <player>` to share quest progress.
 
 ## Included examples
 
-Six vanilla advancements get extra notes and rewards, and a separate tab called **The Camp Chronicle** shows off everything above in twelve quests. They work without other mods, and pack makers can turn them off. See [included examples](docs/wiki/included-examples.md).
+- **24 vanilla advancements** get notes, and Stone Tools gets a small reward. Your progress on them stays normal vanilla progress.
+- **The Camp Chronicle** is its own tab with 17 quests. It runs from the first crafting table to the Nether, with a story choice at the start and some delivery, repeatable and party quests.
+
+They work without other mods, and pack makers can turn them off. See [included examples](docs/wiki/included-examples.md).
 
 ## For pack makers
 
