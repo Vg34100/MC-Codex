@@ -196,8 +196,11 @@ def run(command, run_dir, artifact, project_root, legacy=False, neoforge=None, l
                                 raise RuntimeError(f'Wrong Codex code origin: {line}')
                 options = run_dir / 'options.txt'
                 marker = 'startedCleanly:true' if options.is_file() and 'startedCleanly:true' in options.read_text() else None
-                screen = 'net/minecraft/client/gui/screens/AccessibilityOnboardingScreen' if neo_loader else 'net/minecraft/class_8032'
-                if legacy and class_logs and f"Initializing '{screen}'" in classes:
+                # The pre-written (muted) options.txt has no version, so the options datafixer turns the
+                # accessibility onboarding off and 1.21.1 opens the title screen instead: accept either.
+                screens = (('net/minecraft/client/gui/screens/AccessibilityOnboardingScreen', 'net/minecraft/client/gui/screens/TitleScreen')
+                           if neo_loader else ('net/minecraft/class_8032', 'net/minecraft/class_442'))
+                if legacy and class_logs and any(f"Initializing '{screen}'" in classes for screen in screens):
                     # 1.21.1's onGameLoadFinished creates the first-run screen
                     # after finishReload; it has no startedCleanly option.
                     first_screen_at = first_screen_at or time.monotonic()
