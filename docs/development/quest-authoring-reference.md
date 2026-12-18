@@ -36,7 +36,7 @@ The optional story example includes **Field Provisions**, an editable weighted p
 
 ### Included showcase and development clients
 
-The downloaded mod and regular IDE clients now use the same **24 vanilla enhancements and 17-quest Camp Chronicle** selection. See [Included examples](included-examples.md) for the exact list, configuration, ownership protection and fresh-install behavior. No manual installer is needed.
+The downloaded mod and regular IDE clients now use the same **24 vanilla enhancements and 17-quest Camp Chronicle** selection. See [Included examples](../wiki/included-examples.md) for the exact list, configuration, ownership protection and fresh-install behavior. No manual installer is needed.
 
 Regular IntelliJ/Gradle client configurations may additionally load local unmodified Sagittary and Sleep Cycle companion JARs. Those JARs are not shipped with Codex. Their native tabs keep their original visibility rules; optional narrative sidecars are installed only when the corresponding mod is present. Disable development companion loading with `-Pcodex_dev_demo=false`; this does not disable bundled content. Use `config/codex-examples.json` for that.
 
@@ -99,7 +99,7 @@ Choose **Treasure Bag** in the reward dialog, select a named treasure/loot pool,
 
 Use the header's **UI** button for independent Codex scaling and tracker options. Comfortable gives a smaller effective scale inside Codex when Minecraft is on Large. Pin up to three quests and select a HUD corner; tracker visibility is optional.
 
-The **Camp Chronicle** example demonstrates these features and seeds missing entries while preserving edits. It is also installable with `python scripts/install-examples.py framework-showcase --pack-dir <game>/codex/advancements`. See the [step-by-step review walkthrough](../development/REVIEW_WALKTHROUGH.md).
+The **Camp Chronicle** example demonstrates these features and seeds missing entries while preserving edits. It is also installable with `python scripts/install-examples.py framework-showcase --pack-dir <game>/codex/advancements`. See the [step-by-step review walkthrough](REVIEW_WALKTHROUGH.md).
 
 Development demo clients now use the stable offline name `CodexDeveloper`, so repeated launches have the same player UUID. Override it with `-Pcodex_dev_username=YourName`. Previous random `Player###` profiles remain stored separately; changing the name intentionally selects a different identity. Production player authentication is unchanged.
 
@@ -107,4 +107,4 @@ Development demo clients now use the stable offline name `CodexDeveloper`, so re
 
 The editor header **Tools** opens Problems, local progression/choice Preview, subtree Duplicate, Bulk Rules and offline Migrate. Story choices can link a chapter and apply its exclusive gate together; Show Choice When provides AND/OR conditions through quest/choice pickers. Effects configures an optional heading and sound. Reward Preview explains quantities, weights and rolls without generating loot.
 
-[Exact creator controls and offline migration workflow](../development/CREATOR_TOOLS.md), [GUI recipes for every showcase feature](../development/GUI_AUTHORING_RECIPES.md), and [actual-game review images](../development/CREATOR_REVIEW_2026-11-01.md). Complex unsupported native predicates and external migration references retain an advanced/manual path; these tools do not silently convert them.
+[Exact creator controls and offline migration workflow](CREATOR_TOOLS.md), [GUI recipes for every showcase feature](GUI_AUTHORING_RECIPES.md), and [actual-game review images](CREATOR_REVIEW_2026-11-01.md). Complex unsupported native predicates and external migration references retain an advanced/manual path; these tools do not silently convert them.

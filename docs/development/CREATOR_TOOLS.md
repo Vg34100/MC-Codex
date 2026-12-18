@@ -4,11 +4,11 @@ Open Advancements, enable Edit Mode, select a quest and choose **Tools** in the 
 
 ## Dialogue and real branches without JSON
 
-1. Select the story quest and open **Quest Story & Rules**.
+1. Select the story quest and open **Story, Unlock & Repeat…**.
 2. In **Story**, write Introduction, In Progress and Completion pages.
 3. In **Choices**, add a choice, give its button a label, choose when to offer it and write the outcome text.
 4. Use **Link Next Chapter** to select an existing advancement by title. Turn **Chapter requires this choice** on for an exclusive branch. A newly linked chapter defaults to requiring the choice. Turn it off for a navigation-only link.
-5. Save Choice, then Apply to Draft. The source story and linked chapter requirement become editor drafts together. A conflicting chapter requirement is rejected rather than overwritten.
+5. Save Choice, then Done. The source story and linked chapter requirement become editor drafts together. A conflicting chapter requirement is rejected rather than overwritten.
 6. Repeat for alternatives. Save the main editor to write all changed drafts to the server. Ordinary native criteria remain the basis of the chapters; the explicit branch rule also prevents native criterion awards in excluded branches.
 
 The separate Branch tab remains useful when linking an existing authored story manually. A link button offers navigation; the destination's branch rule controls eligibility. Renaming a button label keeps its stable choice identity. Changing an identity in raw JSON is a data migration, not a cosmetic rename.
@@ -57,7 +57,7 @@ Quest details → Reward Preview is read-only. Select an icon to inspect ordinar
 
 ## Native objective reuse and stable keys
 
-The criterion dialog includes **Copy Existing Native Objective**. Choose a source advancement by title, then its objective. The copied definition retains complex native/mod predicates without requiring JSON; graphical controls remain available for supported shapes. Advanced JSON preserves unsupported details.
+The criterion dialog includes **Copy a Task From Another Quest**. Choose a source advancement by title, then its objective. The copied definition retains complex native/mod predicates without requiring JSON; graphical controls remain available for supported shapes. Advanced JSON preserves unsupported details.
 
 Existing criterion keys are kept stable in the ordinary dialog because saved native progress is keyed by them. Display text, descriptions and choice labels remain editable. Duplicating a quest creates new progress; use the offline migration tool for an intentional rename.
 
