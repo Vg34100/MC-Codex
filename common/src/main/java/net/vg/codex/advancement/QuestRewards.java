@@ -8,8 +8,8 @@ import java.util.*;
 public final class QuestRewards {
     private QuestRewards() { }
     public enum RewardType {
-        EXPERIENCE("Experience"), ITEM("Item"), RECIPE("Recipe"), LOOT_TABLE("Loot Table"),
-        RANDOM_TREASURE("Random Treasure"), TREASURE_BAG("Treasure Bag"), FUNCTION("Function");
+        EXPERIENCE("Experience"), ITEM("Item"), RECIPE("Unlock a recipe"), LOOT_TABLE("Loot table"),
+        RANDOM_TREASURE("Random treasure"), TREASURE_BAG("Treasure bag"), FUNCTION("Run a datapack function");
         public final String label;
         RewardType(String label) { this.label = label; }
     }

@@ -43,7 +43,7 @@ public final class DeliveryPropertiesScreen extends CodexScreen {
         }).bounds(left,154,size,20).build()).setTooltip(Tooltip.create(Component.literal("Copies explicit component values, including enchantments and custom data. Does not consume the example item.")));
         addRenderableWidget(Button.builder(Component.literal("Advanced Properties…"),b->minecraft.setScreen(new JsonDocumentScreen(this,properties(),value->{row.add("components",value);})) ).bounds(left,180,size/2-3,20).build());
         addRenderableWidget(Button.builder(Component.literal("Clear All Properties"),b->{row.remove("components");rebuildWidgets();}).bounds(left+size/2+3,180,size/2-3,20).build());
-        addRenderableWidget(Button.builder(Component.literal("Apply"),b->{
+        addRenderableWidget(Button.builder(Component.literal("Done"),b->{
             try {if(!error.isEmpty())return;JsonObject task=new JsonObject();JsonArray items=new JsonArray();items.add(row);task.add("items",items);SubmissionPlan.resolve(task,minecraft.level.registryAccess());apply.accept(row.deepCopy());minecraft.setScreen(parent);}catch(RuntimeException invalid){error=invalid.getMessage();}
         }).bounds(left,height-32,size/2-3,20).build());
         addRenderableWidget(Button.builder(Component.literal("Cancel"),b->onClose()).bounds(left+size/2+3,height-32,size/2-3,20).build());

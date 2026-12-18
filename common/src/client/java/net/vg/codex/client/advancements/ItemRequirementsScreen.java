@@ -48,7 +48,7 @@ public final class ItemRequirementsScreen extends CodexScreen {
             String label = resolved.label();
             addRenderableWidget(Button.builder(Component.literal("    " + label), b -> minecraft.setScreen(new ItemPickerScreen(this, picked -> { items.get(entryIndex).remove("tag"); items.get(entryIndex).addProperty("id", picked.toString()); })))
                     .bounds(left, y, panelWidth - 144, 22).build());
-            addRenderableWidget(Button.builder(Component.literal("Props"), b -> minecraft.setScreen(new DeliveryPropertiesScreen(this, items.get(entryIndex), updated -> items.set(entryIndex, updated)))).bounds(left + panelWidth - 140, y, 44, 22).build());
+            addRenderableWidget(Button.builder(Component.literal("Exact"), b -> minecraft.setScreen(new DeliveryPropertiesScreen(this, items.get(entryIndex), updated -> items.set(entryIndex, updated)))).bounds(left + panelWidth - 140, y, 44, 22).build()).setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Only accept items with an exact name, potion, damage and so on.")));
             EditBox quantity = addRenderableWidget(new EditBox(font, left + panelWidth - 92, y, 62, 22, Component.literal("Required quantity")));
             quantity.setMaxLength(7); quantity.setValue(counts.get(index)); quantity.setResponder(value -> counts.set(entryIndex, value));
             addRenderableWidget(Button.builder(Component.literal("X"), b -> { items.remove(entryIndex); counts.remove(entryIndex); rebuildWidgets(); }).bounds(left + panelWidth - 26, y, 26, 22).build());
@@ -58,12 +58,12 @@ public final class ItemRequirementsScreen extends CodexScreen {
             JsonObject item = new JsonObject(); item.addProperty("id", id.toString()); item.addProperty("count", 1);
             items.add(item); counts.add("1"); page = (items.size() - 1) / rows;
         }))).bounds(left, footer, 90, 20).build()).active = items.size() < 64;
-        addRenderableWidget(Button.builder(Component.literal("Add Tag"), b -> minecraft.setScreen(new IdentifierSelectionScreen(this, "Item Tag", BuiltInRegistries.ITEM.listTagIds().map(net.minecraft.tags.TagKey::location).toList(), id -> Component.literal(ClientRewardPresentation.pretty(id)), id -> {
+        addRenderableWidget(Button.builder(Component.literal("Add Tag…"), b -> minecraft.setScreen(new IdentifierSelectionScreen(this, "Any Item In This Tag", BuiltInRegistries.ITEM.listTagIds().map(net.minecraft.tags.TagKey::location).toList(), IdentifierSelectionScreen::tagLabel, id -> {
             JsonObject row = new JsonObject(); row.addProperty("tag", id.toString()); row.addProperty("count", 1); items.add(row); counts.add("1"); page = (items.size() - 1) / rows;
         })) ).bounds(left + 96, footer, 90, 20).build()).active = items.size() < 64;
         addRenderableWidget(Button.builder(Component.literal("<"), b -> { page--; rebuildWidgets(); }).bounds(left + 192, footer, 24, 20).build()).active = page > 0;
         addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; rebuildWidgets(); }).bounds(left + 220, footer, 24, 20).build()).active = (page + 1) * rows < items.size();
-        addRenderableWidget(Button.builder(Component.literal("Apply"), b -> save()).bounds(left, footer + 26, 100, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Done"), b -> save()).bounds(left, footer + 26, 100, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose()).bounds(left + 106, footer + 26, 100, 20).build());
     }
 
@@ -84,7 +84,7 @@ public final class ItemRequirementsScreen extends CodexScreen {
     @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, width, height, 0xED202020);
         graphics.text(font, title, left, 12, 0xFFFFFFFF, false);
-        graphics.text(font, "Submitting consumes items; partial deliveries are saved.", left, 28, 0xFFBBBBBB, false);
+        graphics.text(font, "Items are taken when handed in. A few at a time is fine.", left, 28, 0xFFBBBBBB, false);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         for (int i = page * rows; i < Math.min(items.size(), (page + 1) * rows); i++) {
             graphics.fakeItem(new ItemStack(BuiltInRegistries.ITEM.getValue(row(items.get(i)).icon())), left + 4, 57 + (i % rows) * 28);

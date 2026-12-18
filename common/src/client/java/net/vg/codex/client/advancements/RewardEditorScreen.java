@@ -64,7 +64,7 @@ public final class RewardEditorScreen extends QuestEditorDialog {
             addRenderableWidget(Button.builder(Component.literal(bagModel.isEmpty() ? "Appearance: Treasure Bag" : "Appearance: " + bagModel), b -> minecraft.setScreen(new ItemPickerScreen(this, id -> { bagModel = id.toString(); error = ""; })))
                     .bounds(left + 12, top + 160, panelWidth - 24, 20).build()).setTooltip(Tooltip.create(Component.literal("Use any item model as the bag's appearance. The item remains a treasure bag.")));
         }
-        footer(original == null ? "Add Reward" : "Save Reward", this::save, remove);
+        footer(original == null ? "Add Reward" : "Done", this::save, remove);
     }
 
     private String selectedName() {
@@ -128,6 +128,6 @@ public final class RewardEditorScreen extends QuestEditorDialog {
             if (!value.isBlank()) graphics.fakeItem(item(), left + 17, top + 72);
         } else if (type == RewardType.TREASURE_BAG) text(graphics, "Quantity", 110, 0xFFBBBBBB);
         else if (type == RewardType.EXPERIENCE || type == RewardType.FUNCTION) text(graphics, type == RewardType.EXPERIENCE ? "Experience points" : "Datapack function ID", 62, 0xFFBBBBBB);
-        if (type != RewardType.TREASURE_BAG) text(graphics, type == RewardType.RANDOM_TREASURE || type == RewardType.LOOT_TABLE ? "Rolled by the server when earned or claimed." : "Save updates the draft. Save the quest to publish it.", 140, 0xFFBBBBBB);
+        if (type != RewardType.TREASURE_BAG) text(graphics, type == RewardType.RANDOM_TREASURE || type == RewardType.LOOT_TABLE ? "Rolled by the server when earned or claimed." : "Press Save on the quest panel to keep your changes.", 140, 0xFFBBBBBB);
     }
 }

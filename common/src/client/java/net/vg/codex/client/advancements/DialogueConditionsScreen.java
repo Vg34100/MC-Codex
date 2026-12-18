@@ -34,7 +34,7 @@ public final class DialogueConditionsScreen extends CodexScreen {
         addRenderableWidget(Button.builder(Component.literal("Add Required Group"),b->edit(-1,-1)).bounds(left,height-84,size-64,20).build()).active=groups.size()<8;
         addRenderableWidget(Button.builder(Component.literal("<"),b->{page--;rebuildWidgets();}).bounds(left+size-58,height-84,26,20).build()).active=page>0;
         addRenderableWidget(Button.builder(Component.literal(">"),b->{page++;rebuildWidgets();}).bounds(left+size-28,height-84,28,20).build()).active=(page+1)*rows<list.size();
-        addRenderableWidget(Button.builder(Component.literal("Apply Conditions"),b->{try{QuestConditions.validate(groups);apply.accept(groups.deepCopy());minecraft.setScreen(parent);}catch(RuntimeException invalid){error=invalid.getMessage();}}).bounds(left,height-32,size/2-3,20).build());
+        addRenderableWidget(Button.builder(Component.literal("Done"),b->{try{QuestConditions.validate(groups);apply.accept(groups.deepCopy());minecraft.setScreen(parent);}catch(RuntimeException invalid){error=invalid.getMessage();}}).bounds(left,height-32,size/2-3,20).build());
         addRenderableWidget(Button.builder(Component.literal("Cancel"),b->onClose()).bounds(left+size/2+3,height-32,size/2-3,20).build());
     }
     private void edit(int group,int index){JsonObject c=index>=0?groups.get(group).getAsJsonArray().get(index).getAsJsonObject().deepCopy():new JsonObject();if(!c.has("quest")){c.addProperty("quest",definitions.keySet().iterator().next().toString());c.addProperty("state","completed");}

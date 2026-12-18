@@ -32,6 +32,12 @@ public final class IdentifierSelectionScreen extends CodexScreen {
         super(Component.literal(title)); this.parent = parent; this.entries = entries.stream().sorted().toList(); this.selected = selected; this.label = label;
     }
 
+    /** "minecraft:logs_that_burn" -> "logs that burn", "c:ingots/iron" -> "ingots / iron (c)". */
+    public static Component tagLabel(Identifier id) {
+        String path = id.getPath().replace("/", " / ").replace('_', ' ');
+        return Component.literal(id.getNamespace().equals("minecraft") ? path : path + " (" + id.getNamespace() + ")");
+    }
+
     @Override protected void init() {
         panelWidth = Math.min(400, width - 24); left = (width - panelWidth) / 2; rows = Math.max(1, Math.min(9, (height - 108) / 22));
         EditBox search = addRenderableWidget(new EditBox(font, left, 32, panelWidth, 20, Component.literal("Search choices")));
