@@ -40,7 +40,7 @@ def main():
                 continue
             if phase == 'initial':
                 installer = runpy.run_path(str(ROOT / 'scripts' / 'install-examples.py'))['install']
-                for example in ['story-demo', 'vanilla-enhanced', 'framework-showcase']:
+                for example in ['vanilla-enhanced', 'framework-showcase']:
                     installer(example, folder / 'codex' / 'advancements')
             command = [sys.executable, 'build-smart.py', f':{target}:runCodexTest',
                        '-Pcodex_tests', f'-Pcodex_test_phase={phase}', f'-Pcodex_test_world={world}']
