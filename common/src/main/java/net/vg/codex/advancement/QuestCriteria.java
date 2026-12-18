@@ -24,21 +24,21 @@ public final class QuestCriteria {
 
 
     public enum CriterionType {
-        IMPOSSIBLE("minecraft:impossible", "Impossible", false, null),
-        TICK("minecraft:tick", "Always (tick)", false, null),
-        ITEM_OBTAINED("minecraft:inventory_changed", "Item Obtained", true, "minecraft:item_id"),
-        PLAYER_KILLED_ENTITY("minecraft:player_killed_entity", "Player Killed Entity", true, "minecraft:entity_type"),
-        ENTITY_KILLED_PLAYER("minecraft:entity_killed_player", "Entity Killed Player", true, "minecraft:entity_type"),
-        CHANGED_DIMENSION("minecraft:changed_dimension", "Changed Dimension", true, "minecraft:the_end"),
+        IMPOSSIBLE("minecraft:impossible", "Never (command only)", false, null),
+        TICK("minecraft:tick", "Instantly", false, null),
+        ITEM_OBTAINED("minecraft:inventory_changed", "Get an item", true, "minecraft:item_id"),
+        PLAYER_KILLED_ENTITY("minecraft:player_killed_entity", "Kill a mob", true, "minecraft:entity_type"),
+        ENTITY_KILLED_PLAYER("minecraft:entity_killed_player", "Get killed by a mob", true, "minecraft:entity_type"),
+        CHANGED_DIMENSION("minecraft:changed_dimension", "Enter a dimension", true, "minecraft:the_end"),
         // "minecraft:location" covers both - disambiguated by shape, not trigger id, in fromJson().
-        LOCATION_STRUCTURE("minecraft:location", "Reached Location (Structure)", true, "minecraft:stronghold"),
-        LOCATION_BIOME("minecraft:location", "Reached Location (Biome)", true, "minecraft:jungle"),
-        ITEM_USED_ON_BLOCK("minecraft:item_used_on_block", "Item Used On Block (block;item)", true, "minecraft:lodestone;minecraft:compass"),
-        RECIPE_CRAFTED("minecraft:recipe_crafted", "Craft a Recipe", true, "minecraft:crafting_table"),
-        RECIPE_UNLOCKED("minecraft:recipe_unlocked", "Recipe Unlocked", true, "minecraft:diamond_pickaxe"),
-        SUBMIT_ITEMS("minecraft:impossible", "Submit Items", true, "minecraft:iron_ingot x16; minecraft:gold_ingot x8"),
-        STATISTIC("minecraft:impossible", "Statistic Threshold", true, "custom|minecraft:animals_bred >= 100"),
-        CUSTOM(null, "Custom (raw JSON)", true, "{}");
+        LOCATION_STRUCTURE("minecraft:location", "Find a structure", true, "minecraft:stronghold"),
+        LOCATION_BIOME("minecraft:location", "Visit a biome", true, "minecraft:jungle"),
+        ITEM_USED_ON_BLOCK("minecraft:item_used_on_block", "Use an item on a block", true, "minecraft:lodestone;minecraft:compass"),
+        RECIPE_CRAFTED("minecraft:recipe_crafted", "Craft an item", true, "minecraft:crafting_table"),
+        RECIPE_UNLOCKED("minecraft:recipe_unlocked", "Unlock a recipe", true, "minecraft:diamond_pickaxe"),
+        SUBMIT_ITEMS("minecraft:impossible", "Deliver items", true, "minecraft:iron_ingot x16; minecraft:gold_ingot x8"),
+        STATISTIC("minecraft:impossible", "Reach a statistic", true, "custom|minecraft:animals_bred >= 100"),
+        CUSTOM(null, "Custom (JSON)", true, "{}");
 
         public final String triggerId;
         public final String label;
@@ -79,8 +79,28 @@ public final class QuestCriteria {
     }
 
     private static CriterionType safeType(CriterionType type, JsonObject json) {
+        if (type == CriterionType.SUBMIT_ITEMS) return isDelivery(json) ? type : CriterionType.CUSTOM;
         try { return buildCriterionJson(type, extractValue(type, json)).equals(json) ? type : CriterionType.CUSTOM; }
         catch (RuntimeException unsupported) { return CriterionType.CUSTOM; }
+    }
+
+
+    /** Deliveries are edited row by row in the delivery screen, so item, tag and props rows all count. */
+    private static boolean isDelivery(JsonObject json) {
+        try {
+            for (String key : json.keySet()) if (!key.equals("trigger") && !key.equals("codex_submission")) return false;
+            if (!json.has("trigger") || !"minecraft:impossible".equals(json.get("trigger").getAsString())) return false;
+            JsonArray rows = json.getAsJsonArray("codex_submission");
+            if (rows.isEmpty()) return false;
+            for (JsonElement element : rows) {
+                JsonObject row = element.getAsJsonObject();
+                boolean id = row.has("id") && row.get("id").isJsonPrimitive();
+                boolean tag = row.has("tag") && row.get("tag").isJsonPrimitive();
+                if (id == tag) return false;
+                if (row.has("count") && row.get("count").getAsInt() < 1) return false;
+            }
+            return true;
+        } catch (RuntimeException malformed) { return false; }
     }
 
     /**
@@ -236,7 +256,7 @@ public final class QuestCriteria {
                 List<String> parts = new ArrayList<>();
                 for (JsonElement element : criterionJson.getAsJsonArray("codex_submission")) {
                     JsonObject item = element.getAsJsonObject();
-                    parts.add(item.get("id").getAsString() + " x" + item.get("count").getAsInt());
+                    parts.add((item.has("tag") ? "#" + item.get("tag").getAsString() : item.get("id").getAsString()) + " x" + (item.has("count") ? item.get("count").getAsInt() : 1));
                 }
                 return String.join("; ", parts);
             } catch (RuntimeException ignored) { return ""; }

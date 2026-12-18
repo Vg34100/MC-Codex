@@ -67,7 +67,10 @@ import net.vg.codex.network.RequestAdvancementSnapshotPayload;
 import net.vg.codex.network.SaveAdvancementTreePayload;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -446,6 +449,9 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
 
     /** Repositions every panel widget from its recorded base Y, hiding (and disabling clicks on)
      * whatever scrolls fully outside the visible viewport. */
+    /** Panel widgets kept only to hold a value (or hidden until an option turns them on). */
+    private final Set<AbstractWidget> panelHidden = new HashSet<>();
+
     private void applyPanelScroll() {
         panelScrollOffset = Mth.clamp(panelScrollOffset, 0, maxPanelScroll());
         int top = windowTop();
@@ -455,7 +461,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             int baseY = panelWidgetBaseY.get(widget);
             int newY = baseY - offset;
             widget.setY(newY);
-            widget.visible = newY + widget.getHeight() > top && newY < visibleBottom;
+            widget.visible = !panelHidden.contains(widget) && newY + widget.getHeight() > top && newY < visibleBottom;
         }
     }
 
@@ -536,6 +542,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         rewardListButtons.clear();
         panelWidgets.clear();
         panelWidgetBaseY.clear();
+        panelHidden.clear();
         if (showEditPanel() && creationMode != CreationMode.NONE) {
             initCreationPanel(left, windowWidth, top, creationDraft);
         } else if (showEditPanel()) {
@@ -563,14 +570,17 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
                 rewardEntries.addAll(loadRewardEntries(currentRewardsJson()));
             }
 
+            panel(new StringWidget(panelLeft, y, panelWidth, 10, Component.literal("Title and description"), this.font));
+            y += 12;
             titleBox = panel(new EditBox(this.font, panelLeft, y, panelWidth, 16, Component.literal("Title")));
             titleBox.setMaxLength(32_767);
+            titleBox.setHint(Component.literal("Quest title"));
             y += 20;
 
             descriptionBox = panel(MultiLineEditBox.builder()
                     .setX(panelLeft)
                     .setY(y)
-                    .setPlaceholder(Component.literal("Description"))
+                    .setPlaceholder(Component.literal("Short description, shown under the title"))
                     .build(this.font, panelWidth, DESCRIPTION_HEIGHT, Component.literal("Description")));
             y += DESCRIPTION_HEIGHT + 6;
 
@@ -604,11 +614,22 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             // what you're actually choosing before committing - icon on the left opens the item
             // picker, frame on the right (the real frame+icon art, matching the tree itself,
             // instead of naming the enum constant) cycles through Task/Goal/Challenge on click.
+            panel(new StringWidget(panelLeft, y, panelWidth, 10, Component.literal("Icon and frame (click to change)"), this.font));
+            y += 12;
             panel(new IconPreviewButton(panelLeft, y, FRAME_ICON_SIZE,
                     () -> selectedEditWidget != null ? selectedEditWidget.display().getIcon().create() : ItemStack.EMPTY,
                     this::previewIconChange));
             panel(new FrameStyleButton(panelLeft + panelWidth - FRAME_ICON_SIZE, y, FRAME_ICON_SIZE));
             y += FRAME_ICON_SIZE + 4;
+
+            int addHalf = (panelWidth - 6) / 2;
+            panel(tip(Button.builder(Component.literal("+ Add Quest Here"), b -> startNewQuest(selectedEditWidget))
+                    .bounds(panelLeft, y, addHalf, 16)
+                    .build(), "Make a new quest attached below this one. You can also right-click an empty spot on the map."));
+            panel(tip(Button.builder(Component.literal("Move Under…"), b -> openMoveUnder())
+                    .bounds(panelLeft + addHalf + 6, y, addHalf, 16)
+                    .build(), "Attach this quest below a different quest. The line on the map is just for looks; use Quest Settings > Unlock to lock it."));
+            y += 20;
 
             layoutModeButton = panel(Button.builder(layoutModeLabel(),
                             b -> toggleLayoutMode())
@@ -648,7 +669,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
                     .build());
             y += 20;
 
-            panel(new StringWidget(panelLeft, y, panelWidth, 10, Component.literal("Criteria"), this.font));
+            panel(new StringWidget(panelLeft, y, panelWidth, 10, Component.literal("Tasks"), this.font));
             y += 14;
 
             int criteriaRowCount = Math.min(criteriaEntries.size(), MAX_CRITERIA_ROWS);
@@ -664,28 +685,31 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             }
             y += criteriaRowCount * CRITERIA_ROW_HEIGHT + 4;
 
-            panel(Button.builder(Component.literal("+ Add Criterion"), b -> openCriterionDialog(null))
+            panel(Button.builder(Component.literal("+ Add Task"), b -> openCriterionDialog(null))
                     .bounds(panelLeft, y, panelWidth, 16)
                     .build());
             y += 20;
 
             requirementModeButton = panel(CycleButton.builder((Requirements m) -> Component.literal(m.label), previousForm != null ? previousForm.requirements() : currentRequirements())
                     .withValues(Requirements.values())
-                    .create(panelLeft, y, panelWidth, 20, Component.literal("Requirements")));
+                    .create(panelLeft, y, panelWidth, 20, Component.literal("Finish when")));
             y += 24;
-            panel(Button.builder(Component.literal("Edit Requirement Groups"), b -> openRequirementsEditor()).bounds(panelLeft, y, panelWidth, 20).build());
+            panel(tip(Button.builder(Component.literal("Story, Unlock & Repeat…"), b -> openQuestProperties())
+                    .bounds(panelLeft, y, panelWidth, 20)
+                    .build(), "Story text and choices, which quests must be done first, accepting, repeating, and tab options."));
             y += 24;
-            int halfWidth = (panelWidth - 10) / 2;
-            panel(Button.builder(Component.literal("Advanced JSON"), b -> openDocumentEditor()).bounds(panelLeft, y, halfWidth, 20).build());
-            panel(Button.builder(Component.literal("Undo Apply"), b -> undoApply()).bounds(panelLeft + halfWidth + 10, y, halfWidth, 20).build());
-            y += 24;
-            panel(Button.builder(Component.literal("Treasure Lists"), b -> {
+            panel(tip(Button.builder(Component.literal("Treasure Lists"), b -> {
                 if (applyEdit()) minecraft.setScreen(new TreasureListScreen(this));
-            }).bounds(panelLeft, y, panelWidth, 20).build());
-            y += 24;
-            panel(Button.builder(Component.literal("Quest Story & Rules"), b -> openQuestProperties()).bounds(panelLeft, y, panelWidth, 20).build());
+            }).bounds(panelLeft, y, panelWidth, 20).build(), "Random loot pools you can give as a reward."));
             y += 24;
             panel(Button.builder(Component.literal("Recipe Editor"), b -> minecraft.setScreen(new RecipeEditorScreen(this))).bounds(panelLeft, y, panelWidth, 20).build());
+            y += 24;
+            panel(new StringWidget(panelLeft, y + 2, panelWidth, 10, Component.literal("Advanced"), this.font));
+            y += 14;
+            int halfWidth = (panelWidth - 10) / 2;
+            panel(tip(Button.builder(Component.literal("Task Groups"), b -> openRequirementsEditor()).bounds(panelLeft, y, halfWidth, 20)
+                    .build(), "Mix and/or rules, e.g. task A, plus either B or C."));
+            panel(Button.builder(Component.literal("Edit JSON"), b -> openDocumentEditor()).bounds(panelLeft + halfWidth + 10, y, halfWidth, 20).build());
             y += 24;
             panel(Button.builder(Component.literal("Pack Creator Tools"), b -> openPackTools()).bounds(panelLeft, y, panelWidth, 20).build());
             y += 24;
@@ -705,12 +729,12 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             int footerTop = panelFooterTop();
             int fullPanelWidth = panelWidth();
             int thirdWidth = (fullPanelWidth - 20) / 3;
-            applyEditButton = addRenderableWidget(Button.builder(Component.literal("Apply"), b -> applyEdit())
+            saveEditsButton = addRenderableWidget(tip(Button.builder(Component.literal("Save"), b -> saveEdits())
                     .bounds(panelLeft, footerTop, thirdWidth, 20)
-                    .build());
-            saveEditsButton = addRenderableWidget(Button.builder(Component.literal("Save"), b -> saveEdits())
+                    .build(), "Save all your changes to the world."));
+            applyEditButton = addRenderableWidget(tip(Button.builder(Component.literal("Undo"), b -> undoApply())
                     .bounds(panelLeft + thirdWidth + 10, footerTop, thirdWidth, 20)
-                    .build());
+                    .build(), "Undo the last change to this quest."));
             deleteButton = addRenderableWidget(Button.builder(Component.literal("Delete"), b -> deleteSelected())
                     .bounds(panelLeft + (thirdWidth + 10) * 2, footerTop, thirdWidth, 20)
                     .build());
@@ -730,46 +754,61 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
 
         boolean isTab = creationMode == CreationMode.NEW_TAB;
         panel(new StringWidget(panelLeft, y, panelWidth, 12,
-                Component.literal(isTab ? "New Tab" : "New Advancement"), this.font));
+                Component.literal(isTab ? "New Tab" : "New Quest"), this.font));
         y += 16;
 
         if (!isTab && pendingNodeParent != null) {
             panel(new StringWidget(panelLeft, y, panelWidth, 10,
-                    Component.literal("Parent: " + pendingNodeParent.node().holder().id()), this.font));
+                    Component.literal(font.plainSubstrByWidth("Attached below: " + pendingNodeParent.display().getTitle().getString(), panelWidth)), this.font));
             y += 14;
         }
 
-        newIdBox = panel(new EditBox(this.font, panelLeft, y, panelWidth, 16, Component.literal("Id")));
+        panel(new StringWidget(panelLeft, y, panelWidth, 10, Component.literal(isTab ? "Tab name" : "Title"), this.font));
+        y += 12;
+        newIdBox = panel(new EditBox(this.font, panelLeft, y, panelWidth, 16, Component.literal("Title")));
         newIdBox.setMaxLength(256);
         if (draft != null) newIdBox.setValue(draft.id());
-        newIdBox.setHint(Component.literal("e.g. my_advancement"));
-        y += 20;
+        newIdBox.setHint(Component.literal(isTab ? "e.g. Getting Started" : "e.g. Find Some Iron"));
+        y += 22;
 
+        panel(new StringWidget(panelLeft, y, panelWidth, 10, Component.literal("Icon"), this.font));
+        y += 12;
         int iconButtonSize = 20;
         newIconBox = panel(new EditBox(this.font, panelLeft + iconButtonSize + 4, y, panelWidth - iconButtonSize - 4, 16, Component.literal("Icon item id")));
         newIconBox.setMaxLength(256);
-        newIconBox.setValue(draft != null ? draft.icon() : "minecraft:stone");
-        panel(new IconPreviewButton(panelLeft, y - 2, iconButtonSize,
+        newIconBox.setValue(draft != null ? draft.icon() : isTab ? "minecraft:book" : "minecraft:stone");
+        panelHidden.add(newIconBox);
+        panel(new IconPreviewButton(panelLeft, y, iconButtonSize,
                 () -> resolveIconStack(newIconBox.getValue()),
                 id -> newIconBox.setValue(id.toString())));
-        y += 20;
+        panel(Button.builder(Component.literal(font.plainSubstrByWidth(resolveIconStack(newIconBox.getValue()).getHoverName().getString() + " (change)", panelWidth - iconButtonSize - 10)),
+                        b -> openIconPicker(id -> newIconBox.setValue(id.toString())))
+                .bounds(panelLeft + iconButtonSize + 4, y, panelWidth - iconButtonSize - 4, 20).build());
+        y += 26;
 
         if (isTab) {
             backgroundOptionButton = panel(CycleButton.builder((BackgroundOption o) -> Component.literal(o.label), draft != null ? draft.background() : BackgroundOption.STONE)
                     .withValues(BackgroundOption.values())
                     .create(panelLeft, y, panelWidth, 20, Component.literal("Background"), (button, value) ->
-                            newBackgroundBox.active = value == BackgroundOption.CUSTOM));
+                            { newBackgroundBox.visible = newBackgroundBox.active = value == BackgroundOption.CUSTOM;
+                              if (value == BackgroundOption.CUSTOM) panelHidden.remove(newBackgroundBox); else panelHidden.add(newBackgroundBox); }));
             y += 24;
 
             newBackgroundBox = panel(new EditBox(this.font, panelLeft, y, panelWidth, 16, Component.literal("Custom background id")));
             newBackgroundBox.setMaxLength(256);
+            newBackgroundBox.setHint(Component.literal("texture id, e.g. mypack:gui/bg"));
             newBackgroundBox.active = backgroundOptionButton.getValue() == BackgroundOption.CUSTOM;
+            if (!newBackgroundBox.active) panelHidden.add(newBackgroundBox);
             if (draft != null) newBackgroundBox.setValue(draft.customBackground());
             y += 20;
         }
-        questTemplateButton = panel(CycleButton.builder((net.vg.codex.advancement.QuestTemplates.Type type) -> Component.literal(type.label), net.vg.codex.advancement.QuestTemplates.Type.OBTAIN)
-                .withValues(net.vg.codex.advancement.QuestTemplates.Type.values()).create(panelLeft, y, panelWidth, 20, Component.literal("Template")));
-        y += 28;
+        var startTemplate = draft != null && draft.template() != null ? draft.template()
+                : isTab ? net.vg.codex.advancement.QuestTemplates.Type.START : net.vg.codex.advancement.QuestTemplates.Type.OBTAIN;
+        questTemplateButton = panel(CycleButton.builder((net.vg.codex.advancement.QuestTemplates.Type type) -> Component.literal(type.label), startTemplate)
+                .withValues(net.vg.codex.advancement.QuestTemplates.Type.values()).create(panelLeft, y, panelWidth, 20, Component.literal(isTab ? "First quest" : "Task")));
+        y += 24;
+        panel(new StringWidget(panelLeft, y, panelWidth, 10, Component.literal("You can change everything after."), this.font));
+        y += 16;
         panelContentBottom = y;
         applyPanelScroll();
 
@@ -1461,6 +1500,14 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             }
             selectedTab.animateHover(hovered);
             selectedTab.extractContents(extractor, contentX, contentY, contentWidth, contentHeight, zoom, editMode);
+            if (editMode && creationMode == CreationMode.NONE) {
+                String hint = linkSource != null ? "Now shift+left-click the quest to move under it"
+                        : contentWidth < 260 ? "Right-click empty space: new quest" : "Click a quest to edit it. Right-click empty space to add a quest.";
+                hint = this.font.plainSubstrByWidth(hint, contentWidth - 8);
+                int hintY = contentY + contentHeight - this.font.lineHeight - 4;
+                extractor.fill(contentX, hintY - 3, contentX + contentWidth, contentY + contentHeight, 0xA0000000);
+                extractor.text(this.font, hint, contentX + 4, hintY, 0xFFE0E0A0, false);
+            }
         } else {
             // No advancements to show at all (e.g. a fresh world before anything's synced yet) -
             // without this, the content area was fully transparent instead of matching vanilla's
@@ -1791,7 +1838,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
 
         rebuildEditTree();
         this.init(this.width, this.height);
-        setStatus(parentId + " is now the parent of " + childId + " - hit Save to persist.");
+        setStatus("Moved. Press Save to keep it.");
     }
 
     private void cancelCreation() {
@@ -1801,15 +1848,13 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
     }
 
     private void createTab() {
+        String title = newIdBox.getValue().trim();
         Identifier id;
         try {
-            id = sanitizeNewId(newIdBox.getValue());
+            Identifier base = sanitizeNewId(title);
+            id = uniqueId(base.getNamespace(), base.getPath() + "/start");
         } catch (RuntimeException e) {
-            setStatus("Invalid id: " + e.getMessage());
-            return;
-        }
-        if (effectiveJson().containsKey(id)) {
-            setStatus("An advancement with that id already exists.");
+            setStatus("Type a name for the tab first.");
             return;
         }
         String iconId = newIconBox.getValue().trim();
@@ -1822,7 +1867,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         }
         JsonObject display;
         try {
-            display = buildDisplayJson(id.getPath(), "", iconId.isEmpty() ? "minecraft:stone" : iconId, backgroundId);
+            display = buildDisplayJson(title, "", iconId.isEmpty() ? "minecraft:book" : iconId, backgroundId);
         } catch (RuntimeException e) {
             setStatus("Invalid icon/background: " + e.getMessage());
             return;
@@ -1837,7 +1882,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         rebuildEditTree();
         selectEditNodeById(id);
         this.init(this.width, this.height);
-        setStatus("Created editable quest from template — configure its criteria, then Save.");
+        setStatus("Tab added. Give it a title, set its first task, then press Save.");
     }
 
     private void addTestTabs() {
@@ -1866,21 +1911,22 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             setStatus("No parent selected.");
             return;
         }
+        String title = newIdBox.getValue().trim();
         Identifier id;
         try {
-            id = sanitizeNewId(newIdBox.getValue());
+            Identifier parent = pendingNodeParent.node().holder().id();
+            String slug = sanitizeIdPart(title.contains(":") ? title.substring(title.indexOf(':') + 1) : title);
+            if (slug.isEmpty()) throw new IllegalArgumentException();
+            String folder = parent.getPath().contains("/") ? parent.getPath().substring(0, parent.getPath().lastIndexOf('/') + 1) : "";
+            id = title.contains(":") ? uniqueId(sanitizeNewId(title).getNamespace(), sanitizeNewId(title).getPath()) : uniqueId(parent.getNamespace().equals("minecraft") ? ModMain.MOD_ID : parent.getNamespace(), folder + slug);
         } catch (RuntimeException e) {
-            setStatus("Invalid id: " + e.getMessage());
-            return;
-        }
-        if (effectiveJson().containsKey(id)) {
-            setStatus("An advancement with that id already exists.");
+            setStatus("Type a title for the quest first.");
             return;
         }
         String iconId = newIconBox.getValue().trim();
         JsonObject display;
         try {
-            display = buildDisplayJson(id.getPath(), "", iconId.isEmpty() ? "minecraft:stone" : iconId, null);
+            display = buildDisplayJson(title, "", iconId.isEmpty() ? "minecraft:stone" : iconId, null);
         } catch (RuntimeException e) {
             setStatus("Invalid icon: " + e.getMessage());
             return;
@@ -1897,8 +1943,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         rebuildEditTree();
         selectEditNodeById(id);
         this.init(this.width, this.height);
-        setStatus("Created advancement " + id + " under " + parentId + " - it starts with a placeholder "
-                + "criterion (Impossible) so it's always saveable; replace it via the criteria list below, then Save.");
+        setStatus("Quest added. Give it a title, set its task, then press Save.");
     }
 
     /**
@@ -1968,6 +2013,13 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             throw new IllegalArgumentException("Enter a name with at least one letter, number, or '_'.");
         }
         return Identifier.fromNamespaceAndPath(namespace, path);
+    }
+
+    private Identifier uniqueId(String namespace, String path) {
+        Identifier id = Identifier.fromNamespaceAndPath(namespace, path);
+        Map<Identifier, JsonObject> existing = effectiveJson();
+        for (int n = 2; existing.containsKey(id); n++) id = Identifier.fromNamespaceAndPath(namespace, path + "_" + n);
+        return id;
     }
 
     private static String sanitizeIdPart(String part) {
@@ -2213,14 +2265,24 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
                 JsonObject json = criteriaEntries.get(name);
                 String triggerId = json.has("trigger") ? json.get("trigger").getAsString() : "?";
                 CriterionType type = CriterionType.fromJson(json);
-                String label = type == CriterionType.CUSTOM ? "Advanced: " + name : type.label;
+                String label = type == CriterionType.CUSTOM ? "Custom: " + name : type.label;
+                if (type == CriterionType.SUBMIT_ITEMS) {
+                    List<String> parts = new ArrayList<>();
+                    for (JsonElement row : json.getAsJsonArray("codex_submission")) {
+                        JsonObject item = row.getAsJsonObject();
+                        int count = item.has("count") ? item.get("count").getAsInt() : 1;
+                        parts.add(count + " " + (item.has("tag") ? "any " + Identifier.parse(item.get("tag").getAsString()).getPath().replace('_', ' ')
+                                : resolveIconStack(item.get("id").getAsString()).getHoverName().getString()));
+                    }
+                    label = "Deliver " + String.join(", ", parts);
+                }
                 if (type == CriterionType.ITEM_OBTAINED) {
                     String value = net.vg.codex.advancement.QuestCriteria.extractValue(type, json);
-                    label = value.startsWith("#") ? "Obtain any " + Identifier.parse(value.substring(1)).getPath().replace('_', ' ')
-                            : "Obtain " + resolveIconStack(value).getHoverName().getString();
+                    label = value.startsWith("#") ? "Get any " + Identifier.parse(value.substring(1)).getPath().replace('_', ' ')
+                            : "Get " + resolveIconStack(value).getHoverName().getString();
                 }
                 button.setMessage(Component.literal(label));
-                button.setTooltip(Tooltip.create(Component.literal("Key: " + name + "\nTrigger: " + triggerId)));
+                button.setTooltip(Tooltip.create(Component.literal(label + "\nTask ID: " + name)));
                 button.visible = true;
                 button.active = true;
             } else {
@@ -2281,6 +2343,55 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         var history = undoHistory.computeIfAbsent(id, ignored -> new java.util.ArrayDeque<>());
         history.push(before.deepCopy());
         while (history.size() > 20) history.removeLast();
+    }
+
+    /** Same as right-clicking an empty spot on the map, but visible. */
+    private void startNewQuest(CodexAdvancementWidget parent) {
+        if (selectedEditTab == null) return;
+        if (selectedEditWidget != null && titleBox != null && !savePending && !applyEdit()) return;
+        pendingNodeParent = parent != null ? parent : selectedEditTab.getRoot();
+        creationMode = CreationMode.NEW_NODE;
+        panelScrollOffset = 0;
+        this.init(this.width, this.height);
+    }
+
+    /** Picks a new parent from a list instead of the shift+right-click / shift+left-click pair. */
+    private void openMoveUnder() {
+        if (selectedEditWidget == null || selectedEditTab == null) return;
+        if (selectedEditWidget.node().parent() == null) {
+            setStatus("This is the tab's first quest, so it can't move under another one.");
+            return;
+        }
+        if (titleBox != null && !applyEdit()) return;
+        CodexAdvancementWidget child = selectedEditWidget;
+        CodexAdvancementTab tab = selectedEditTab;
+        Set<Identifier> skip = new HashSet<>();
+        collectSubtree(child.node(), skip);
+        List<Identifier> options = new ArrayList<>();
+        collectSubtree(tab.getRootNode(), options);
+        options.removeAll(skip);
+        if (child.node().parent() != null) options.remove(child.node().parent().holder().id());
+        Map<Identifier, String> names = new HashMap<>();
+        for (Identifier id : options) {
+            CodexAdvancementWidget widget = tab.findById(id);
+            names.put(id, widget != null ? widget.display().getTitle().getString() : id.getPath());
+        }
+        minecraft.setScreen(new IdentifierSelectionScreen(this, "Move Under Which Quest?", options, id -> Component.literal(names.get(id)), id -> {
+            CodexAdvancementWidget target = tab.findById(id);
+            if (target == null) return;
+            linkSource = target;
+            tryReparent(child);
+        }));
+    }
+
+    private static void collectSubtree(AdvancementNode node, Collection<Identifier> out) {
+        out.add(node.holder().id());
+        for (AdvancementNode next : node.children()) collectSubtree(next, out);
+    }
+
+    private static <T extends AbstractWidget> T tip(T widget, String text) {
+        widget.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(text)));
+        return widget;
     }
 
     private void undoApply() {
@@ -2482,7 +2593,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         }
         if (editMode && selectedEditWidget != null && titleBox != null && !applyEdit()) return;
         if (dirty.isEmpty()) {
-            setStatus("Nothing to save - apply an edit first.");
+            setStatus("Nothing to save yet.");
             return;
         }
         // Vanilla's own Advancement.CODEC hard-rejects zero criteria ("Advancement criteria cannot

@@ -41,7 +41,7 @@ public final class StatisticTaskScreen extends CodexScreen {
         addRenderableWidget(Button.builder(Component.literal(name), b -> pick()).bounds(left, 70, panelWidth, 22).build());
         EditBox amount = addRenderableWidget(new EditBox(font, left + 100, 102, panelWidth - 100, 20, Component.literal("Required total")));
         amount.setMaxLength(10); amount.setValue(target); amount.setResponder(value -> target = value);
-        addRenderableWidget(Button.builder(Component.literal("Apply Objective"), b -> save()).bounds(left, 146, 138, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Done"), b -> save()).bounds(left, 146, 138, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose()).bounds(left + 144, 146, 90, 20).build());
     }
 

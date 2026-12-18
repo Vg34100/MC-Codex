@@ -12,7 +12,7 @@ public final class AdvancementDocument {
     private AdvancementDocument() { }
 
     public enum Requirements {
-        ALL("All criteria"), ANY("Any criterion"), CUSTOM("Custom groups (preserved)");
+        ALL("All tasks"), ANY("Any one task"), CUSTOM("Custom task groups");
         public final String label;
         Requirements(String label) { this.label = label; }
 

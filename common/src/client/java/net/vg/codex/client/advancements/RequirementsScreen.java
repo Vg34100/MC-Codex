@@ -24,7 +24,7 @@ public final class RequirementsScreen extends CodexScreen {
     private String error = "";
 
     public RequirementsScreen(Screen parent, Set<String> criteria, JsonArray source, Consumer<JsonArray> apply) {
-        super(Component.literal("Requirement Groups")); this.parent = parent; this.apply = apply;
+        super(Component.literal("Task Groups")); this.parent = parent; this.apply = apply;
         names = List.copyOf(criteria);
         if (source != null) source.forEach(value -> { Set<String> entries = new LinkedHashSet<>(); value.getAsJsonArray().forEach(name -> entries.add(name.getAsString())); groups.add(entries); });
         if (groups.isEmpty()) names.forEach(name -> groups.add(new LinkedHashSet<>(Set.of(name))));
@@ -46,7 +46,7 @@ public final class RequirementsScreen extends CodexScreen {
         int footer = 80 + rows * 22;
         addRenderableWidget(Button.builder(Component.literal("<"), b -> { page--; rebuildWidgets(); }).bounds(left, footer, 28, 20).build()).active = page > 0;
         addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; rebuildWidgets(); }).bounds(left + 32, footer, 28, 20).build()).active = (page + 1) * rows < names.size();
-        addRenderableWidget(Button.builder(Component.literal("Apply Groups"), b -> save()).bounds(left + 66, footer, 116, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Done"), b -> save()).bounds(left + 66, footer, 116, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose()).bounds(left + 188, footer, 90, 20).build());
     }
 

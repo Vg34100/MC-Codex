@@ -52,7 +52,7 @@ screenshot e01_editor
 record v05_editor 20 2
 client net.vg.codex.playtest.CodexHooks#select codex_demo:camp_chronicle/root
 wait 10
-client net.vg.codex.playtest.CodexHooks#click Quest Story & Rules
+client net.vg.codex.playtest.CodexHooks#click Story, Unlock & Repeat…
 wait 20
 screenshot e02_story
 client net.vg.codex.playtest.CodexHooks#click Speaker & Presentation…

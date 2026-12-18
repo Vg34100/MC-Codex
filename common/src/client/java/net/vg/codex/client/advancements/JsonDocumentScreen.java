@@ -25,7 +25,7 @@ public final class JsonDocumentScreen extends CodexScreen {
         MultiLineEditBox editor = addRenderableWidget(MultiLineEditBox.builder().setX(16).setY(34)
                 .build(font, width - 32, height - 100, Component.literal("Advancement JSON")));
         editor.setValue(draft); editor.setValueListener(value -> draft = value);
-        addRenderableWidget(Button.builder(Component.literal("Apply JSON"), b -> {
+        addRenderableWidget(Button.builder(Component.literal("Done"), b -> {
             try { apply.accept(JsonParser.parseString(draft).getAsJsonObject()); minecraft.setScreen(parent); }
             catch (RuntimeException invalid) { error = invalid.getMessage(); }
         }).bounds(16, height - 56, 110, 20).build());

@@ -30,7 +30,7 @@ final class DialoguePresentationScreen extends QuestEditorDialog {
         addRenderableWidget(Button.builder(Component.literal("Clear"), b -> { draft.remove("speaker_icon"); rebuildWidgets(); }).bounds(left + panelWidth - 80, top + 82, 68, 20).build());
         addRenderableWidget(CycleButton.onOffBuilder(!draft.has("animate") || draft.get("animate").getAsBoolean())
                 .create(left + 12, top + 112, panelWidth - 24, 20, Component.literal("Text reveal"), (b, value) -> draft.addProperty("animate", value)));
-        footer("Apply", () -> apply.accept(draft.deepCopy()), null);
+        footer("Done", () -> apply.accept(draft.deepCopy()), null);
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g, int x, int y, float delta) {
         super.extractRenderState(g, x, y, delta);

@@ -29,7 +29,7 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
     private JsonObject draft;
 
     public CriterionEditorScreen(Screen parent, String name, JsonObject entry, java.util.Map<Identifier, JsonObject> definitions, BiConsumer<String, JsonObject> apply, Runnable remove) {
-        super(parent, entry == null ? "Add Criterion" : "Edit Criterion");
+        super(parent, entry == null ? "Add Task" : "Edit Task");
         this.definitions = definitions; this.name = name; this.apply = apply; this.remove = remove;
         draft = entry == null ? null : entry.deepCopy();
         type = entry == null ? CriterionType.ITEM_OBTAINED : CriterionType.fromJson(entry);
@@ -38,33 +38,34 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
 
     @Override protected void init() {
         super.init();
-        EditBox key = addRenderableWidget(new EditBox(font, left + 58, top + 32, panelWidth - 70, 18, Component.literal("Criterion key")));
-        key.setMaxLength(256); key.setValue(name); key.setEditable(remove == null); key.setResponder(text -> name = text);
-        if (remove != null) key.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Existing progress uses this stable key. Add a new criterion for a different objective.")));
         addRenderableWidget(CycleButton.builder((CriterionType kind) -> Component.literal(kind.label), type)
-                .withValues(CriterionType.values()).create(left + 12, top + 58, panelWidth - 24, 20, Component.literal("Type"), (button, kind) -> {
+                .withValues(TYPE_ORDER).create(left + 12, top + 32, panelWidth - 24, 20, Component.literal("Task"), (button, kind) -> {
                     type = kind; draft = null; value = ""; error = ""; rebuildWidgets();
                 }));
         if (type.hasValue) addRenderableWidget(Button.builder(Component.literal(actionLabel()), b -> configure())
-                .bounds(left + 12, top + 88, panelWidth - 24, 22).build());
+                .bounds(left + 12, top + 58, panelWidth - 24, 22).build());
         if (type == CriterionType.ITEM_USED_ON_BLOCK) addRenderableWidget(Button.builder(Component.literal("Choose Item Used..."), b -> {
             minecraft.setScreen(new ItemPickerScreen(this, id -> { value = blockPart() + ";" + id; draft = null; }));
-        }).bounds(left + 12, top + 116, panelWidth - 24, 20).build());
-        if (type == CriterionType.ITEM_OBTAINED) addRenderableWidget(Button.builder(Component.literal("Choose Item Tag..."), b -> {
+        }).bounds(left + 12, top + 86, panelWidth - 24, 20).build());
+        if (type == CriterionType.ITEM_OBTAINED) addRenderableWidget(Button.builder(Component.literal("Or any item in a tag..."), b -> {
             var tags = BuiltInRegistries.ITEM.getTags().map(tag -> tag.key().location()).toList();
-            minecraft.setScreen(new IdentifierSelectionScreen(this, "Select Item Tag", tags, id -> { value = "#" + id; draft = null; error = ""; }));
-        }).bounds(left + 12, top + 116, panelWidth - 24, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Copy Existing Native Objective…"), b -> {
-            minecraft.setScreen(new IdentifierSelectionScreen(this, "Copy Objective from Quest", definitions.keySet(), id -> {
+            minecraft.setScreen(new IdentifierSelectionScreen(this, "Any Item In This Tag", tags, IdentifierSelectionScreen::tagLabel, id -> { value = "#" + id; draft = null; error = ""; }));
+        }).bounds(left + 12, top + 86, panelWidth - 24, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Copy a Task From Another Quest…"), b -> {
+            minecraft.setScreen(new IdentifierSelectionScreen(this, "Copy From Which Quest?", definitions.keySet(), id -> {
                 try { return net.minecraft.network.chat.ComponentSerialization.CODEC.parse(net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, minecraft.level.registryAccess()), definitions.get(id).getAsJsonObject("display").get("title")).getOrThrow(); } catch (RuntimeException missing) { return Component.literal(id.toString()); }
             }, id -> {
                 JsonObject criteria=definitions.get(id).getAsJsonObject("criteria"); java.util.List<Identifier> keys=new java.util.ArrayList<>(); java.util.Map<Identifier,String> names=new java.util.HashMap<>(); int i=0;
                 for(String criterionName:criteria.keySet()){Identifier option=Identifier.fromNamespaceAndPath("codex","criterion/"+i++);keys.add(option);names.put(option,criterionName);}
-                minecraft.setScreen(new IdentifierSelectionScreen(this,"Native Objective",keys,option->Component.literal(names.get(option).replace('_',' ')),option->{draft=criteria.getAsJsonObject(names.get(option)).deepCopy();type=CriterionType.fromJson(draft);value=QuestCriteria.extractValue(type,draft);}));
+                minecraft.setScreen(new IdentifierSelectionScreen(this,"Which Task?",keys,option->Component.literal(names.get(option).replace('_',' ')),option->{draft=criteria.getAsJsonObject(names.get(option)).deepCopy();type=CriterionType.fromJson(draft);value=QuestCriteria.extractValue(type,draft);}));
             }));
         }).bounds(left + 12, top + panelHeight - 76, panelWidth - 24, 20).build());
-        footer(remove == null ? "Add Criterion" : "Save Criterion", this::save, remove);
+        footer(remove == null ? "Add Task" : "Done", this::save, remove);
     }
+
+    private static final CriterionType[] TYPE_ORDER = {CriterionType.ITEM_OBTAINED, CriterionType.SUBMIT_ITEMS, CriterionType.PLAYER_KILLED_ENTITY,
+        CriterionType.RECIPE_CRAFTED, CriterionType.STATISTIC, CriterionType.LOCATION_BIOME, CriterionType.LOCATION_STRUCTURE, CriterionType.CHANGED_DIMENSION,
+        CriterionType.ITEM_USED_ON_BLOCK, CriterionType.RECIPE_UNLOCKED, CriterionType.ENTITY_KILLED_PLAYER, CriterionType.TICK, CriterionType.IMPOSSIBLE, CriterionType.CUSTOM};
 
     private String actionLabel() {
         return switch (type) {
@@ -115,9 +116,9 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
     }
 
     private void save() {
-        if (name.isBlank()) throw new IllegalArgumentException("A criterion key is required");
+        if (name == null || name.isBlank()) throw new IllegalArgumentException("This task needs an ID");
         if (draft == null) {
-            if (type.hasValue && value.isBlank()) throw new IllegalArgumentException("Configure the objective first");
+            if (type.hasValue && value.isBlank()) throw new IllegalArgumentException("Pick what the task is first");
             draft = QuestCriteria.buildCriterionJson(type, value);
         }
         apply.accept(name.trim(), draft.deepCopy());
@@ -125,16 +126,16 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
 
     @Override public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, float tick) {
         super.extractRenderState(graphics, x, y, tick);
-        text(graphics, "Key", 37, 0xFFBBBBBB);
         String summary = switch (type) {
-            case SUBMIT_ITEMS -> draft != null && draft.has("codex_submission") ? draft.getAsJsonArray("codex_submission").size() + " item requirements; submitted items are consumed." : "Add items and quantities. Partial submissions are saved.";
-            case STATISTIC -> draft != null && draft.has("codex_statistic") ? "Statistic configured. Open to review the target." : "Choose a statistic and cumulative target.";
-            case CUSTOM -> "Advanced conditions are preserved exactly.";
-            case TICK -> "Completes automatically while the player is present.";
-            case IMPOSSIBLE -> "Requires a command or an external completion action.";
-            default -> value.isBlank() ? "Choose a target using the picker." : value;
+            case SUBMIT_ITEMS -> draft != null && draft.has("codex_submission") ? draft.getAsJsonArray("codex_submission").size() + " item(s). Delivered items are taken from the player." : "Pick the items and amounts. Players can hand them in a few at a time.";
+            case STATISTIC -> draft != null && draft.has("codex_statistic") ? "Statistic set. Open it to change the target." : "Pick a statistic and the total to reach.";
+            case CUSTOM -> "Raw vanilla JSON. Kept exactly as written.";
+            case TICK -> "Done as soon as the quest unlocks.";
+            case IMPOSSIBLE -> "Never finishes by itself. Use /advancement or a quest action.";
+            default -> value.isBlank() ? "Use the button above to pick it." : value;
         };
-        int summaryY = type == CriterionType.ITEM_USED_ON_BLOCK || type == CriterionType.ITEM_OBTAINED ? 146 : 124;
-        if(summaryY + font.lineHeight <= panelHeight - 82) text(graphics, summary, summaryY, 0xFFBBBBBB);
+        int summaryY = type == CriterionType.ITEM_USED_ON_BLOCK || type == CriterionType.ITEM_OBTAINED ? 116 : type.hasValue ? 94 : 62;
+        if (remove != null) text(graphics, "Task ID: " + name, panelHeight - 92, 0xFF888888);
+        if(summaryY + font.lineHeight <= panelHeight - 94) text(graphics, summary, summaryY, 0xFFBBBBBB);
     }
 }

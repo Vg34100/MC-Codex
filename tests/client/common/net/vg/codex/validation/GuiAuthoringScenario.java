@@ -79,7 +79,7 @@ public final class GuiAuthoringScenario {
                 editor.init(mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());
                 var widget=CodexAdvancementsScreen.class.getDeclaredField("selectedEditWidget");widget.setAccessible(true);var selectedWidget=(CodexAdvancementWidget)widget.get(mc.screen);if(selectedWidget==null||!selectedWidget.node().holder().id().equals(STORY))throw new IllegalStateException("GUI setup did not select the requested fixture");
             }
-            case 2 -> click(mc,"Quest Story & Rules");
+            case 2 -> click(mc,"Story, Unlock & Repeat…");
             case 3 -> storyText(mc,"This introduction was written through the in-game GUI.");
             case 4 -> click(mc,"Choices");
             case 5 -> click(mc,"Add Choice");
@@ -95,10 +95,10 @@ public final class GuiAuthoringScenario {
             case 15 -> click(mc,"Reward Scenario");
             case 16 -> shot(mc,"condition");
             case 17 -> click(mc,"Save Condition");
-            case 18 -> click(mc,"Apply Conditions");
+            case 18 -> click(mc,"Done");
             case 19 -> shot(mc,"story-choice");
             case 20 -> click(mc,"Save Choice");
-            case 21 -> click(mc,"Apply to Draft");
+            case 21 -> click(mc,"Done");
             case 22 -> {click(mc,"Save");wait=16;}
             case 23 -> click(mc,"Pack Creator Tools");
             case 24 -> shot(mc,"problems");
@@ -111,13 +111,13 @@ public final class GuiAuthoringScenario {
             case 31 -> click(mc,"Bulk Rules");
             case 32 -> shot(mc,"bulk-rules");
             case 33 -> click(mc,"Back to Editor");
-            case 34 -> click(mc,"Quest Story & Rules");
+            case 34 -> click(mc,"Story, Unlock & Repeat…");
             case 35 -> click(mc,"Effects");
             case 36 -> {prefix(mc,"Chapter celebration:");edit(mc,"My first authored chapter");}
             case 37 -> shot(mc,"effects");
             case 38 -> click(mc,"Preview Celebration");
             case 39 -> shot(mc,"celebration");
-            case 40 -> click(mc,"Apply to Draft");
+            case 40 -> click(mc,"Done");
             case 41 -> {click(mc,"Save");wait=16;}
             case 42 -> {
                 JsonObject info=ClientQuests.info(Identifier.parse("codex_test:reward"));
@@ -129,32 +129,32 @@ public final class GuiAuthoringScenario {
                 JsonArray rows=JsonParser.parseString("[{\"tag\":\"minecraft:logs\",\"count\":4},{\"id\":\"minecraft:oak_log\",\"count\":1,\"components\":{\"minecraft:custom_name\":\"Camp Timber\"}}]").getAsJsonArray();mc.setScreen(new ItemRequirementsScreen(mc.screen,rows,ignored->{}));
             }
             case 45 -> shot(mc,"delivery-tags");
-            case 46 -> {List<Button> props=mc.screen.children().stream().filter(c->c instanceof Button b&&b.getMessage().getString().equals("Props")).map(c->(Button)c).toList();press(props.get(1));}
+            case 46 -> {List<Button> props=mc.screen.children().stream().filter(c->c instanceof Button b&&b.getMessage().getString().equals("Exact")).map(c->(Button)c).toList();press(props.get(1));}
             case 47 -> shot(mc,"delivery-properties");
             case 48 -> {
                 mc.setScreen(editor);select(mc,Identifier.parse("codex_test:scale/root"));wait=12;
             }
             case 49 -> {shot(mc,"large-tree");JsonObject metric=new JsonObject();metric.addProperty("nodes",501);metric.addProperty("fps",mc.getFps());metric.addProperty("configured_fps_cap",15);metric.addProperty("purpose","rendered GUI smoke check, not an uncapped benchmark");net.vg.codex.advancement.AtomicJson.write(java.nio.file.Path.of("gui-performance.json"),metric);}
             case 50 -> select(mc,STORY);
-            case 51 -> click(mc,"+ Add Criterion");
-            case 52 -> click(mc,"Copy Existing Native Objective…");
+            case 51 -> click(mc,"+ Add Task");
+            case 52 -> click(mc,"Copy a Task From Another Quest…");
             case 53 -> edit(mc,"Reward Scenario");
             case 54 -> click(mc,"Reward Scenario");
             case 55 -> shot(mc,"native-objective-picker");
             case 56 -> click(mc,"done");
             case 57 -> shot(mc,"copied-native-objective");
-            case 58 -> click(mc,"Add Criterion");
+            case 58 -> click(mc,"Add Task");
             case 59 -> {click(mc,"Save");wait=16;}
             case 60 -> {select(mc,Identifier.parse("codex_test:delivery"));prefix(mc,"Claim rewards manually");}
-            case 61 -> click(mc,"Quest Story & Rules");
+            case 61 -> click(mc,"Story, Unlock & Repeat…");
             case 62 -> {click(mc,"Rules");prefix(mc,"Repeatable:");}
             case 63 -> edit(mc,"invalid");
-            case 64 -> click(mc,"Apply to Draft");
-            case 65 -> {if(!mc.screen.getTitle().getString().equals("Quest Story & Rules"))throw new IllegalStateException("Invalid duration was accepted");edit(mc,"0");}
-            case 66 -> click(mc,"Apply to Draft");
+            case 64 -> click(mc,"Done");
+            case 65 -> {if(!mc.screen.getTitle().getString().equals("Quest Settings"))throw new IllegalStateException("Invalid duration was accepted");edit(mc,"0");}
+            case 66 -> click(mc,"Done");
             case 67 -> {if(!(mc.screen instanceof CodexAdvancementsScreen))throw new IllegalStateException("Correcting duration did not recover Apply");click(mc,"Save");wait=16;}
             case 68 -> {select(mc,STORY);mc.getWindow().setWindowed(520,240);wait=10;}
-            case 69 -> click(mc,"Quest Story & Rules");
+            case 69 -> click(mc,"Story, Unlock & Repeat…");
             case 70 -> click(mc,"Choices");
             case 71 -> click(mc,"A GUI-authored branch");
             case 72 -> shot(mc,"compact-choice");
@@ -228,7 +228,7 @@ public final class GuiAuthoringScenario {
             case 98 -> {if(!mc.screen.getClass().getSimpleName().equals("StoryChoicesScreen"))throw new IllegalStateException("Read Story did not return to dialogue");shot(mc,"rpg-from-details");}
             case 99 -> {mc.getWindow().setWindowed(640,360);wait=8;}
             case 100 -> {mc.setScreen(editor);select(mc,STORY);}
-            case 101 -> click(mc,"Quest Story & Rules");
+            case 101 -> click(mc,"Story, Unlock & Repeat…");
             case 102 -> click(mc,"Speaker & Presentation…");
             case 103 -> edit(mc,"GUI Narrator");
             case 104 -> click(mc,"Choose Speaker Icon…");
@@ -236,8 +236,8 @@ public final class GuiAuthoringScenario {
             case 106 -> click(mc,"    Book");
             case 107 -> prefix(mc,"Text reveal:");
             case 108 -> shot(mc,"rpg-speaker-editor");
-            case 109 -> click(mc,"Apply");
-            case 110 -> click(mc,"Apply to Draft");
+            case 109 -> click(mc,"Done");
+            case 110 -> click(mc,"Done");
             case 111 -> {click(mc,"Save");wait=16;}
             case 112 -> {shot(mc,"rpg-authoring-saved");mc.setScreen(null);return true;}
             default -> throw new IllegalStateException("Unknown GUI authoring stage");
