@@ -18,4 +18,4 @@ What goes on the Modrinth / CurseForge page. The description text is `../wiki/mo
 | 08-edit-mode.png | Edit Mode | Build quests in game, no JSON needed. |
 | 09-recipe-editor.png | Recipe editor | Make crafting and cooking recipes for your pack. |
 
-First upload: `codex-fabric-1.21.1-1.0.0.jar` (Minecraft 1.21.1, Fabric) by hand. Upload the rest after the project is approved.
+First upload: `codex-fabric-26.3-1.0.0.jar` (Minecraft 26.3, Fabric, the launch version the Codex pack is on) by hand. Upload the rest after the project is approved.
