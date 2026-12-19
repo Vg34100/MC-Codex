@@ -36,6 +36,11 @@ public final class AdvancementEditorClient {
     }
 
     public static void init() {
+        net.vg.codex.block.QuestBoardBlock.openClient = () -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            var connection = minecraft.getConnection();
+            if (connection != null) minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), null));
+        };
         //? if <1.21 {
         /*dev.architectury.event.events.client.ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> net.vg.codex.compat.v120.NetworkManager.clearClient());
         *///?}
