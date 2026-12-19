@@ -20,6 +20,7 @@ public final class ModMain {
         net.vg.codex.advancement.DevelopmentExamples.install();
         LifecycleEvent.SERVER_STARTING.register(server -> { CodexPartyService.resetSession(); net.vg.codex.network.QuestNetworking.reset(); AdvancementPackSync.clearQueuedRewards(); });
         LifecycleEvent.SERVER_STARTING.register(AdvancementPackSync::onServerStarting);
+        LifecycleEvent.SERVER_STARTING.register(net.vg.codex.world.VillageQuestBoards::add);
         //? if <1.21 {
         /*LifecycleEvent.SERVER_STOPPED.register(server -> net.vg.codex.compat.v120.LegacyAdvancements.stop());
         *///?}

@@ -1,0 +1,77 @@
+{
+ "textures": {
+  "board": "codex:block/quest_board",
+  "particle": "codex:block/quest_board"
+ },
+ "elements": [
+  {
+   "name": "roof",
+   "from": [
+    0,
+    15,
+    6
+   ],
+   "to": [
+    16,
+    16.5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      6.0,
+      8.0,
+      7.0
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      6.0,
+      8.0,
+      7.0
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      6.0,
+      8.0,
+      7.0
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      6.0,
+      8.0,
+      7.0
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      6.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      6.0,
+      8.0,
+      7.0
+     ],
+     "texture": "#board"
+    }
+   }
+  }
+ ]
+}

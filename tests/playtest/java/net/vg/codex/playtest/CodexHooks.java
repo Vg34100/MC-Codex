@@ -283,4 +283,49 @@ public final class CodexHooks {
         for (var c : Playtest.screen(mc).children()) if (c instanceof EditBox e) sb.append(i++).append("='").append(e.getValue()).append("' ");
         Playtest.note(sb.toString());
     }
+
+    /** Finds Quest Boards near the player (e.g. in a /place'd village), logs them, and moves the player in front of the first. */
+    public static boolean findBoards(Minecraft mc, String args) throws Exception {
+        var server = mc.getSingleplayerServer();
+        var id = mc.player.getUUID();
+        int radius = args.isBlank() ? 112 : Integer.parseInt(args.trim());
+        return server.submit(() -> {
+            var player = server.getPlayerList().getPlayer(id);
+            var level = server.overworld();
+            var origin = player.blockPosition();
+            java.util.List<net.minecraft.core.BlockPos> found = new java.util.ArrayList<>();
+            for (var pos : net.minecraft.core.BlockPos.betweenClosed(origin.offset(-radius, -40, -radius), origin.offset(radius, 40, radius))) {
+                if (!level.isLoaded(pos)) continue;
+                if (level.getBlockState(pos).getBlock() instanceof net.vg.codex.block.QuestBoardBlock) found.add(pos.immutable());
+            }
+            Playtest.note("quest boards found: " + found.size() + " " + found);
+            if (found.isEmpty()) return false;
+            var pos = found.get(0);
+            for (var candidate : found) {
+                var dir = level.getBlockState(candidate).getValue(net.vg.codex.block.QuestBoardBlock.FACING);
+                boolean open = true;
+                for (int step = 1; step <= 4; step++) for (int up = 0; up <= 1; up++)
+                    if (!level.getBlockState(candidate.relative(dir, step).above(up)).isAir()) open = false;
+                if (open) { pos = candidate; break; }
+            }
+            var facing = level.getBlockState(pos).getValue(net.vg.codex.block.QuestBoardBlock.FACING);
+            var stand = pos.relative(facing, 4).relative(facing.getCounterClockWise(), 1);
+            float yaw = facing.getOpposite().toYRot() - 12;
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+                    "tp " + player.getName().getString() + " " + (stand.getX() + 0.5) + " " + stand.getY() + " " + (stand.getZ() + 0.5) + " " + yaw + " 20");
+            return true;
+        }).get();
+    }
+
+    /** "tab item": true when that vanilla creative tab lists the item (open the creative inventory first). */
+    public static boolean creativeHas(Minecraft mc, String args) {
+        String[] a = args.trim().split(" ");
+        boolean has = false;
+        for (var tab : net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB) {
+            if (!String.valueOf(net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab)).equals(a[0])) continue;
+            has = tab.getDisplayItems().stream().anyMatch(stack -> String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())).equals(a[1]));
+        }
+        Playtest.note(a[0] + " lists " + a[1] + ": " + has);
+        return has;
+    }
 }

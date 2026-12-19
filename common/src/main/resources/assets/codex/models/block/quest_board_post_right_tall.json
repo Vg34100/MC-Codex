@@ -1,0 +1,76 @@
+{
+ "textures": {
+  "board": "codex:block/quest_board",
+  "particle": "codex:block/quest_board"
+ },
+ "elements": [
+  {
+   "from": [
+    13,
+    0,
+    7
+   ],
+   "to": [
+    15,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8,
+      0,
+      9,
+      8.0
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      8,
+      0,
+      9,
+      8.0
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      8,
+      0,
+      9,
+      8.0
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      8,
+      0,
+      9,
+      8.0
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      8,
+      0,
+      9,
+      1
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      8,
+      0,
+      9,
+      1
+     ],
+     "texture": "#board"
+    }
+   }
+  }
+ ]
+}

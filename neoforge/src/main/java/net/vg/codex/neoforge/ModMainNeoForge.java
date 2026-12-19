@@ -20,7 +20,14 @@ public final class ModMainNeoForge {
         items.register("quest_board", () -> {
             var item = new net.vg.codex.block.QuestBoardItem(); net.vg.codex.block.QuestBoardItem.ITEM = item; return item;
         });
+        items.register("quest_book", () -> {
+            var item = new net.vg.codex.block.QuestBookItem(); net.vg.codex.block.QuestBookItem.ITEM = item; return item;
+        });
         items.register(modEventBus);
+        modEventBus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) -> {
+            if (event.getTabKey() == net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(net.vg.codex.block.QuestBoardItem.ITEM);
+            if (event.getTabKey() == net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(net.vg.codex.block.QuestBookItem.ITEM);
+        });
         ModMain.init();
     }
 }

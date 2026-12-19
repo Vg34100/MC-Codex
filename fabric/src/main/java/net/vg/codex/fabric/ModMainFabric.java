@@ -12,6 +12,19 @@ public final class ModMainFabric implements ModInitializer {
             net.vg.codex.block.QuestBoardBlock.KEY, new net.vg.codex.block.QuestBoardBlock());
         net.vg.codex.block.QuestBoardItem.ITEM = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ITEM,
             net.vg.codex.block.QuestBoardItem.KEY, new net.vg.codex.block.QuestBoardItem());
+        net.vg.codex.block.QuestBookItem.ITEM = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ITEM,
+            net.vg.codex.block.QuestBookItem.KEY, new net.vg.codex.block.QuestBookItem());
+        //? if <26.1 {
+        /*net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.modifyEntriesEvent(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS)
+            .register(entries -> entries.accept(net.vg.codex.block.QuestBoardItem.ITEM));
+        net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.modifyEntriesEvent(net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES)
+            .register(entries -> entries.accept(net.vg.codex.block.QuestBookItem.ITEM));
+        *///?} else {
+        net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS)
+            .register(output -> output.accept(net.vg.codex.block.QuestBoardItem.ITEM));
+        net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES)
+            .register(output -> output.accept(net.vg.codex.block.QuestBookItem.ITEM));
+        //?}
         ModMain.init();
     }
 }

@@ -15,6 +15,7 @@
     "AdvancementResetMixin",
     "AdvancementBranchMixin",
     "TabVisibilityMixin",
-    "TabRefreshMixin"
+    "TabRefreshMixin",
+    "StructureTemplatePoolAccessor"
   ]
 }
