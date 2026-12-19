@@ -1,0 +1,353 @@
+{
+ "textures": {
+  "board": "codex:block/quest_board",
+  "particle": "codex:block/quest_board"
+ },
+ "elements": [
+  {
+   "name": "list",
+   "from": [
+    3.6,
+    7.8,
+    8.5
+   ],
+   "to": [
+    7.6,
+    11.8,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10,
+      0,
+      13,
+      3
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      10,
+      0,
+      13,
+      3
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      10,
+      0,
+      13,
+      3
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      10,
+      0,
+      13,
+      3
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      10,
+      0,
+      13,
+      3
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      10,
+      0,
+      13,
+      3
+     ],
+     "texture": "#board"
+    }
+   }
+  },
+  {
+   "name": "pin",
+   "from": [
+    5.2,
+    11.0,
+    8.6
+   ],
+   "to": [
+    6.0,
+    11.8,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13,
+      3,
+      14,
+      4
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      13,
+      3,
+      14,
+      4
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      13,
+      3,
+      14,
+      4
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      13,
+      3,
+      14,
+      4
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      13,
+      3,
+      14,
+      4
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      13,
+      3,
+      14,
+      4
+     ],
+     "texture": "#board"
+    }
+   }
+  },
+  {
+   "name": "alert",
+   "from": [
+    8.8,
+    5.0,
+    8.5
+   ],
+   "to": [
+    12.4,
+    8.8,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10,
+      3,
+      13,
+      6
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      10,
+      3,
+      13,
+      6
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      10,
+      3,
+      13,
+      6
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      10,
+      3,
+      13,
+      6
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      10,
+      3,
+      13,
+      6
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      10,
+      3,
+      13,
+      6
+     ],
+     "texture": "#board"
+    }
+   }
+  },
+  {
+   "name": "pin",
+   "from": [
+    10.2,
+    8.0,
+    8.6
+   ],
+   "to": [
+    11.0,
+    8.8,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    }
+   }
+  },
+  {
+   "name": "letter",
+   "from": [
+    3.6,
+    4.0,
+    8.5
+   ],
+   "to": [
+    8.2,
+    6.4,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6,
+      8,
+      10,
+      10.5
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      6,
+      8,
+      10,
+      10.5
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      6,
+      8,
+      10,
+      10.5
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      6,
+      8,
+      10,
+      10.5
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      6,
+      8,
+      10,
+      10.5
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      6,
+      8,
+      10,
+      10.5
+     ],
+     "texture": "#board"
+    }
+   }
+  }
+ ]
+}

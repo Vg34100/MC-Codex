@@ -11,3 +11,7 @@ if (stonecutter.eval(stonecutter.current.version, '<1.21.4')) {
         }
     }
 }
+// Recipes in the 1.21.2+ ingredient format; older targets get theirs from classic (1.21) and common (1.20.1 'recipes').
+if (stonecutter.eval(stonecutter.current.version, '>=1.21.4')) {
+    processResources { from(rootProject.file('gradle/compat/resources/modern')) }
+}
