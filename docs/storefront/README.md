@@ -11,9 +11,11 @@ What goes on the Modrinth / CurseForge page. The description text is `../wiki/mo
 | 01-camp-tab.png | The Camp Chronicle | A 17-quest tab from your first crafting table to the Nether. |
 | 02-delivery.png | Deliveries | Hand in items right from the quest card. |
 | 03-story-choice.png | Story choices | Pick a path. Each choice unlocks different quests. |
-| 04-quest-boards.png | Quest Boards | Place them side by side or stack them to make a bigger board. |
-| 05-village-board.png | Village boards | Villages sometimes have a Quest Board by the road. |
-| 06-edit-mode.png | Edit Mode | Build quests in game, no JSON needed. |
-| 07-recipe-editor.png | Recipe editor | Make crafting and cooking recipes for your pack. |
+| 04-quest-boards.png | Quest Boards | Use one on its own, or put them side by side or stack them to make a bigger board. |
+| 05-village-board.png | Village notice stands | Villages sometimes have a little Quest Board stand by the road. |
+| 06-desert-stand.png | Desert village | Each village type builds its stand from its own blocks. |
+| 07-savanna-stand.png | Savanna village | Acacia and terracotta in savanna villages. |
+| 08-edit-mode.png | Edit Mode | Build quests in game, no JSON needed. |
+| 09-recipe-editor.png | Recipe editor | Make crafting and cooking recipes for your pack. |
 
 First upload: `codex-fabric-1.21.1-1.0.0.jar` (Minecraft 1.21.1, Fabric) by hand. Upload the rest after the project is approved.
