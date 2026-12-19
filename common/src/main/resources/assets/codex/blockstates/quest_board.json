@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "codex:block/quest_board"
+  },
+  "facing=west": {
+   "model": "codex:block/quest_board",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "codex:block/quest_board",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "codex:block/quest_board",
+   "y": 270
+  }
+ }
+}
