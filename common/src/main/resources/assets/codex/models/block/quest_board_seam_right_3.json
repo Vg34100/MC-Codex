@@ -1,0 +1,146 @@
+{
+ "textures": {
+  "board": "codex:block/quest_board",
+  "particle": "codex:block/quest_board"
+ },
+ "elements": [
+  {
+   "name": "check",
+   "from": [
+    14.0,
+    3.8,
+    8.5
+   ],
+   "to": [
+    18.0,
+    7.8,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      8,
+      6,
+      11
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      3,
+      8,
+      6,
+      11
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      3,
+      8,
+      6,
+      11
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      3,
+      8,
+      6,
+      11
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      3,
+      8,
+      6,
+      11
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      3,
+      8,
+      6,
+      11
+     ],
+     "texture": "#board"
+    }
+   }
+  },
+  {
+   "name": "pin",
+   "from": [
+    15.6,
+    6.6,
+    8.6
+   ],
+   "to": [
+    16.4,
+    7.4,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "south": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "east": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "west": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "up": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    },
+    "down": {
+     "uv": [
+      14,
+      3,
+      15,
+      4
+     ],
+     "texture": "#board"
+    }
+   }
+  }
+ ]
+}

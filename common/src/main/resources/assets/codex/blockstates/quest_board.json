@@ -914,6 +914,350 @@
     "model": "codex:block/quest_board_fill_right_du",
     "y": 270
    }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "up": "true",
+    "notes": "0"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "up": "true",
+    "notes": "0"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "up": "true",
+    "notes": "0"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "up": "true",
+    "notes": "0"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "up": "true",
+    "notes": "1"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "up": "true",
+    "notes": "1"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "up": "true",
+    "notes": "1"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "up": "true",
+    "notes": "1"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "up": "true",
+    "notes": "2"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "up": "true",
+    "notes": "2"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "up": "true",
+    "notes": "2"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "up": "true",
+    "notes": "2"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "up": "true",
+    "notes": "3"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "up": "true",
+    "notes": "3"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "up": "true",
+    "notes": "3"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "up": "true",
+    "notes": "3"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_up_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "notes": "0"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "notes": "0"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "notes": "0"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "notes": "0"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "notes": "1"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "notes": "1"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "notes": "1"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "notes": "1"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "notes": "2"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "notes": "2"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "notes": "2"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "notes": "2"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "notes": "3"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "notes": "3"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "notes": "3"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "notes": "3"
+   },
+   "apply": {
+    "model": "codex:block/quest_board_seam_right_3",
+    "y": 270
+   }
   }
  ]
 }
