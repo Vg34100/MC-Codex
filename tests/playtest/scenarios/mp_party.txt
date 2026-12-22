@@ -21,26 +21,30 @@ screenshot m01_joined
 # --- A: on separate teams (no party). Alex works on the camp delivery alone ---
 only Alex tap key.advancements
 only Alex wait 30
-only Alex client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+only Alex noscreen press key.advancements
 only Alex wait 15
-only Alex client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+only Alex click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/communal
 only Alex wait 15
-only Alex client net.vg.codex.playtest.CodexHooks#buttons
+only Alex clickif left @button Quest Details
+only Alex wait 15
+only Alex buttons
 only Alex screenshot m02_solo_card
-only Alex client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+only Alex clickif left @button Accept Quest
 wait 20
-only Alex client net.vg.codex.playtest.CodexHooks#clickIf Submit Items
+only Alex clickif left @button Submit Items
 wait 25
 only Alex screenshot m03_solo_submitted
 screen close
 sync solo_done
 only Sam tap key.advancements
 only Sam wait 30
-only Sam client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+only Sam noscreen press key.advancements
 only Sam wait 15
-only Sam client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+only Sam click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/communal
 only Sam wait 15
-only Sam client net.vg.codex.playtest.CodexHooks#buttons
+only Sam clickif left @button Quest Details
+only Sam wait 15
+only Sam buttons
 only Sam screenshot m04_other_player_card
 screen close
 sync solo_seen
@@ -54,70 +58,76 @@ wait 30
 sync in_party
 only Sam tap key.advancements
 wait 30
-only Sam client net.vg.codex.playtest.CodexHooks#clickPrefix Party
+only Sam click left @button Party*
 wait 40
-only Sam client net.vg.codex.playtest.CodexHooks#buttons
+only Sam buttons
 only Sam screenshot m06_party_panel
 screen close
 sync party_seen
 tap key.advancements
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/communal
 wait 15
-client net.vg.codex.playtest.CodexHooks#buttons
+clickif left @button Quest Details
+wait 15
+buttons
 screenshot m07_party_card
 screen close
 sync party_cards
 only Alex tap key.advancements
 wait 30
-only Alex client net.vg.codex.playtest.CodexHooks#clickPrefix Rewards
+only Alex click left @button Rewards*
 wait 15
 only Alex screenshot m07b_alex_rewards
 screen close
 sync rewards_seen
 tap key.advancements
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/everyone|A Share for Everyone|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/everyone
 wait 15
-client net.vg.codex.playtest.CodexHooks#buttons
+clickif left @button Quest Details
+wait 15
+buttons
 screenshot m08_everyone_card
-only Alex client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+only Alex clickif left @button Accept Quest
 wait 25
 sync everyone_accepted
-client net.vg.codex.playtest.CodexHooks#buttons
-only Sam client net.vg.codex.playtest.CodexHooks#clickIf Submit Items
+buttons
+only Sam clickif left @button Submit Items
 wait 25
 sync sam_gave
-only Alex client net.vg.codex.playtest.CodexHooks#clickIf Submit Items
+only Alex clickif left @button Submit Items
 wait 25
 sync alex_gave
 wait 10
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 only Alex screenshot m09_everyone_after_both_gave_alex
 only Sam screenshot m09_everyone_after_both_gave_sam
 screen close
 sync gave_all
 tap key.advancements
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/everyone|A Share for Everyone|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/everyone
 wait 15
-client net.vg.codex.playtest.CodexHooks#buttons
+clickif left @button Quest Details
+wait 15
+buttons
 screenshot m10_everyone_card_ready
-only Alex client net.vg.codex.playtest.CodexHooks#clickIf Claim Rewards
+only Alex clickif left @button Claim Rewards
 wait 25
 sync alex_claimed
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 screenshot m11_after_alex_claim
-only Sam client net.vg.codex.playtest.CodexHooks#clickIf Claim Rewards
+only Sam clickif left @button Claim Rewards
 wait 25
 sync sam_claimed
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 screenshot m12_after_sam_claim
 screen close
 sync claimed
@@ -132,17 +142,19 @@ wait 30
 sync left
 tap key.advancements
 wait 30
-client net.vg.codex.playtest.CodexHooks#clickPrefix Party
+click left @button Party*
 wait 40
 screenshot m15_party_panel_after_leave
 screen close
 tap key.advancements
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/communal
 wait 15
-client net.vg.codex.playtest.CodexHooks#buttons
+clickif left @button Quest Details
+wait 15
+buttons
 screenshot m14_after_leave
 screen close
 quit

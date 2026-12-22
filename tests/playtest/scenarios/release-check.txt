@@ -1,0 +1,127 @@
+# Codex release check, all real input: open the book with its key, pick a tab, play the story
+# choice, accept and claim a quest, hand items in from the tooltip, open the book from a quest board and the quest book item.
+world flat
+wait 120
+run time set noon
+run gamerule doDaylightCycle false
+run gamemode survival
+run difficulty normal
+run effect give @s minecraft:resistance infinite 4 true
+run effect give @s minecraft:fire_resistance infinite 0 true
+gui 3
+hud on
+chat clear
+toasts clear
+noscreen press key.advancements
+wait 15
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 5
+expect net.vg.codex.playtest.CodexHooks#selectedTab codex_demo:camp_chronicle/root
+expectscreen CodexAdvancementsScreen
+screen close
+noscreen press key.advancements
+wait 15
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/root
+wait 15
+clickif left @button Show Text
+wait 10
+clickif left @button Continue
+wait 15
+clickif left @button Show Text
+wait 10
+clickif left @button Continue
+wait 15
+clickif left @button Show Text
+wait 10
+screenshot f02_choice
+click left @button › Set up camp*
+wait 20
+screen close
+wait 5
+noscreen press key.advancements
+wait 15
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/builder
+wait 15
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
+wait 20
+screen close
+wait 5
+run give @s minecraft:crafting_table
+run give @s minecraft:chest
+wait 30
+noscreen press key.advancements
+wait 15
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/builder
+wait 15
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
+wait 20
+screenshot f03_builder_claimed
+screen close
+wait 5
+server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/builder
+wait 5
+toasts clear
+noscreen press key.advancements
+wait 15
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/supply
+wait 15
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+expectscreen QuestDetailsScreen
+click left @button Accept Quest
+wait 20
+screen close
+expectscreen none
+run give @s minecraft:cobblestone 16
+run give @s minecraft:oak_log 8
+wait 10
+invcount mark
+noscreen press key.advancements
+wait 20
+expectscreen CodexAdvancementsScreen
+move @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/supply
+wait 10
+click left @net.vg.codex.playtest.CodexHooks#tooltipItem
+wait 25
+screen close
+invcount less
+# a quest board opens the book on right-click
+run setblock 0 -60 2 minecraft:stone
+run setblock 0 -59 2 codex:quest_board
+run tp @s 0.5 -60 0.5 0 0
+wait 10
+aim 0.5 -58.5 2.1
+wait 3
+click right
+wait 15
+expectscreen CodexAdvancementsScreen
+press escape
+wait 5
+expectscreen none
+# so does the quest book item
+run item replace entity @s weapon.mainhand with codex:quest_book
+run tp @s 0.5 -60 0.5 0 -60
+wait 10
+click right
+wait 15
+expectscreen CodexAdvancementsScreen
+press escape
+wait 5
+expectscreen none
+quit

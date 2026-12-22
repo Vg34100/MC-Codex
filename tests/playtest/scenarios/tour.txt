@@ -4,69 +4,77 @@ wait 120
 run time set noon
 hud off
 gui 3
-client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+noscreen press key.advancements
+wait 15
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 5
+expect net.vg.codex.playtest.CodexHooks#selectedTab codex_demo:camp_chronicle/root
 wait 40
 screenshot b01_book
 record v01_book 30 2
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/root|The Camp Chronicle|Choose your first chapter.
+noscreen press key.advancements
+wait 15
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/root
 wait 2
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 record v02_dialogue_intro 60 1
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
 screenshot d01_intro
-client net.vg.codex.playtest.CodexHooks#clickIf Continue
+clickif left @button Continue
 record v03_dialogue_page2 50 1
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
-client net.vg.codex.playtest.CodexHooks#clickIf Continue
+clickif left @button Continue
 wait 30
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 screenshot d02_choices
-client net.vg.codex.playtest.CodexHooks#clickPrefix › Set up camp
+click left @button › Set up camp*
 record v04_outcome 50 1
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
 screenshot d03_outcome
-client net.vg.codex.playtest.CodexHooks#buttons
-client net.vg.codex.playtest.CodexHooks#clickPrefix Open chapter:
+buttons
+click left @button Open chapter:*
 wait 30
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 screenshot d04_chapter
-client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+clickif left @button Accept Quest
 wait 30
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
 screenshot d05_accepted
 screen close
 wait 10
 run codex advancements edit
 wait 60
-client net.vg.codex.playtest.CodexHooks#select codex_demo:camp_chronicle/builder
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/builder
+expect net.vg.codex.playtest.CodexHooks#editSelected codex_demo:camp_chronicle/builder
 wait 20
 screenshot e01_editor
 record v05_editor 20 2
-client net.vg.codex.playtest.CodexHooks#select codex_demo:camp_chronicle/root
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/root
+expect net.vg.codex.playtest.CodexHooks#editSelected codex_demo:camp_chronicle/root
 wait 10
-client net.vg.codex.playtest.CodexHooks#click Story, Unlock & Repeat…
+click left @button Story, Unlock & Repeat…
 wait 20
 screenshot e02_story
-client net.vg.codex.playtest.CodexHooks#click Speaker & Presentation…
+click left @button Speaker & Presentation…
 wait 20
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 screenshot e03_speaker
-client net.vg.codex.playtest.CodexHooks#clickIf Cancel
+clickif left @button Cancel
 wait 10
-client net.vg.codex.playtest.CodexHooks#buttons
-client net.vg.codex.playtest.CodexHooks#click Choices
+buttons
+click left @button Choices
 wait 20
 screenshot e04_choices
-client net.vg.codex.playtest.CodexHooks#clickPrefix Set up camp
+click left @button Set up camp*
 wait 20
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 screenshot e05_choice_edit
 quit

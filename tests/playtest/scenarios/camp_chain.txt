@@ -7,58 +7,74 @@ gui 3
 hud on
 chat clear
 toasts clear
-client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+noscreen press key.advancements
+wait 15
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 5
+expect net.vg.codex.playtest.CodexHooks#selectedTab codex_demo:camp_chronicle/root
 wait 40
 screenshot p01_tree_start
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/stone|Stone Tools|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/stone
+wait 15
+clickif left @button Show Text
 wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+clickif left @button Quest Details
 wait 15
 screenshot p02_stone_locked
 screen close
 wait 5
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/root|The Camp Chronicle|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 10
-client net.vg.codex.playtest.CodexHooks#clickIf Continue
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/root
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
-client net.vg.codex.playtest.CodexHooks#clickIf Continue
+clickif left @button Continue
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
-client net.vg.codex.playtest.CodexHooks#buttons
+clickif left @button Continue
+wait 15
+clickif left @button Show Text
+wait 10
+buttons
 screenshot p03_choices
-client net.vg.codex.playtest.CodexHooks#clickPrefix › Set up camp
+click left @button › Set up camp*
 wait 20
 screen close
 wait 5
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/builder|Set Up Camp|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/builder
+wait 15
+clickif left @button Show Text
 wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+clickif left @button Quest Details
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+clickif left @button Accept Quest
 wait 20
 screen close
 run give @s minecraft:crafting_table
 run give @s minecraft:chest
 wait 40
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/stone|Stone Tools|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/stone
+wait 15
+clickif left @button Show Text
 wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+clickif left @button Quest Details
 wait 15
 screenshot p04_stone_unlocked
 screen close
-client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+noscreen press key.advancements
+wait 15
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 5
+expect net.vg.codex.playtest.CodexHooks#selectedTab codex_demo:camp_chronicle/root
 wait 40
 screenshot p05_tree_after_camp
 screen close
@@ -66,22 +82,30 @@ run advancement grant @s through codex_demo:camp_chronicle/farm
 run advancement grant @s through codex_demo:camp_chronicle/nether
 wait 40
 toasts clear
-client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+noscreen press key.advancements
+wait 15
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 5
+expect net.vg.codex.playtest.CodexHooks#selectedTab codex_demo:camp_chronicle/root
 wait 40
 screenshot p06_tree_late
 screen close
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/nether|Into the Nether|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/nether
+wait 15
+clickif left @button Show Text
 wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+clickif left @button Quest Details
 wait 15
 screenshot p07_nether_card
 screen close
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/letters|Letters Home|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/letters
+wait 15
+clickif left @button Show Text
 wait 10
-client net.vg.codex.playtest.CodexHooks#buttons
+buttons
 screenshot p08_letters
 quit

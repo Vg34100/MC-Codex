@@ -9,13 +9,15 @@ chat clear
 toasts clear
 tap key.advancements
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/supply|Camp Supplies|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/supply
+wait 15
+clickif left @button Show Text
 wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+clickif left @button Quest Details
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Accept Quest
+clickif left @button Accept Quest
 wait 20
 screen close
 wait 5
@@ -25,13 +27,13 @@ wait 10
 toasts clear
 tap key.advancements
 wait 30
-client net.vg.codex.playtest.CodexHooks#hover codex_demo:camp_chronicle/supply
+move @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/supply
 wait 10
 screenshot h01_hover
-client net.vg.codex.playtest.CodexHooks#clickTooltipItem
+click left @net.vg.codex.playtest.CodexHooks#tooltipItem
 wait 25
 screenshot h02_after_first_click
-client net.vg.codex.playtest.CodexHooks#clickTooltipItem
+click left @net.vg.codex.playtest.CodexHooks#tooltipItem
 wait 25
 screenshot h03_after_second_click
 screen close

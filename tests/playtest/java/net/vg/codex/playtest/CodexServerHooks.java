@@ -1,26 +1,10 @@
 package net.vg.codex.playtest;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Blocks;
 
 /** Server-side playtest helpers. Test-only; never ship in the release jar. */
 public final class CodexServerHooks {
     private CodexServerHooks() { }
-
-    /** Breaks N stone blocks next to the player through the normal survival break path, so mined stats count. */
-    public static void mineStone(ServerPlayer p, String args) {
-        int count = Integer.parseInt(args.trim());
-        BlockPos pos = p.blockPosition().offset(2, 0, 0);
-        // Vanilla only counts a mined block when the right tool is in hand.
-        var held = p.getMainHandItem().copy();
-        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE_PICKAXE));
-        for (int i = 0; i < count; i++) {
-            p.level().setBlock(pos, Blocks.STONE.defaultBlockState(), 3);
-            if (!p.gameMode.destroyBlock(pos)) throw new IllegalStateException("could not break stone at " + pos);
-        }
-        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
-    }
 
     /** Fails the run unless the quest is done and every reward was claimed. Reflective so it runs on every version. */
     public static void claimed(ServerPlayer p, String args) throws Exception {
