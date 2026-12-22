@@ -11,51 +11,61 @@ gui 3
 hud on
 chat clear
 toasts clear
-client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+noscreen press key.advancements
+wait 15
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 5
+expect net.vg.codex.playtest.CodexHooks#selectedTab codex_demo:camp_chronicle/root
 wait 40
 screenshot f01_tree_start
 screen close
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/root|The Camp Chronicle|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/root
+wait 15
+clickif left @button Show Text
 wait 10
-client net.vg.codex.playtest.CodexHooks#clickIf Continue
+clickif left @button Continue
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
-client net.vg.codex.playtest.CodexHooks#clickIf Continue
+clickif left @button Continue
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
+clickif left @button Show Text
 wait 10
 screenshot f02_choice
-client net.vg.codex.playtest.CodexHooks#clickPrefix › Set up camp
+click left @button › Set up camp*
 wait 20
 screen close
 wait 5
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/builder|Set Up Camp|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/builder
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
 run give @s minecraft:crafting_table
 run give @s minecraft:chest
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/builder|Set Up Camp|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/builder
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screenshot f03_builder_claimed
 screen close
@@ -63,32 +73,36 @@ wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/builder
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/supply|Camp Supplies|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/supply
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
 run give @s minecraft:cobblestone 16
 run give @s minecraft:oak_log 8
 wait 10
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/supply|Camp Supplies|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/supply
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Submit Items
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Submit Items
 wait 20
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+click left @button Claim Rewards
 wait 20
 screenshot f04_supply_claimed
 screen close
@@ -96,62 +110,168 @@ wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/supply
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/shelter|A Proper Shelter|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/shelter
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
 run give @s minecraft:oak_planks 32
 run give @s minecraft:glass 8
 wait 10
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/shelter|A Proper Shelter|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/shelter
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Submit Items
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Submit Items
 wait 20
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+click left @button Claim Rewards
 wait 20
 screen close
 wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/shelter
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/stone|Stone Tools|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/stone
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
-run give @s minecraft:stone_pickaxe
-server net.vg.codex.playtest.CodexServerHooks#mineStone 16
+# mine 16 stone for real: pickaxe in hand, hold left click on the block in front until it breaks
+run item replace entity @s weapon.mainhand with minecraft:stone_pickaxe
+run tp @s ~ ~ ~ 0 0
+wait 5
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/stone|Stone Tools|
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+run setblock ~ ~1 ~2 minecraft:stone
+wait 2
+hold left
+wait 30
+release left
+wait 3
+wait 30
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/stone
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screenshot f05_stone_claimed
 screen close
@@ -159,15 +279,17 @@ wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/stone
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/night_watch|Night Watch|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/night_watch
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
@@ -192,15 +314,17 @@ wait 4
 run damage @e[type=minecraft:zombie,tag=qz,limit=1,sort=nearest] 100 minecraft:player_attack by @s
 wait 6
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/night_watch|Night Watch|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/night_watch
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screenshot f06_night_watch_claimed
 screen close
@@ -208,60 +332,68 @@ wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/night_watch
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/communal
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
 run give @s minecraft:cobblestone 64
 wait 10
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/communal|For Everyone at Camp|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/communal
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Submit Items
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Submit Items
 wait 20
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+click left @button Claim Rewards
 wait 20
 screen close
 wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/communal
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/iron|First Iron|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/iron
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
 run give @s minecraft:iron_ingot 3
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/iron|First Iron|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/iron
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screen close
 wait 5
@@ -270,48 +402,58 @@ wait 5
 toasts clear
 run give @s minecraft:compass
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/heading|Find Your Way|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/heading
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screen close
 wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/heading
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+noscreen press key.advancements
+wait 15
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 5
+expect net.vg.codex.playtest.CodexHooks#selectedTab codex_demo:camp_chronicle/root
 wait 40
 screenshot f07_tree_mid
 screen close
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/farm|A Small Farm|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/farm
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
 run give @s minecraft:wheat 16
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/farm|A Small Farm|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/farm
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screen close
 wait 5
@@ -319,58 +461,66 @@ server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/
 wait 5
 toasts clear
 run give @s minecraft:wheat 2
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/daily|Daily Bread|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/daily
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/daily|Daily Bread|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/daily
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Submit Items
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Submit Items
 wait 20
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+click left @button Claim Rewards
 wait 20
 screen close
 wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/daily
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/everyone|A Share for Everyone|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/everyone
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/everyone|A Share for Everyone|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/everyone
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Submit Items
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Submit Items
 wait 20
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+click left @button Claim Rewards
 wait 20
 screenshot f08_everyone_claimed
 screen close
@@ -378,73 +528,83 @@ wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/everyone
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/diamonds|Diamonds|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/diamonds
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
 run give @s minecraft:diamond 3
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/diamonds|Diamonds|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/diamonds
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screen close
 wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/diamonds
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/obsidian|Obsidian|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/obsidian
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
 run give @s minecraft:obsidian 10
 wait 30
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/obsidian|Obsidian|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/obsidian
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screen close
 wait 5
 server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/obsidian
 wait 5
 toasts clear
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/nether|Into the Nether|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/nether
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Accept Quest
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
 wait 20
 screen close
 wait 5
@@ -454,15 +614,17 @@ run execute in minecraft:overworld run tp @s 0 -60 0
 wait 60
 screenshot f09_nether_celebration
 wait 40
-client net.vg.codex.playtest.CodexHooks#story codex_demo:camp_chronicle/nether|Into the Nether|
+noscreen press key.advancements
 wait 15
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Show Text
-wait 8
-client net.vg.codex.playtest.CodexHooks#clickIf Quest Details
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/nether
 wait 15
-client net.vg.codex.playtest.CodexHooks#click Claim Rewards
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
 wait 20
 screenshot f10_nether_claimed
 screen close
@@ -471,7 +633,11 @@ server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/
 wait 5
 toasts clear
 toasts clear
-client net.vg.codex.playtest.CodexHooks#book codex_demo:camp_chronicle/root
+noscreen press key.advancements
+wait 15
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 5
+expect net.vg.codex.playtest.CodexHooks#selectedTab codex_demo:camp_chronicle/root
 wait 40
 screenshot f11_tree_done
 screen close

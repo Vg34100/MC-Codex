@@ -438,6 +438,21 @@ def verify_curseforge_debug_output(lines, data):
               + ', '.join(row['curseforge_versions']))
 
 
+
+def real_play(project, wrapper):
+    """Gameplay gate: input check + release playtests with real clicks/keys on the release-smoke targets."""
+    import subprocess as _sp, sys as _sys
+    gate = project.root.parent / "suite-tools/checks/real_play.py"
+    if not gate.is_file():
+        raise RuntimeError(f"Real-play gate missing: {gate} (suite-tools must sit next to the mod)")
+    # The release-smoke targets, plus every loader on the newest Minecraft (where input changes land first).
+    names = {t.name for t in project.targets}
+    targets = [t.name for t in project.targets if t.props.get("release_smoke") == "true"]
+    targets = targets or [n for n in ("26.2-fabric", "1.21.1-fabric", "1.20.1-forge") if n in names]
+    newest = max(project.targets, key=lambda t: wrapper["version_key"](t.version)).version
+    targets += [t.name for t in project.targets if t.version == newest and t.name not in targets]
+    return _sp.call([_sys.executable, str(gate), str(project.root)] + targets)
+
 def run(project, command, args, print_plan, wrapper):
     supported = ("publish:plan", "publish:modrinth-dry-run", "publish:curseforge-dry-run",
                  "publish:all-dry-run", "publish:preflight", "publish:modrinth", "publish:curseforge", "publish:all")
@@ -456,7 +471,7 @@ def run(project, command, args, print_plan, wrapper):
     if command == "publish:plan" or print_plan:
         show_plan(data)
         if command != "publish:plan":
-            steps = ("matrix:package → artifact verification → release-smoke → Minotaur + CurseForgeGradle debugMode=true"
+            steps = ("matrix:package → artifact verification → release-smoke → real-play playtests → Minotaur + CurseForgeGradle debugMode=true"
                      if command == "publish:preflight" else f"artifact verification → official upload plugin(s) debugMode={not real} (sequential)")
             print(steps)
         return 0
@@ -466,6 +481,8 @@ def run(project, command, args, print_plan, wrapper):
                 return code
         verified_plan(project.root)
         if code := wrapper["main"](["release-smoke"] + args):
+            return code
+        if code := real_play(project, wrapper):
             return code
         if code := wrapper["main"](["publish:all-dry-run"] + args):
             return code
