@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.1
+
+- fixed clicking in the advancement screen on 26.3
+
 ## 1.0.0
 
 first release
