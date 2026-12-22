@@ -1634,14 +1634,14 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
         if (partyPanelOpen) {
-            if (event.button() == 0) super.mouseClicked(event, doubled);
+            if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) super.mouseClicked(event, doubled);
             return true;
         }
 
         int left = windowLeft();
         int top = windowTop();
 
-        if (event.button() == 0 && (activeTabs().size() > 1 || editMode)) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && (activeTabs().size() > 1 || editMode)) {
             List<TabRowSlot> tabRow = buildTabRow(windowWidth());
             int tabRowY = top - CodexAdvancementTab.TAB_HEIGHT + 4;
             int x = left;
@@ -1702,20 +1702,20 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             if (inContent) {
                 CodexAdvancementWidget hit = selectedEditTab.findHovered(contentX, contentY, contentWidth(), contentHeight(), zoom, event.x(), event.y());
 
-                if (event.button() == 0 && event.hasShiftDown() && linkSource != null) {
+                if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && event.hasShiftDown() && linkSource != null) {
                     if (hit != null) {
                         tryReparent(hit);
                     }
                     return true;
                 }
-                if (event.button() == 1 && event.hasShiftDown()) {
+                if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT && event.hasShiftDown()) {
                     if (hit != null) {
                         linkSource = hit;
                         setStatus("Selected " + hit.node().holder().id() + " as the new parent - shift+left-click another node to attach it.");
                     }
                     return true;
                 }
-                if (event.button() == 1) {
+                if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) {
                     if (hit == null) {
                         pendingNodeParent = selectedEditWidget != null ? selectedEditWidget : selectedEditTab.getRoot();
                         creationMode = CreationMode.NEW_NODE;
@@ -1724,7 +1724,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
                     }
                     return true;
                 }
-                if (event.button() == 0 && hit != null) {
+                if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && hit != null) {
                     selectEditWidget(hit);
                     if (customLayoutMode) {
                         layoutDragWidget = hit;
@@ -1738,7 +1738,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         // Hover-table actions are intentionally left-clickable: the exact submission item sends
         // that task, and a displayed claimable reward claims that quest. This is checked before
         // the broader node right-click shortcut below.
-        if (!editMode && (event.button() == 0 || event.button() == 1) && selectedViewTab != null && lastHoveredWidget != null
+        if (!editMode && (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT || event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) && selectedViewTab != null && lastHoveredWidget != null
                 && lastHoveredTab == selectedViewTab) {
             int contentX = left + BORDER_LEFT;
             int contentY = top + BORDER_TOP;
@@ -1748,7 +1748,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             int mouseX = (int) event.x();
             int mouseY = (int) event.y();
             boolean insideCard = lastHoveredWidget.computeHoverBounds(font, widgetX, widgetY, width, contentBottom).contains(mouseX, mouseY);
-            if (insideCard && event.button() == 1) {
+            if (insideCard && event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) {
                 if (mouseX >= widgetX + 3 && mouseX < widgetX + 29 && mouseY >= widgetY && mouseY < widgetY + 26 && !ClientQuests.locked(lastHoveredWidget.node().holder().id())) {
                     var tasks = ClientSubmissionTasks.forAdvancement(lastHoveredWidget.node().holder().id());
                     if (!tasks.isEmpty()) NetworkManager.sendToServer(new SubmitAdvancementItemsPayload(tasks.get(0).advancementId(), tasks.get(0).criterion(), java.util.Optional.empty()));
@@ -1773,7 +1773,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             }
             if (insideCard) return true;
         }
-        if (!editMode && event.button() == 0 && selectedViewTab != null) {
+        if (!editMode && event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && selectedViewTab != null) {
             CodexAdvancementWidget hit = selectedViewTab.findHovered(left + BORDER_LEFT, top + BORDER_TOP, contentWidth(), contentHeight(), zoom, event.x(), event.y());
             if (hit != null) {
                 pressedWidget = hit; pressX = event.x(); pressY = event.y(); pressedAt = System.nanoTime(); holdSent = false;
@@ -1781,7 +1781,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
                 return true;
             }
         }
-        if (!editMode && event.button() == 1 && selectedViewTab != null) {
+        if (!editMode && event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT && selectedViewTab != null) {
             int contentX = left + BORDER_LEFT;
             int contentY = top + BORDER_TOP;
             CodexAdvancementWidget hit = selectedViewTab.findHovered(contentX, contentY, contentWidth(), contentHeight(), zoom, event.x(), event.y());
@@ -2698,12 +2698,12 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        if (pressedWidget != null && event.button() == 0) {
+        if (pressedWidget != null && event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
             if (Math.hypot(event.x() - pressX, event.y() - pressY) < 5) return true;
             pressedWidget = null;
         }
         CodexAdvancementTab selectedTab = activeSelectedTab();
-        if (event.button() == 0 && customLayoutMode && layoutDragWidget != null) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && customLayoutMode && layoutDragWidget != null) {
             layoutDragRawX += (float) (dragX / zoom);
             layoutDragRawY += (float) (dragY / zoom);
             int snappedX = Math.round(layoutDragRawX / 7.0F) * 7;
@@ -2718,7 +2718,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             dirty.put(id, updated);
             return true;
         }
-        if (event.button() == 0 && selectedTab != null) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && selectedTab != null) {
             isScrolling = true;
             selectedTab.scroll(-dragX / zoom, -dragY / zoom, contentWidth(), contentHeight(), zoom);
             return true;
@@ -2728,13 +2728,13 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == 0 && pressedWidget != null) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && pressedWidget != null) {
             var hit = pressedWidget; pressedWidget = null;
             if (!holdSent && (!CodexClientSettings.holdAccept || System.nanoTime() - pressedAt < 250_000_000L || !ClientQuests.canAccept(ClientQuests.info(hit.node().holder().id()))) && Math.hypot(event.x() - pressX, event.y() - pressY) < 5) minecraft.setScreen(QuestDetailsScreen.open(this, hit.node().holder().id(), hit.display().getTitle(), hit.display().getDescription()));
             return true;
         }
         isScrolling = false;
-        if (event.button() == 0) layoutDragWidget = null;
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) layoutDragWidget = null;
         return super.mouseReleased(event);
     }
 
