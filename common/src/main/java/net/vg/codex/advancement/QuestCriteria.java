@@ -36,6 +36,14 @@ public final class QuestCriteria {
         ITEM_USED_ON_BLOCK("minecraft:item_used_on_block", "Use an item on a block", true, "minecraft:lodestone;minecraft:compass"),
         RECIPE_CRAFTED("minecraft:recipe_crafted", "Craft an item", true, "minecraft:crafting_table"),
         RECIPE_UNLOCKED("minecraft:recipe_unlocked", "Unlock a recipe", true, "minecraft:diamond_pickaxe"),
+        // Vanilla triggers with one item or mob to pick. Blank means any (like vanilla's own advancements).
+        CONSUME_ITEM("minecraft:consume_item", "Eat or drink", true, "minecraft:apple"),
+        FISHED("minecraft:fishing_rod_hooked", "Catch with a fishing rod", true, "minecraft:cod"),
+        BRED_ANIMALS("minecraft:bred_animals", "Breed animals", true, "minecraft:cow"),
+        TAMED_ANIMAL("minecraft:tame_animal", "Tame an animal", true, "minecraft:wolf"),
+        VILLAGER_TRADE("minecraft:villager_trade", "Trade with a villager", true, "minecraft:emerald"),
+        ENCHANTED_ITEM("minecraft:enchanted_item", "Enchant an item", true, "minecraft:diamond_sword"),
+        FILLED_BUCKET("minecraft:filled_bucket", "Fill a bucket", true, "minecraft:water_bucket"),
         SUBMIT_ITEMS("minecraft:impossible", "Deliver items", true, "minecraft:iron_ingot x16; minecraft:gold_ingot x8"),
         STATISTIC("minecraft:impossible", "Reach a statistic", true, "custom|minecraft:animals_bred >= 100"),
         CUSTOM(null, "Custom (JSON)", true, "{}");
@@ -51,6 +59,26 @@ public final class QuestCriteria {
             this.hasValue = hasValue;
             this.exampleValue = exampleValue;
         }
+
+        /** The condition field holding the picked item ({@code null} if this task picks no item). */
+        public String itemField() {
+            return switch (this) {
+                case CONSUME_ITEM, FISHED, VILLAGER_TRADE, ENCHANTED_ITEM, FILLED_BUCKET -> "item";
+                default -> null;
+            };
+        }
+
+        /** The condition field holding the picked mob ({@code null} if this task picks no mob). */
+        public String entityField() {
+            return switch (this) {
+                case BRED_ANIMALS -> "child";
+                case TAMED_ANIMAL -> "entity";
+                default -> null;
+            };
+        }
+
+        /** Blank value is allowed and means "any", e.g. trade anything with any villager. */
+        public boolean allowsAny() { return itemField() != null || entityField() != null; }
 
         /** Reads the shape of {@code json}, not just its trigger id, since location's two curated
          * sub-types ({@link #LOCATION_STRUCTURE}, {@link #LOCATION_BIOME}) share one trigger. */
@@ -223,6 +251,20 @@ public final class QuestCriteria {
             }
             case RECIPE_UNLOCKED -> conditions.addProperty("recipe", trimmed);
             case RECIPE_CRAFTED -> conditions.addProperty("recipe_id", trimmed);
+            case CONSUME_ITEM, FISHED, VILLAGER_TRADE, ENCHANTED_ITEM, FILLED_BUCKET -> {
+                if (!trimmed.isEmpty()) {
+                    JsonObject item = new JsonObject();
+                    item.addProperty("items", trimmed);
+                    conditions.add(type.itemField(), item);
+                }
+            }
+            case BRED_ANIMALS, TAMED_ANIMAL -> {
+                if (!trimmed.isEmpty()) {
+                    JsonObject predicateInner = new JsonObject();
+                    predicateInner.addProperty("type", trimmed);
+                    conditions.add(type.entityField(), wrapEntityProperties(predicateInner));
+                }
+            }
             default -> {
                 // IMPOSSIBLE / TICK take no fields.
             }
@@ -272,6 +314,15 @@ public final class QuestCriteria {
         }
         JsonObject conditions = criterionJson.getAsJsonObject("conditions");
         try {
+            if (type.itemField() != null) {
+                if (!conditions.has(type.itemField())) return "";
+                return conditions.getAsJsonObject(type.itemField()).get("items").getAsString();
+            }
+            if (type.entityField() != null) {
+                if (!conditions.has(type.entityField())) return "";
+                JsonObject predicate = conditions.getAsJsonArray(type.entityField()).get(0).getAsJsonObject().getAsJsonObject("predicate");
+                return predicate.has("type") ? predicate.get("type").getAsString() : "";
+            }
             return switch (type) {
                 case SUBMIT_ITEMS, STATISTIC -> "";
                 case ITEM_OBTAINED -> conditions.getAsJsonArray("items").get(0).getAsJsonObject().get("items").getAsString();

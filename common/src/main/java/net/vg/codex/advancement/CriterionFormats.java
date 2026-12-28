@@ -34,7 +34,7 @@ public final class CriterionFormats {
     private static JsonObject convert(JsonObject criterion,boolean modern) {
         JsonObject out=criterion.deepCopy();if(!out.has("conditions") || !out.get("conditions").isJsonObject())return out;
         JsonObject conditions=out.getAsJsonObject("conditions");
-        for(String field:List.of("player","entity","location")) {
+        for(String field:List.of("player","entity","location","child")) {
             JsonElement value=conditions.get(field);if(value==null)continue;
             if(modern && value.isJsonArray() && !value.getAsJsonArray().isEmpty() && value.getAsJsonArray().get(0).isJsonObject() && value.getAsJsonArray().get(0).getAsJsonObject().has("condition")) {
                 JsonArray terms=new JsonArray();for(JsonElement term:value.getAsJsonArray())terms.add(condition(term.getAsJsonObject(),true));

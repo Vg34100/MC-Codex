@@ -2108,8 +2108,26 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
             }
             if (type == CriterionType.SUBMIT_ITEMS) return new ItemStack(Items.HOPPER);
             if (type == CriterionType.STATISTIC) return new ItemStack(Items.BOOK);
+            if (type.itemField() != null) {
+                String id = net.vg.codex.advancement.QuestCriteria.extractValue(type, entry);
+                return new ItemStack(id.isBlank() ? vanillaTaskIcon(type) : BuiltInRegistries.ITEM.getValue(Identifier.parse(id)));
+            }
+            if (type.entityField() != null) return new ItemStack(vanillaTaskIcon(type));
             return new ItemStack(Items.PAPER);
         } catch (RuntimeException ignored) { return ItemStack.EMPTY; }
+    }
+
+    private static net.minecraft.world.item.Item vanillaTaskIcon(CriterionType type) {
+        return switch (type) {
+            case CONSUME_ITEM -> Items.BREAD;
+            case FISHED -> Items.FISHING_ROD;
+            case BRED_ANIMALS -> Items.WHEAT;
+            case TAMED_ANIMAL -> Items.BONE;
+            case VILLAGER_TRADE -> Items.EMERALD;
+            case ENCHANTED_ITEM -> Items.ENCHANTING_TABLE;
+            case FILLED_BUCKET -> Items.BUCKET;
+            default -> Items.PAPER;
+        };
     }
 
     /** Compact non-editing visual affordance used beside reward and criterion rows. */
@@ -2280,6 +2298,11 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
                     String value = net.vg.codex.advancement.QuestCriteria.extractValue(type, json);
                     label = value.startsWith("#") ? "Get any " + Identifier.parse(value.substring(1)).getPath().replace('_', ' ')
                             : "Get " + resolveIconStack(value).getHoverName().getString();
+                }
+                if (type.itemField() != null || type.entityField() != null) {
+                    String value = net.vg.codex.advancement.QuestCriteria.extractValue(type, json);
+                    label = type.label + ": " + (value.isBlank() ? "any" : type.itemField() != null
+                            ? resolveIconStack(value).getHoverName().getString() : CriterionEditorScreen.entityName(value));
                 }
                 button.setMessage(Component.literal(label));
                 button.setTooltip(Tooltip.create(Component.literal(label + "\nTask ID: " + name)));
