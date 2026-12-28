@@ -16,6 +16,7 @@
     "AdvancementBranchMixin",
     "TabVisibilityMixin",
     "TabRefreshMixin",
-    "StructureTemplatePoolAccessor"
+    "StructureTemplatePoolAccessor",
+    "LecternQuestBookMixin"
   ]
 }

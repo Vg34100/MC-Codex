@@ -1,0 +1,146 @@
+# Codex feel pass, real input: quest book on a lectern (and a normal book keeps vanilla), comparator,
+# story text blips and page turns, accept scribble, quest-complete jingle + notice, quest board glints,
+# chime and Jade counts, claim stamp from the board.
+world flat
+wait 120
+run time set noon
+run gamerule doDaylightCycle false
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run effect give @s minecraft:night_vision infinite 0 true
+gui 3
+hud on
+run fill -4 -60 1 4 -57 6 minecraft:air
+run setblock 0 -60 2 minecraft:lectern[facing=north]
+run setblock 0 -60 3 minecraft:comparator[facing=north]
+run setblock 0 -60 4 minecraft:redstone_lamp
+run setblock -2 -60 2 minecraft:lectern[facing=north]
+run setblock 2 -60 3 codex:quest_board[facing=north]
+run setblock 3 -60 3 codex:quest_board[facing=north]
+run tp @s 0.5 -60 0.5 0 20
+chat clear
+toasts clear
+wait 40
+film start feel 30
+# 1) quest book onto the lectern, read it, take it back
+run item replace entity @s weapon.mainhand with codex:quest_book
+wait 10
+aim 0.5 -59.15 2.45
+wait 5
+click right
+wait 20
+expectinv codex:quest_book 0
+look 0 35
+wait 10
+screenshot l01_lectern_with_quest_book
+aim 0.5 -59.15 2.45
+wait 5
+click right
+wait 20
+expectscreen CodexAdvancementsScreen
+screenshot l02_lectern_opens_quest_book
+press escape
+wait 10
+expectscreen none
+# a normal book on the other lectern still opens the vanilla lectern screen
+run item replace entity @s weapon.mainhand with minecraft:writable_book
+aim -1.5 -59.15 2.45
+wait 5
+click right
+wait 15
+click right
+wait 20
+expectscreen LecternScreen
+screenshot l03_normal_book_vanilla
+press escape
+wait 10
+# sneak + empty hand takes the quest book back
+aim 0.5 -59.15 2.45
+wait 5
+key key.sneak down
+wait 3
+click right
+wait 10
+key key.sneak up
+wait 10
+expectinv codex:quest_book
+screenshot l04_quest_book_taken_back
+# put it back for the comparator shot
+aim 0.5 -59.15 2.45
+wait 5
+click right
+wait 20
+run item replace entity @s weapon.mainhand with minecraft:air
+# 2) story dialogue: blips while text types, page turns on Continue
+noscreen press key.advancements
+wait 20
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 15
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/root
+wait 30
+screenshot d01_dialogue_typing
+wait 50
+clickif left @button Continue
+wait 70
+clickif left @button Continue
+wait 70
+screenshot d02_choices
+click left @button › Set up camp*
+wait 30
+screen close
+wait 5
+# 3) accept the builder quest (pen scratch)
+noscreen press key.advancements
+wait 15
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/builder
+wait 15
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Accept Quest
+wait 25
+screen close
+wait 5
+# 4) finish it: jingle + notice
+look 0 20
+wait 20
+run give @s minecraft:crafting_table
+run give @s minecraft:chest
+wait 12
+screenshot c01_quest_complete_notice
+wait 40
+# 5) quest board: glints, chime, Jade counts
+run tp @s 2.5 -60 1.2 0 15
+wait 50
+aim 3.0 -59.5 3.43
+wait 30
+screenshot b01_board_glints_jade
+# 6) claim from the board: stamp
+click right
+wait 20
+expectscreen CodexAdvancementsScreen
+click left @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/builder
+wait 15
+clickif left @button Show Text
+wait 8
+clickif left @button Show Text
+wait 8
+clickif left @button Quest Details
+wait 15
+click left @button Claim Rewards
+wait 25
+screenshot b02_claimed
+screen close
+wait 10
+server net.vg.codex.playtest.CodexServerHooks#claimed codex_demo:camp_chronicle/builder
+# lectern comparator: quest book still gives a signal
+run tp @s 2.5 -60 -0.5 0 20
+wait 10
+aim 0.5 -59.6 3.4
+wait 30
+screenshot l05_comparator_lamp
+film stop
+quit

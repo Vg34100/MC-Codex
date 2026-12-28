@@ -17,6 +17,8 @@ public final class QuestNetworking {
     private static final Map<UUID, Identifier> VIEWS = new HashMap<>();
     private static final Map<UUID, JsonObject> PRESENTED = new HashMap<>();
     private static final Map<UUID, JsonObject> TAB_SUMMARIES = new HashMap<>();
+    /** Last quest board counts sent to each player standing near a board. */
+    private static final Map<UUID, List<Integer>> BOARD_STATUS = new HashMap<>();
     private QuestNetworking() { }
     public static void refresh(ServerPlayer player) { overview(player); }
     public static void view(ServerPlayer player, Identifier root) {
@@ -64,12 +66,14 @@ public final class QuestNetworking {
         NetworkManager.sendToPlayer(player, new QuestPresentationPayload(root, chunk.toString(), replace));
         }
     }
-    public static void reset() { WATCHED.clear(); LIMITS.clear(); VIEWS.clear(); PRESENTED.clear(); TAB_SUMMARIES.clear(); }
+    public static void reset() { BOARD_STATUS.clear(); WATCHED.clear(); LIMITS.clear(); VIEWS.clear(); PRESENTED.clear(); TAB_SUMMARIES.clear(); }
     public static void register() {
         if (Platform.getEnvironment() == Env.SERVER) {
             NetworkManager.registerS2CPayloadType(QuestInfoPayload.TYPE, QuestInfoPayload.STREAM_CODEC);
             NetworkManager.registerS2CPayloadType(QuestPresentationPayload.TYPE, QuestPresentationPayload.STREAM_CODEC);
             NetworkManager.registerS2CPayloadType(TabSummaryPayload.TYPE, TabSummaryPayload.STREAM_CODEC);
+            NetworkManager.registerS2CPayloadType(OpenQuestBookPayload.TYPE, OpenQuestBookPayload.STREAM_CODEC);
+            NetworkManager.registerS2CPayloadType(QuestBoardStatusPayload.TYPE, QuestBoardStatusPayload.STREAM_CODEC);
         }
         NetworkManager.registerReceiver(NetworkManager.c2s(), QuestActionPayload.TYPE, QuestActionPayload.STREAM_CODEC, (payload, context) -> context.queue(() -> {
             if (context.getPlayer() instanceof ServerPlayer player) handle(player, payload);
@@ -137,6 +141,26 @@ public final class QuestNetworking {
         if (json.length() <= 65536) NetworkManager.sendToPlayer(player, new QuestInfoPayload(id, json));
         else failure(player, id, "This quest is too large to display. Ask its author to shorten it.");
     }
+    private static boolean nearBoard(ServerPlayer player) {
+        var level = player.level(); var center = player.blockPosition();
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(center.offset(-8, -4, -8), center.offset(8, 4, 8)))
+            if (level.getBlockState(pos).getBlock() instanceof net.vg.codex.block.QuestBoardBlock) return true;
+        return false;
+    }
+    /** Quest boards shimmer and show counts (Jade) for the player looking at them; only players near a board get updates. */
+    public static void boardStatus(ServerPlayer player) {
+        if (!nearBoard(player)) { BOARD_STATUS.remove(player.getUUID()); return; }
+        int accept = 0, claim = 0, choices = 0;
+        try (QuestReadScope reads = QuestReadScope.open()) {
+            for (var tab : QuestTabSummary.snapshot(player).entrySet()) {
+                JsonObject t = tab.getValue().getAsJsonObject();
+                accept += t.get("acceptance").getAsInt(); claim += t.get("rewards").getAsInt(); choices += t.get("choices").getAsInt();
+            }
+        }
+        List<Integer> status = List.of(accept, claim, choices);
+        if (status.equals(BOARD_STATUS.put(player.getUUID(), status))) return;
+        NetworkManager.sendToPlayer(player, new QuestBoardStatusPayload(accept, claim, choices));
+    }
     public static void tick(MinecraftServer server) {
         if (server.getTickCount() % 20 != 0) return;
         WATCHED.keySet().removeIf(uuid -> server.getPlayerList().getPlayer(uuid) == null);
@@ -144,7 +168,10 @@ public final class QuestNetworking {
         PRESENTED.keySet().removeIf(uuid -> !VIEWS.containsKey(uuid));
         TAB_SUMMARIES.keySet().removeIf(uuid -> !VIEWS.containsKey(uuid));
         LIMITS.keySet().removeIf(uuid -> server.getPlayerList().getPlayer(uuid) == null);
+        BOARD_STATUS.keySet().removeIf(uuid -> server.getPlayerList().getPlayer(uuid) == null);
+        boolean boards = server.getTickCount() % 40 == 0;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (boards) boardStatus(p);
             overview(p);
             for (Identifier id : WATCHED.getOrDefault(p.getUUID(), new LinkedHashSet<>())) {
                 try { send(p, id); } catch (RuntimeException error) { org.slf4j.LoggerFactory.getLogger(QuestNetworking.class).error("Cannot refresh quest {}", id, error); }

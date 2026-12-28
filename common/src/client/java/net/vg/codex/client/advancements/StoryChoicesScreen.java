@@ -19,7 +19,7 @@ final class StoryChoicesScreen extends CodexScreen {
     private String pending = "", confirmation = "", status = "", shown = "", passage = "";
     private boolean recovering, revealAll, listening;
     private long pendingAt, passageAt;
-    private int page, choicePage, left, top, size, panelHeight, textY, rows, actionY;
+    private int page, choicePage, left, top, size, panelHeight, textY, rows, actionY, voiced;
     private List<String> lines = List.of();
     private Button advance;
 
@@ -119,7 +119,7 @@ final class StoryChoicesScreen extends CodexScreen {
         shown = layoutKey(info);
         String next = passage(info);
         if (!next.equals(passage)) {
-            passage = next; page = 0; choicePage = 0; revealAll = false; passageAt = System.nanoTime();
+            passage = next; page = 0; choicePage = 0; revealAll = false; passageAt = System.nanoTime(); voiced = 0;
         }
         List<String> wrapped = new ArrayList<>();
         for (String paragraph : passage.split("\n", -1)) {
@@ -234,7 +234,7 @@ final class StoryChoicesScreen extends CodexScreen {
     }
     private void advance() {
         if (revealed() < characters()) { revealAll = true; return; }
-        if (!lastPage()) { page++; revealAll = false; passageAt = System.nanoTime(); rebuildWidgets(); return; }
+        if (!lastPage()) { page++; revealAll = false; passageAt = System.nanoTime(); voiced = 0; CodexSounds.pageTurn(); rebuildWidgets(); return; }
         JsonObject info = ClientQuests.info(id);
         if (ClientQuests.canAccept(info)) send("accept", "");
         else if (canClaim(info)) send("claim", "");
@@ -253,6 +253,24 @@ final class StoryChoicesScreen extends CodexScreen {
         }
         if (!layoutKey(ClientQuests.info(id)).equals(shown)) rebuildWidgets();
         updateAdvance(ClientQuests.info(id));
+        voice();
+    }
+    /** RPG-style text blips while the passage types out; spaces and punctuation stay silent. */
+    private void voice() {
+        int shownNow = revealed();
+        if (shownNow <= voiced || revealAll) { voiced = Math.max(voiced, shownNow); return; }
+        boolean letter = false; int index = 0;
+        for (int i = page * rows; i < Math.min(lines.size(), (page + 1) * rows) && index < shownNow; i++) {
+            String line = lines.get(i);
+            for (int offset = 0; offset < line.length() && index < shownNow; index++) {
+                int codepoint = line.codePointAt(offset); offset += Character.charCount(codepoint);
+                if (index >= voiced && Character.isLetterOrDigit(codepoint)) letter = true;
+            }
+        }
+        voiced = shownNow;
+        if (!letter) return;
+        JsonObject d = dialogue(ClientQuests.info(id));
+        CodexSounds.blip(d.has("speaker") ? d.get("speaker").getAsString() : title.getString());
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g, int x, int y, float delta) {
         if (backdrop != null) backdrop.extractRenderState(g, -10000, -10000, delta);

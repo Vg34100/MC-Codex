@@ -39,8 +39,17 @@ public final class AdvancementEditorClient {
         net.vg.codex.block.QuestBoardBlock.openClient = () -> {
             Minecraft minecraft = Minecraft.getInstance();
             var connection = minecraft.getConnection();
-            if (connection != null) minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), null));
+            if (connection != null) { net.vg.codex.client.advancements.CodexSounds.pageTurn(); minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), null)); }
         };
+        dev.architectury.event.events.client.ClientTickEvent.CLIENT_POST.register(minecraft -> {
+            net.vg.codex.client.advancements.CodexSounds.tick(minecraft);
+            net.vg.codex.client.advancements.ClientQuestBoards.tick(minecraft);
+        });
+        // Reading a quest book on a lectern: the server decides (only it knows which book is there).
+        NetworkManager.registerReceiver(NetworkManager.s2c(), net.vg.codex.network.OpenQuestBookPayload.TYPE, net.vg.codex.network.OpenQuestBookPayload.STREAM_CODEC,
+                (payload, context) -> context.queue(() -> net.vg.codex.block.QuestBoardBlock.openClient.run()));
+        NetworkManager.registerReceiver(NetworkManager.s2c(), net.vg.codex.network.QuestBoardStatusPayload.TYPE, net.vg.codex.network.QuestBoardStatusPayload.STREAM_CODEC,
+                (payload, context) -> context.queue(() -> net.vg.codex.client.advancements.ClientQuestBoards.receive(payload)));
         //? if <1.21 {
         /*dev.architectury.event.events.client.ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> net.vg.codex.compat.v120.NetworkManager.clearClient());
         *///?}
@@ -176,7 +185,7 @@ public final class AdvancementEditorClient {
             // Cancel the vanilla screen and open ours instead. Replacing it through the event makes
             // Architectury call removed() on the never-initialised vanilla screen, which crashes on 1.21.1.
             var parent = minecraft.screen;
-            minecraft.execute(() -> minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), parent)));
+            minecraft.execute(() -> { net.vg.codex.client.advancements.CodexSounds.pageTurn(); minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), parent)); });
             return CompoundEventResult.interruptFalse(screen);
         });
     }

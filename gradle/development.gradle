@@ -33,6 +33,11 @@ if (!providers.gradleProperty('codex_tests').isPresent()
     } else {
         dependencies { add(remapping ? 'modLocalRuntime' : 'runtimeOnly', files(compatibilityJars)) }
     }
+    // Jade in the dev client, to see the quest board tooltip. Disable with -Pcodex_dev_jade=false.
+    def jadePin = matrixFile.exists() ? matrixFile.readLines().find { it.startsWith('jade_version=') }?.substring('jade_version='.length())?.trim() : null
+    if (jadePin && !nativePlatform && providers.gradleProperty('codex_dev_jade').getOrElse('true').toBoolean()) {
+        dependencies { add(remapping ? 'modLocalRuntime' : 'localRuntime', "maven.modrinth:jade:${jadePin}") }
+    }
     loom.runs.client {
         // Loom otherwise randomizes Player### on each launch, creating a different offline UUID.
         // Personal quest state must be reviewed with the same identity across restarts.

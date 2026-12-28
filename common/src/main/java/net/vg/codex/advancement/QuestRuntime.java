@@ -79,7 +79,7 @@ public final class QuestRuntime {
         try (QuestReadScope scope=QuestReadScope.open()) {
         if (QuestDefinitions.repeat(QuestDefinitions.get(advancement.id())) || !p.getAdvancements().getOrStartProgress(advancement).isDone()) return;
         JsonObject state = state(p, advancement.id());
-        if (!state.has("completed_day")) { state.addProperty("completed_day", p.level().getOverworldClockTime() / 24000L); put(p, advancement.id(), state); QuestCelebrations.completed(p, advancement.id()); }
+        if (!state.has("completed_day")) { state.addProperty("completed_day", p.level().getOverworldClockTime() / 24000L); put(p, advancement.id(), state); QuestCelebrations.completed(p, advancement.id()); QuestCelebrations.questComplete(p, advancement); }
         }
     }
     public static int cycle(JsonObject state) { return state.has("cycle") ? state.get("cycle").getAsInt() : 0; }

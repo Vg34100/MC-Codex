@@ -1684,6 +1684,7 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
                             }
                             this.init(this.width, this.height);
                         } else {
+                            if (selectedViewTab != tab) CodexSounds.pageTurn();
                             advancements.setSelectedTab(tab.getRootNode().holder(), true);
                         }
                         return true;

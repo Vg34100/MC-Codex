@@ -60,6 +60,7 @@ repositories {
     maven { url 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
     maven { url 'https://maven.neoforged.net/releases/' }
     maven { url 'https://maven.minecraftforge.net/' }
+    maven { url 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
 }
 
 sourceSets.main {
@@ -174,6 +175,9 @@ dependencies {
     if (!nativeNeoForge) modDependency("dev.architectury:architectury-${loader}:${required('architectury_api_version')}")
     def jeiVersion=matrix.getProperty('jei_version')
     if (jeiVersion) add(legacy ? 'modCompileOnly' : 'compileOnly', "mezz.jei:jei-${minecraftVersion}-common-api:${jeiVersion}")
+    // Optional Jade look-at tooltip for quest boards; never bundled.
+    def jadeVersion=matrix.getProperty('jade_version')
+    if (jadeVersion) add(legacy ? 'modCompileOnly' : 'compileOnly', "maven.modrinth:jade:${jadeVersion}")
 }
 
 java {
