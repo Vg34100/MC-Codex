@@ -75,7 +75,16 @@ final class BundledExampleScenarios {
         try{BundledExamples.apply(malformed,malformedHistory,Set.of());}catch(RuntimeException e){rejected=true;}
         check.accept("Malformed authored metadata aborts before removing files",rejected&&Files.exists(malformed.resolve(ResourceFormats.relative("data/codex_demo/advancement/camp_chronicle/root.json"))));
         check.accept("Fresh server loads bundled showcase root",server.getAdvancements().get(Identifier.parse("codex_demo:camp_chronicle/root"))!=null);
-        check.accept("Fresh server loads all twelve showcase quests",server.getAdvancements().getAllAdvancements().stream().filter(entry->entry.id().toString().startsWith("codex_demo:camp_chronicle/")).count()==12);
+        // The bundled manifest lists every showcase quest file, so the count follows the showcase instead of a fixed number.
+        Set<String> shipped=new TreeSet<>();
+        try(var manifest=BundledExamples.class.getResourceAsStream("/examples/codex/manifest.json")){
+            for(JsonElement file:JsonParser.parseReader(new java.io.InputStreamReader(manifest,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonArray("showcase")){
+                String path=file.getAsString(),prefix="data/codex_demo/advancement/camp_chronicle/";
+                if(path.startsWith(prefix)&&path.endsWith(".json"))shipped.add("codex_demo:camp_chronicle/"+path.substring(prefix.length(),path.length()-5));
+            }
+        }
+        Set<String> loaded=new TreeSet<>();server.getAdvancements().getAllAdvancements().forEach(entry->{if(entry.id().toString().startsWith("codex_demo:camp_chronicle/"))loaded.add(entry.id().toString());});
+        check.accept("Fresh server loads every bundled showcase quest ("+shipped.size()+")",shipped.size()>=12&&loaded.equals(shipped));
         for(String id:List.of("story/root","story/mine_stone","story/smelt_iron","story/upgrade_tools","story/enter_the_nether","husbandry/plant_seed")) {
             Identifier resource=Identifier.fromNamespaceAndPath("minecraft",ResourceFormats.directory("advancement")+"/"+id+".json");JsonObject original=null;
             for(var r:server.getResourceManager().getResourceStack(resource))if(!r.sourcePackId().contains(AdvancementPackSync.PACK_ID))try(var reader=r.openAsReader()){original=JsonParser.parseReader(reader).getAsJsonObject();}
