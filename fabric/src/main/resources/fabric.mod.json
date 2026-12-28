@@ -13,6 +13,9 @@
     "jei_mod_plugin": [
       "net.vg.codex.client.compat.jei.CodexJeiPlugin"
     ],
+    "jade": [
+      "net.vg.codex.client.compat.jade.CodexJadePlugin"
+    ],
     "main": [
       "net.vg.codex.fabric.ModMainFabric"
     ],
@@ -29,5 +32,8 @@
     "java": ">=${java_version}",
     "architectury": ">=${architectury_api_version}",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "jade": "*"
   }
 }

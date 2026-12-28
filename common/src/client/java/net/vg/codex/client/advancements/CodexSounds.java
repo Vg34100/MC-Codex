@@ -1,0 +1,75 @@
+package net.vg.codex.client.advancements;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Small UI sounds for the quest book. All of them respect the Codex sound setting. */
+public final class CodexSounds {
+    private record Note(long at, SoundEvent sound, float pitch, float volume) { }
+    private static final List<Note> QUEUE = new ArrayList<>();
+    private static long jingleAt, blipAt, pageAt;
+    private CodexSounds() { }
+
+    /** Note block pitch for a note number (0 = F#3, 12 = F#4, 24 = F#5). */
+    private static float note(int n) { return (float) Math.pow(2, (n - 12) / 12.0); }
+    private static void play(SoundEvent sound, float pitch, float volume) {
+        if (!CodexClientSettings.sounds) return;
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume));
+    }
+    private static void later(int ticks, SoundEvent sound, float pitch, float volume) {
+        QUEUE.add(new Note(System.nanoTime() + ticks * 50_000_000L, sound, pitch, volume));
+    }
+
+    /** Quest finished: a rising C major bell arpeggio with a chime on top of the last note. */
+    public static void jingle() {
+        long now = System.nanoTime();
+        if (!CodexClientSettings.sounds || now - jingleAt < 2_000_000_000L) return;
+        jingleAt = now;
+        SoundEvent bell = SoundEvents.NOTE_BLOCK_BELL.value(), chime = SoundEvents.NOTE_BLOCK_CHIME.value();
+        play(bell, note(6), 0.45F);
+        later(3, bell, note(10), 0.45F);
+        later(6, bell, note(13), 0.45F);
+        later(9, bell, note(18), 0.5F);
+        later(9, chime, note(18), 0.35F);
+    }
+    public static boolean jingled() { return System.nanoTime() - jingleAt < 2_000_000_000L; }
+
+    /** Opening the book or switching chapters. */
+    public static void pageTurn() {
+        long now = System.nanoTime();
+        if (now - pageAt < 150_000_000L) return;
+        pageAt = now;
+        play(SoundEvents.BOOK_PAGE_TURN, 0.95F + (float) Math.random() * 0.15F, 0.6F);
+    }
+
+    /** One letter of story text. The voice pitch comes from the speaker so each one sounds a little different. */
+    public static void blip(String speaker) {
+        long now = System.nanoTime();
+        if (now - blipAt < 55_000_000L) return;
+        blipAt = now;
+        int voice = Math.floorMod(speaker.hashCode(), 7);
+        play(SoundEvents.NOTE_BLOCK_BIT.value(), note(11 + voice) * (0.97F + (float) Math.random() * 0.06F), 0.16F);
+    }
+
+    /** Rewards claimed: a heavy thump, then the paper sliding out. */
+    public static void stamp() {
+        play(SoundEvents.BOOK_PUT, 0.6F, 0.9F);
+        later(2, SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, 1.15F, 0.55F);
+        later(4, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0F, 0.25F);
+    }
+
+    /** Quest accepted: a quick pen scratch. */
+    public static void sign() {
+        play(SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 1.25F, 0.5F);
+    }
+
+    public static void tick(Minecraft minecraft) {
+        if (QUEUE.isEmpty()) return;
+        long now = System.nanoTime();
+        QUEUE.removeIf(n -> { if (n.at > now) return false; play(n.sound, n.pitch, n.volume); return true; });
+    }
+}

@@ -51,6 +51,7 @@ public final class QuestFeedback {
         String action = result.has("action") ? result.get("action").getAsString() : "error";
         if (result.has("action") && result.get("action").getAsString().equals("milestone")) { ChapterFeedback.show(id,title,result); return; }
         boolean success = flag(result, "success");
+        if (action.equals("quest_complete")) { completed(id, title, flag(result, "rewards")); return; }
         Set<String> items = result.has("items") ? result.getAsJsonObject("items").keySet() : Set.of();
         if (success) { pulse(id, action, items); sound(action); }
         var mc = Minecraft.getInstance(); var node = mc.getConnection().getAdvancements().getTree().get(id);
@@ -70,6 +71,16 @@ public final class QuestFeedback {
         if (success && action.equals("claim") && info.has("stored_rewards") && info.get("stored_rewards").getAsInt() > 0) lines.add("Inventory full · collect stored rewards in quest details");
         notice(new Notice(title, lines, icon, success ? action.startsWith("claim") ? 0xFFFFD76A : 0xFF7BE3C0 : 0xFFE4B18B, System.nanoTime(), action.startsWith("claim") || action.equals("mailbox")));
     }
+    /** The server says this player just finished a quest: jingle plus a notice in the corner. */
+    private static void completed(Identifier id, String title, boolean rewards) {
+        pulse(id, "complete", Set.of());
+        CodexSounds.jingle();
+        var mc = Minecraft.getInstance(); var node = mc.getConnection().getAdvancements().getTree().get(id);
+        ItemStack icon = node != null && node.advancement().display().isPresent() ? node.advancement().display().get().getIcon().create() : new ItemStack(net.minecraft.world.item.Items.BOOK);
+        // This notice replaces the plain "objective complete" one for the same quest.
+        NOTICES.removeIf(n -> !n.reward && n.title.equals(title) && n.lines.equals(List.of("Obtain objective complete")));
+        notice(new Notice(title, List.of(rewards ? "Quest complete · rewards ready in the quest book" : "Quest complete"), icon, 0xFFFFD76A, System.nanoTime(), true));
+    }
     public static void nativeProgress(net.minecraft.client.multiplayer.ClientAdvancements tree, net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket packet) {
         if (packet.shouldReset()) NATIVE.clear();
         packet.getRemoved().forEach(NATIVE::remove);
@@ -87,6 +98,9 @@ public final class QuestFeedback {
             if (items.isEmpty()) continue;
             Set<String> changed = new HashSet<>(); items.forEach(item -> changed.add(item.toString()));
             pulse(id, progress.isDone() ? "complete" : "obtain", changed);
+            // The server's "Quest complete" notice for this quest usually lands first; don't repeat it.
+            String questTitle = display.getTitle().getString();
+            if (progress.isDone() && NOTICES.stream().anyMatch(n -> n.reward && n.title.equals(questTitle) && n.lines.get(0).startsWith("Quest complete"))) continue;
             String detail = progress.isDone() ? "Obtain objective complete" : "Obtain progress · " + count + " / " + node.advancement().requirements().names().size() + " requirements";
             notice(new Notice(display.getTitle().getString(), List.of(detail), BuiltInRegistries.ITEM.getValue(items.get(0)).getDefaultInstance(), 0xFF9CE4BB, System.nanoTime(), false));
         }
@@ -103,8 +117,15 @@ public final class QuestFeedback {
     }
     private static void sound(String action) {
         long now = System.nanoTime(); if (!CodexClientSettings.sounds || now - soundAt < 180_000_000L) return; soundAt = now;
+        switch (action) {
+            case "claim", "claim_all" -> { CodexSounds.stamp(); return; }
+            case "accept" -> { CodexSounds.sign(); return; }
+            default -> { }
+        }
+        // The jingle already played when the quest finished; reopening the book only gets the soft pickup.
+        if (action.equals("complete") && CodexSounds.jingled()) return;
         var event = switch (action) {
-            case "claim", "claim_all", "complete" -> SoundEvents.EXPERIENCE_ORB_PICKUP;
+            case "complete" -> SoundEvents.EXPERIENCE_ORB_PICKUP;
             case "choice" -> SoundEvents.BOOK_PAGE_TURN;
             default -> SoundEvents.ITEM_PICKUP;
         };
