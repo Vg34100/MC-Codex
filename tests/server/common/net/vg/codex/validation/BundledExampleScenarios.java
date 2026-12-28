@@ -12,13 +12,21 @@ final class BundledExampleScenarios {
     private static JsonObject read(Path p) throws Exception { return JsonParser.parseString(Files.readString(p)).getAsJsonObject(); }
     static void run(MinecraftServer server, BiConsumer<String,Boolean> check) throws Exception {
         Path root = Files.createTempDirectory(Path.of("."), "example-install-"), pack=root.resolve("pack"), history=root.resolve("history.json");
-        for(var pair:Map.of(QuestCriteria.CriterionType.PLAYER_KILLED_ENTITY,"minecraft:zombie",QuestCriteria.CriterionType.LOCATION_BIOME,"minecraft:forest",QuestCriteria.CriterionType.RECIPE_CRAFTED,"minecraft:crafting_table",QuestCriteria.CriterionType.LOCATION_STRUCTURE,"minecraft:stronghold",QuestCriteria.CriterionType.ITEM_USED_ON_BLOCK,"minecraft:stone;minecraft:stick").entrySet()) {
+        var generated=new LinkedHashMap<QuestCriteria.CriterionType,String>(Map.of(QuestCriteria.CriterionType.PLAYER_KILLED_ENTITY,"minecraft:zombie",QuestCriteria.CriterionType.LOCATION_BIOME,"minecraft:forest",QuestCriteria.CriterionType.RECIPE_CRAFTED,"minecraft:crafting_table",QuestCriteria.CriterionType.LOCATION_STRUCTURE,"minecraft:stronghold",QuestCriteria.CriterionType.ITEM_USED_ON_BLOCK,"minecraft:stone;minecraft:stick"));
+        // Vanilla tasks with one item or mob (and their "any" form, checked below).
+        generated.putAll(Map.of(QuestCriteria.CriterionType.CONSUME_ITEM,"minecraft:golden_apple",QuestCriteria.CriterionType.FISHED,"minecraft:cod",QuestCriteria.CriterionType.BRED_ANIMALS,"minecraft:cow",QuestCriteria.CriterionType.TAMED_ANIMAL,"minecraft:wolf",QuestCriteria.CriterionType.VILLAGER_TRADE,"minecraft:emerald",QuestCriteria.CriterionType.ENCHANTED_ITEM,"minecraft:diamond_sword",QuestCriteria.CriterionType.FILLED_BUCKET,"minecraft:water_bucket"));
+        for(var type:List.of(QuestCriteria.CriterionType.CONSUME_ITEM,QuestCriteria.CriterionType.BRED_ANIMALS,QuestCriteria.CriterionType.VILLAGER_TRADE)) {
+            JsonObject any=QuestCriteria.buildCriterionJson(type,"");
+            check.accept("Generated "+type+" with no target means any and stays editable",QuestCriteria.CriterionType.fromJson(any)==type&&QuestCriteria.extractValue(type,any).isEmpty());
+        }
+        for(var pair:generated.entrySet()) {
             JsonObject document=new JsonObject(),criteria=new JsonObject();criteria.add("task",QuestCriteria.buildCriterionJson(pair.getKey(),pair.getValue()));document.add("criteria",criteria);
             var ops=net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE,AdvancementValidation.registries(server));
             var nativeAdvancement=net.minecraft.advancements.Advancement.CODEC.parse(ops,document).getOrThrow();
             String serialized=net.minecraft.advancements.Advancement.CODEC.encodeStart(ops,nativeAdvancement).getOrThrow().toString();
             check.accept("Generated "+pair.getKey()+" retains its target through native codecs",java.util.Arrays.stream(pair.getValue().split(";")).allMatch(serialized::contains));
             check.accept("Generated "+pair.getKey()+" remains visually editable",QuestCriteria.CriterionType.fromJson(criteria.getAsJsonObject("task"))==pair.getKey());
+            check.accept("Generated "+pair.getKey()+" reads back the same target",QuestCriteria.extractValue(pair.getKey(),criteria.getAsJsonObject("task")).equals(pair.getValue()));
         }
         Set<String> all=Set.copyOf(BundledExamples.GROUPS);
         BundledExamples.apply(pack,history,Set.of());

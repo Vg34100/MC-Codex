@@ -64,7 +64,8 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
     }
 
     private static final CriterionType[] TYPE_ORDER = {CriterionType.ITEM_OBTAINED, CriterionType.SUBMIT_ITEMS, CriterionType.PLAYER_KILLED_ENTITY,
-        CriterionType.RECIPE_CRAFTED, CriterionType.STATISTIC, CriterionType.LOCATION_BIOME, CriterionType.LOCATION_STRUCTURE, CriterionType.CHANGED_DIMENSION,
+        CriterionType.CONSUME_ITEM, CriterionType.FISHED, CriterionType.BRED_ANIMALS, CriterionType.TAMED_ANIMAL, CriterionType.VILLAGER_TRADE,
+        CriterionType.ENCHANTED_ITEM, CriterionType.FILLED_BUCKET, CriterionType.RECIPE_CRAFTED, CriterionType.STATISTIC, CriterionType.LOCATION_BIOME, CriterionType.LOCATION_STRUCTURE, CriterionType.CHANGED_DIMENSION,
         CriterionType.ITEM_USED_ON_BLOCK, CriterionType.RECIPE_UNLOCKED, CriterionType.ENTITY_KILLED_PLAYER, CriterionType.TICK, CriterionType.IMPOSSIBLE, CriterionType.CUSTOM};
 
     private String actionLabel() {
@@ -74,8 +75,16 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
             case CUSTOM -> "Edit Criterion JSON...";
             case ITEM_OBTAINED -> value.isBlank() ? "Choose Item..." : value.startsWith("#") ? "Item tag: " + value.substring(1) : "Item: " + new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(value))).getHoverName().getString();
             case ITEM_USED_ON_BLOCK -> "Choose Block...";
+            case CONSUME_ITEM, FISHED, VILLAGER_TRADE, ENCHANTED_ITEM, FILLED_BUCKET -> value.isBlank() ? "Any item (pick one to narrow it)..."
+                    : value.startsWith("#") ? "Item tag: " + value.substring(1) : "Item: " + new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(value))).getHoverName().getString();
+            case BRED_ANIMALS, TAMED_ANIMAL -> value.isBlank() ? "Any animal (pick one to narrow it)..." : "Animal: " + entityName(value);
             default -> value.isBlank() ? "Choose " + type.label + "..." : value;
         };
+    }
+
+    static String entityName(String id) {
+        try { return BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(id)).getDescription().getString(); }
+        catch (RuntimeException unknown) { return id; }
     }
 
     private String blockPart() { return value.contains(";") ? value.split(";", 2)[0] : "minecraft:stone"; }
@@ -96,12 +105,12 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
                 if (!result.has("trigger") || !result.get("trigger").isJsonPrimitive()) throw new IllegalArgumentException("A trigger ID is required");
                 Identifier.parse(result.get("trigger").getAsString()); draft = result.deepCopy();
             }));
-        } else if (type == CriterionType.ITEM_OBTAINED) {
+        } else if (type == CriterionType.ITEM_OBTAINED || type.itemField() != null) {
             minecraft.setScreen(new ItemPickerScreen(this, id -> { value = id.toString(); draft = null; }));
         } else {
             List<Identifier> entries = new ArrayList<>();
             switch (type) {
-                case PLAYER_KILLED_ENTITY, ENTITY_KILLED_PLAYER -> BuiltInRegistries.ENTITY_TYPE.keySet().forEach(entries::add);
+                case PLAYER_KILLED_ENTITY, ENTITY_KILLED_PLAYER, BRED_ANIMALS, TAMED_ANIMAL -> BuiltInRegistries.ENTITY_TYPE.keySet().forEach(entries::add);
                 case RECIPE_UNLOCKED, RECIPE_CRAFTED -> entries.addAll(ClientRecipeIds.all());
                 case CHANGED_DIMENSION -> { if (minecraft.getConnection() != null) minecraft.getConnection().levels().forEach(level -> entries.add(level.identifier())); }
                 case LOCATION_BIOME -> { if (minecraft.level != null) minecraft.level.registryAccess().lookupOrThrow(Registries.BIOME).keySet().forEach(entries::add); }
@@ -118,7 +127,7 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
     private void save() {
         if (name == null || name.isBlank()) throw new IllegalArgumentException("This task needs an ID");
         if (draft == null) {
-            if (type.hasValue && value.isBlank()) throw new IllegalArgumentException("Pick what the task is first");
+            if (type.hasValue && value.isBlank() && !type.allowsAny()) throw new IllegalArgumentException("Pick what the task is first");
             draft = QuestCriteria.buildCriterionJson(type, value);
         }
         apply.accept(name.trim(), draft.deepCopy());
@@ -132,6 +141,8 @@ public final class CriterionEditorScreen extends QuestEditorDialog {
             case CUSTOM -> "Raw vanilla JSON. Kept exactly as written.";
             case TICK -> "Done as soon as the quest unlocks.";
             case IMPOSSIBLE -> "Never finishes by itself. Use /advancement or a quest action.";
+            case CONSUME_ITEM, FISHED, VILLAGER_TRADE, ENCHANTED_ITEM, FILLED_BUCKET, BRED_ANIMALS, TAMED_ANIMAL ->
+                    value.isBlank() ? "Left empty, any one counts." : "Uses the vanilla " + type.triggerId + " trigger.";
             default -> value.isBlank() ? "Use the button above to pick it." : value;
         };
         int summaryY = type == CriterionType.ITEM_USED_ON_BLOCK || type == CriterionType.ITEM_OBTAINED ? 116 : type.hasValue ? 94 : 62;

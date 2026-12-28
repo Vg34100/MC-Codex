@@ -21,6 +21,27 @@ public final class CodexServerHooks {
         if (!claimed) throw new IllegalStateException("rewards not claimed: " + args);
     }
 
+    /** Fails the run if the quest (advancement) is already done. */
+    public static void notDone(ServerPlayer p, String args) throws Exception {
+        try { done(p, args); }
+        catch (IllegalStateException expected) { net.vg.playtest.Playtest.note("quest not done yet: " + args.trim()); return; }
+        throw new IllegalStateException("quest already done: " + args);
+    }
+
+    /** Fails the run unless the quest (advancement) is done. */
+    public static void done(ServerPlayer p, String args) throws Exception {
+        Object id = id(args.trim());
+        Object manager = p.level().getServer().getAdvancements(), holder;
+        try { holder = manager.getClass().getMethod("get", id.getClass()).invoke(manager, id); }
+        catch (NoSuchMethodException e) { holder = manager.getClass().getMethod("getAdvancement", id.getClass()).invoke(manager, id); } // 1.20.1
+        if (holder == null) throw new IllegalStateException("missing quest " + args);
+        Object progress = null;
+        for (var m : p.getAdvancements().getClass().getMethods())
+            if (m.getName().equals("getOrStartProgress") && m.getParameterCount() == 1 && m.getParameterTypes()[0].isInstance(holder)) progress = m.invoke(p.getAdvancements(), holder);
+        if (progress == null || !(boolean) progress.getClass().getMethod("isDone").invoke(progress)) throw new IllegalStateException("quest not done: " + args);
+        net.vg.playtest.Playtest.note("quest done: " + args.trim());
+    }
+
     private static Object id(String text) throws Exception {
         Class<?> c;
         try { c = Class.forName("net.minecraft.resources.Identifier"); }

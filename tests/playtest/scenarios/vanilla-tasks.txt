@@ -1,0 +1,76 @@
+# Vanilla tasks in the editor: vanilla's own Husbandry root now reads as "Eat or drink: any" instead of raw JSON.
+# Narrow it to a golden apple with real clicks and typing, save, then eat bread (still not done) and a golden apple (done), for real.
+world flat
+wait 120
+run time set noon
+run gamemode creative
+run clear @s
+gui 3
+hud on
+chat clear
+toasts clear
+run codex advancements edit
+wait 60
+click left @net.vg.codex.playtest.CodexHooks#tab minecraft:husbandry/root
+wait 10
+click left @net.vg.codex.playtest.CodexHooks#quest minecraft:husbandry/root
+expect net.vg.codex.playtest.CodexHooks#editSelected minecraft:husbandry/root
+wait 15
+buttons
+screenshot c01_husbandry_task_any
+click left @button Eat or drink: any
+wait 15
+expectscreen CriterionEditorScreen
+screenshot c02_task_editor_any
+click left @button Any item (pick one to narrow it)...
+wait 15
+type golden apple
+wait 10
+screenshot c03_item_picker
+click left @button Golden Apple
+wait 15
+screenshot c04_task_editor_golden_apple
+click left @button Done
+wait 15
+screenshot c05_quest_panel_golden_apple
+click left @button + Add Task
+wait 15
+click left @button Task:*
+wait 3
+click left @button Task:*
+wait 3
+click left @button Task:*
+wait 3
+click left @button Task:*
+wait 3
+click left @button Task:*
+wait 10
+screenshot c06_breed_animals_type
+click left @button Cancel
+wait 10
+click left @button Save
+wait 60
+screen close
+wait 20
+run give @s minecraft:bread
+wait 10
+hold right
+wait 45
+release right
+wait 10
+server net.vg.codex.playtest.CodexServerHooks#notDone minecraft:husbandry/root
+run clear @s
+run give @s minecraft:golden_apple
+wait 10
+hold right
+wait 45
+release right
+wait 10
+screenshot c07_toast_after_eating
+server net.vg.codex.playtest.CodexServerHooks#done minecraft:husbandry/root
+noscreen press key.advancements
+wait 20
+clickif left @net.vg.codex.playtest.CodexHooks#tab minecraft:husbandry/root
+wait 20
+screenshot c08_book_husbandry_done
+quit
