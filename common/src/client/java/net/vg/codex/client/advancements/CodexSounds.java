@@ -46,13 +46,27 @@ public final class CodexSounds {
         play(SoundEvents.BOOK_PAGE_TURN, 0.95F + (float) Math.random() * 0.15F, 0.6F);
     }
 
-    /** One letter of story text. The voice pitch comes from the speaker so each one sounds a little different. */
-    public static void blip(String speaker) {
+    private static SimpleSoundInstance lastBlip;
+
+    /**
+     * Story text voice: a soft harp pluck about nine times a second. The speaker sets the base pitch, and each
+     * letter nudges it a little (vowels a bit higher), so the same word always sounds the same. The previous
+     * pluck is cut off when the next one starts, which keeps it short instead of ringing.
+     */
+    public static void blip(String speaker, int letter) {
         long now = System.nanoTime();
-        if (now - blipAt < 55_000_000L) return;
+        if (!CodexClientSettings.sounds || !CodexClientSettings.voice || now - blipAt < 110_000_000L) return;
         blipAt = now;
-        int voice = Math.floorMod(speaker.hashCode(), 7);
-        play(SoundEvents.NOTE_BLOCK_BIT.value(), note(11 + voice) * (0.97F + (float) Math.random() * 0.06F), 0.16F);
+        int voice = Math.floorMod(speaker.hashCode(), 5);
+        int lower = Character.toLowerCase(letter);
+        int offset = switch (lower) {
+            case 'a' -> 2; case 'e' -> 3; case 'i' -> 4; case 'o' -> 1; case 'u' -> 0;
+            default -> Math.floorMod(lower * 7, 5) - 2;
+        };
+        var sounds = Minecraft.getInstance().getSoundManager();
+        if (lastBlip != null) sounds.stop(lastBlip);
+        lastBlip = SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_HARP.value(), note(6 + voice + offset), 0.1F);
+        sounds.play(lastBlip);
     }
 
     /** Rewards claimed: a heavy thump, then the paper sliding out. */
