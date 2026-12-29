@@ -51,6 +51,12 @@ public final class CodexHooks {
         throw new NoSuchMethodException(name);
     }
 
+    /** Advancement id of a tree node: AdvancementNode.holder().id() on 1.20.2+, Advancement.getId() on 1.20.1. */
+    private static Object nodeId(Object node) throws Exception {
+        try { return call(call(node, "holder"), "id"); }
+        catch (NoSuchMethodException legacy) { return call(node, "getId"); }
+    }
+
     private static Screen book(Minecraft mc) throws Exception {
         Screen screen = Playtest.screen(mc);
         if (screen == null || !cls("CodexAdvancementsScreen").isInstance(screen)) throw new IllegalStateException("the quest book is not open: " + screen);
@@ -102,7 +108,7 @@ public final class CodexHooks {
         for (Object slot : row) {
             Object tab = call(slot, "tab");
             boolean add = (boolean) call(slot, "isAdd");
-            String name = tab == null ? (add ? "+" : "arrow") : String.valueOf(call(call(call(tab, "getRootNode"), "holder"), "id"));
+            String name = tab == null ? (add ? "+" : "arrow") : String.valueOf(nodeId(call(tab, "getRootNode")));
             seen.append(name).append(' ');
             if (root == null ? add : name.equals(root)) return new int[] {x + tabWidth / 2, y + tabHeight / 2};
             x += slotWidth;
@@ -123,7 +129,7 @@ public final class CodexHooks {
         Screen screen = book(mc);
         Object widget = field(screen, "lastHoveredWidget");
         if (widget == null) throw new IllegalStateException("no quest is hovered");
-        int[] at = questAt(screen, call(call(call(widget, "node"), "holder"), "id").toString());
+        int[] at = questAt(screen, nodeId(call(widget, "node")).toString());
         int top = (int) call(screen, "windowTop");
         int bottom = top + 18 + (int) call(screen, "contentHeight");
         for (int y = at[1] - 200; y < at[1] + 200; y += 2) for (int x = at[0] - 300; x < at[0] + 300; x += 2) {
@@ -144,7 +150,7 @@ public final class CodexHooks {
     /** expect ...#selectedTab ROOT : the book shows that root's tab. */
     public static boolean selectedTab(Minecraft mc, String args) throws Exception {
         Object tab = field(book(mc), "selectedViewTab");
-        String now = tab == null ? "none" : String.valueOf(call(call(call(tab, "getRootNode"), "holder"), "id"));
+        String now = tab == null ? "none" : String.valueOf(nodeId(call(tab, "getRootNode")));
         Playtest.note("book tab " + now);
         return now.equals(args.trim());
     }
@@ -152,7 +158,7 @@ public final class CodexHooks {
     /** expect ...#editSelected ID : the editor has that quest selected. */
     public static boolean editSelected(Minecraft mc, String args) throws Exception {
         Object widget = field(book(mc), "selectedEditWidget");
-        String now = widget == null ? "none" : String.valueOf(call(call(call(widget, "node"), "holder"), "id"));
+        String now = widget == null ? "none" : String.valueOf(nodeId(call(widget, "node")));
         Playtest.note("editor selected " + now);
         return now.equals(args.trim());
     }

@@ -108,7 +108,10 @@ public final class QuestCriteria {
 
     private static CriterionType safeType(CriterionType type, JsonObject json) {
         if (type == CriterionType.SUBMIT_ITEMS) return isDelivery(json) ? type : CriterionType.CUSTOM;
-        try { return buildCriterionJson(type, extractValue(type, json)).equals(json) ? type : CriterionType.CUSTOM; }
+        // 1.20.1 vanilla files spell "no conditions" as "conditions": {}; generated tasks leave it out.
+        JsonObject shape = json;
+        if (json.has("conditions") && json.get("conditions").isJsonObject() && json.getAsJsonObject("conditions").size() == 0) { shape = json.deepCopy(); shape.remove("conditions"); }
+        try { return buildCriterionJson(type, extractValue(type, json)).equals(shape) ? type : CriterionType.CUSTOM; }
         catch (RuntimeException unsupported) { return CriterionType.CUSTOM; }
     }
 
