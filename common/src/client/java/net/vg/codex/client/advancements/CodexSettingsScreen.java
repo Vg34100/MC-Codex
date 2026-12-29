@@ -27,6 +27,7 @@ public final class CodexSettingsScreen extends CodexScreen {
         addRenderableWidget(CycleButton.onOffBuilder(CodexClientSettings.holdAccept).create(left + panelWidth / 2 + 3, 120, panelWidth / 2 - 3, 20, Component.literal("Hold to accept"), (b, v) -> { CodexClientSettings.holdAccept = v; CodexClientSettings.save(); }));
         addRenderableWidget(CycleButton.onOffBuilder(CodexClientSettings.notices).create(left, 146, panelWidth / 2 - 3, 20, Component.literal("Quest receipts"), (b, v) -> { CodexClientSettings.notices = v; CodexClientSettings.save(); }));
         addRenderableWidget(CycleButton.onOffBuilder(CodexClientSettings.sounds).create(left + panelWidth / 2 + 3, 146, panelWidth / 2 - 3, 20, Component.literal("Quest sounds"), (b, v) -> { CodexClientSettings.sounds = v; CodexClientSettings.save(); }));
+        addRenderableWidget(CycleButton.onOffBuilder(CodexClientSettings.voice).create(left, 172, panelWidth / 2 - 3, 20, Component.literal("Story text voice"), (b, v) -> { CodexClientSettings.voice = v; CodexClientSettings.save(); }));
         addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(left, height - 32, panelWidth, 20).build());
     }
 

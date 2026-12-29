@@ -259,18 +259,18 @@ final class StoryChoicesScreen extends CodexScreen {
     private void voice() {
         int shownNow = revealed();
         if (shownNow <= voiced || revealAll) { voiced = Math.max(voiced, shownNow); return; }
-        boolean letter = false; int index = 0;
+        int letter = -1; int index = 0;
         for (int i = page * rows; i < Math.min(lines.size(), (page + 1) * rows) && index < shownNow; i++) {
             String line = lines.get(i);
             for (int offset = 0; offset < line.length() && index < shownNow; index++) {
                 int codepoint = line.codePointAt(offset); offset += Character.charCount(codepoint);
-                if (index >= voiced && Character.isLetterOrDigit(codepoint)) letter = true;
+                if (index >= voiced && Character.isLetterOrDigit(codepoint)) letter = codepoint;
             }
         }
         voiced = shownNow;
-        if (!letter) return;
+        if (letter < 0) return;
         JsonObject d = dialogue(ClientQuests.info(id));
-        CodexSounds.blip(d.has("speaker") ? d.get("speaker").getAsString() : title.getString());
+        CodexSounds.blip(d.has("speaker") ? d.get("speaker").getAsString() : title.getString(), letter);
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g, int x, int y, float delta) {
         if (backdrop != null) backdrop.extractRenderState(g, -10000, -10000, delta);

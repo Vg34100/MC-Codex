@@ -18,7 +18,7 @@ public final class CodexClientSettings {
     private static final Path FILE = Platform.getConfigFolder().resolve("codex-client.json");
     public static int scale;
     public static boolean hud = true;
-    public static boolean animations = true, holdAccept = true, notices = true, sounds = true;
+    public static boolean animations = true, holdAccept = true, notices = true, sounds = true, voice = true;
     public static int hudPosition;
     public static final Set<Identifier> pins = new LinkedHashSet<>();
     static {
@@ -30,6 +30,7 @@ public final class CodexClientSettings {
                 holdAccept = !json.has("hold_accept") || json.get("hold_accept").getAsBoolean();
                 notices = !json.has("notices") || json.get("notices").getAsBoolean();
                 sounds = !json.has("sounds") || json.get("sounds").getAsBoolean();
+                voice = !json.has("voice") || json.get("voice").getAsBoolean();
                 hud = !json.has("hud") || json.get("hud").getAsBoolean();
                 hudPosition = json.has("hud_position") ? Math.floorMod(json.get("hud_position").getAsInt(), 4) : 0;
                 if (json.has("pins")) for (var pin : json.getAsJsonArray("pins")) {
@@ -62,7 +63,7 @@ public final class CodexClientSettings {
 
     public static void save() {
         JsonObject json = new JsonObject(); json.addProperty("scale", scale); json.addProperty("hud", hud); json.addProperty("hud_position", hudPosition);
-        json.addProperty("animations", animations); json.addProperty("hold_accept", holdAccept); json.addProperty("notices", notices); json.addProperty("sounds", sounds);
+        json.addProperty("animations", animations); json.addProperty("hold_accept", holdAccept); json.addProperty("notices", notices); json.addProperty("sounds", sounds); json.addProperty("voice", voice);
         JsonArray tracked = new JsonArray(); pins.forEach(id -> tracked.add(id.toString())); json.add("pins", tracked);
         AtomicJson.write(FILE, json);
     }
