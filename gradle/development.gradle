@@ -35,7 +35,8 @@ if (!providers.gradleProperty('codex_tests').isPresent()
     }
     // Jade in the dev client, to see the quest board tooltip. Disable with -Pcodex_dev_jade=false.
     def jadePin = matrixFile.exists() ? matrixFile.readLines().find { it.startsWith('jade_version=') }?.substring('jade_version='.length())?.trim() : null
-    if (jadePin && !nativePlatform && providers.gradleProperty('codex_dev_jade').getOrElse('true').toBoolean()) {
+    def jadeDevDefault = matrixFile.exists() && matrixFile.readLines().any { it.trim() == 'jade_dev=false' } ? 'false' : 'true'
+    if (jadePin && !nativePlatform && providers.gradleProperty('codex_dev_jade').getOrElse(jadeDevDefault).toBoolean()) {
         dependencies { add(remapping ? 'modLocalRuntime' : 'localRuntime', "maven.modrinth:jade:${jadePin}") }
     }
     loom.runs.client {
