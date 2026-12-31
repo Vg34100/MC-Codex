@@ -1,0 +1,21 @@
+# REI check (run with --mods REI + Cloth Config jars): R over a reward item in the quest book tooltip opens REI's recipe view.
+world flat
+wait 120
+gui 3
+noscreen press key.advancements
+wait 20
+clickif left @net.vg.codex.playtest.CodexHooks#tab codex_demo:camp_chronicle/root
+wait 10
+move @net.vg.codex.playtest.CodexHooks#quest codex_demo:camp_chronicle/nether
+wait 15
+move @net.vg.codex.playtest.CodexHooks#ingredient golden_helmet
+wait 10
+screenshot r01_hover_item
+tap r
+wait 30
+screenshot r02_rei_recipe
+expect net.vg.codex.playtest.CodexHooks#screenHas shedaniel
+press escape
+wait 20
+screenshot r03_back
+quit

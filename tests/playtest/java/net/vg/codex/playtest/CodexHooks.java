@@ -139,6 +139,24 @@ public final class CodexHooks {
         throw new IllegalStateException("no delivery item in the hovered quest's tooltip");
     }
 
+    /** move @...#ingredient : an item in the hovered quest's tooltip that recipe viewers can look up (move onto the quest first). */
+    public static int[] ingredient(Minecraft mc, String args) throws Exception {
+        Screen screen = book(mc);
+        for (int y = 0; y < screen.height; y += 2) for (int x = 0; x < screen.width; x += 2) {
+            Object hit = call(screen, "hoverIngredientAt", (double) x, (double) y);
+            if (hit != null && (args.isBlank() || hit.toString().contains(args.trim()))) { Playtest.note("ingredient at " + x + "," + y + ": " + hit); return new int[] {x + 8, y + 8}; }
+        }
+        throw new IllegalStateException("no item under any tooltip position");
+    }
+
+    /** expect ...#screenHas TEXT : the open screen's class name contains TEXT. */
+    public static boolean screenHas(Minecraft mc, String args) {
+        Screen screen = Playtest.screen(mc);
+        String now = screen == null ? "none" : screen.getClass().getName();
+        Playtest.note("screen " + now);
+        return now.contains(args.trim());
+    }
+
     /** expect ...#screenIs NAME : the open screen's class is NAME (simple name; "none" for no screen). */
     public static boolean screenIs(Minecraft mc, String args) {
         Screen screen = Playtest.screen(mc);
