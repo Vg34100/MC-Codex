@@ -82,12 +82,12 @@ public final class QuestNetworking {
     /** Shared dispatch for the actual packet receiver and paused-navigation regression scenarios. */
     public static void handle(ServerPlayer p, QuestActionPayload payload) {
         if (!LIMITS.computeIfAbsent(p.getUUID(), ignored -> new QuestRequestBudget()).acquire(System.nanoTime())) {
-            failure(p, payload.id(), payload.action(), "Too many quest requests at once. Please retry shortly."); return;
+            failure(p, payload.id(), payload.action(), net.vg.codex.advancement.Tr.m("Too many quest requests at once. Please retry shortly.")); return;
         }
         if (p.level().getServer().getAdvancements().get(payload.id()) == null) {
             // Pinned or open quests that a pack update removed: background requests stay quiet.
             if (java.util.Set.of("view", "unview", "watch", "unwatch").contains(payload.action())) return;
-            failure(p, payload.id(), payload.action(), "This advancement is no longer available. Return to the advancement tree."); return;
+            failure(p, payload.id(), payload.action(), net.vg.codex.advancement.Tr.m("This advancement is no longer available. Return to the advancement tree.")); return;
         }
         try {
             switch (payload.action()) {
@@ -108,7 +108,7 @@ public final class QuestNetworking {
             }
         } catch (RuntimeException invalid) {
             org.slf4j.LoggerFactory.getLogger(QuestNetworking.class).warn("Rejected quest action {} for {}", payload.action(), p.getUUID(), invalid);
-            failure(p, payload.id(), payload.action(), "The quest could not be updated. Try again or check the server log.");
+            failure(p, payload.id(), payload.action(), net.vg.codex.advancement.Tr.m("The quest could not be updated. Try again or check the server log."));
         }
     }
     public static void act(ServerPlayer player, Identifier id, String action, String value, Optional<Identifier> selected, int reward) {
@@ -126,12 +126,12 @@ public final class QuestNetworking {
             }
         } catch (RuntimeException invalid) {
             org.slf4j.LoggerFactory.getLogger(QuestNetworking.class).error("Quest action failed: {} {}", action, id, invalid);
-            failure(player, id, action, "The action could not be completed. Check the server log before retrying.");
+            failure(player, id, action, net.vg.codex.advancement.Tr.m("The action could not be completed. Check the server log before retrying."));
         }
     }
     private static void failure(ServerPlayer player, Identifier id, String message) { failure(player, id, "", message); }
     private static void failure(ServerPlayer player, Identifier id, String action, String message) {
-        JsonObject result = new JsonObject(); result.addProperty("success", false); result.addProperty("action", action); result.addProperty("message", message);
+        JsonObject result = new JsonObject(); result.addProperty("success", false); result.addProperty("action", action); net.vg.codex.advancement.Tr.put(result, "message", message);
         JsonObject info = new JsonObject(); info.add("result", result); send(player, id, info);
     }
     public static void send(ServerPlayer player, Identifier id) { send(player, id, QuestRuntime.info(player, id)); }
@@ -139,7 +139,7 @@ public final class QuestNetworking {
         info.add("party", net.vg.codex.party.CodexPartyService.describe(player));
         String json = info.toString();
         if (json.length() <= 65536) NetworkManager.sendToPlayer(player, new QuestInfoPayload(id, json));
-        else failure(player, id, "This quest is too large to display. Ask its author to shorten it.");
+        else failure(player, id, net.vg.codex.advancement.Tr.m("This quest is too large to display. Ask its author to shorten it."));
     }
     private static boolean nearBoard(ServerPlayer player) {
         var level = player.level(); var center = player.blockPosition();

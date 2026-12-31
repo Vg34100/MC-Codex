@@ -30,7 +30,7 @@ public final class ClientRewardPresentation {
                     JsonObject stack = reward.deepCopy(); stack.addProperty("count", 1);
                     yield ItemStack.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, Minecraft.getInstance().level.registryAccess()), net.vg.codex.advancement.ItemFormats.nativeStack(stack)).getOrThrow();
                 }
-                case TREASURE_BAG -> TreasureBagItem.create(Identifier.parse(reward.get("id").getAsString()), 1, reward.has("bag_name") ? reward.get("bag_name").getAsString() : "Treasure Bag", reward.has("bag_model") ? Identifier.parse(reward.get("bag_model").getAsString()) : null);
+                case TREASURE_BAG -> TreasureBagItem.create(Identifier.parse(reward.get("id").getAsString()), 1, reward.has("bag_name") ? reward.get("bag_name").getAsString() : T.s("Treasure Bag"), reward.has("bag_model") ? Identifier.parse(reward.get("bag_model").getAsString()) : null);
                 case RECIPE -> new ItemStack(Items.KNOWLEDGE_BOOK);
                 case FUNCTION -> new ItemStack(Items.COMMAND_BLOCK);
                 case LOOT_TABLE, RANDOM_TREASURE -> new ItemStack(Items.CHEST);
@@ -42,28 +42,28 @@ public final class ClientRewardPresentation {
         return switch (type) {
             case EXPERIENCE -> reward.get("amount").getAsInt() + " XP";
             case ITEM, TREASURE_BAG -> icon(reward).getHoverName().getString() + " ×" + (reward.has("count") ? reward.get("count").getAsInt() : 1);
-            case RECIPE -> "Recipe: " + pretty(Identifier.parse(reward.get("id").getAsString()));
-            case RANDOM_TREASURE -> "Random Treasure: " + poolName(Identifier.parse(reward.get("id").getAsString()));
-            case LOOT_TABLE -> "Treasure: " + poolName(Identifier.parse(reward.get("id").getAsString()));
-            case FUNCTION -> "Datapack Function";
+            case RECIPE -> T.f("Recipe: %s", pretty(Identifier.parse(reward.get("id").getAsString())));
+            case RANDOM_TREASURE -> T.f("Random Treasure: %s", poolName(Identifier.parse(reward.get("id").getAsString())));
+            case LOOT_TABLE -> T.f("Treasure: %s", poolName(Identifier.parse(reward.get("id").getAsString())));
+            case FUNCTION -> T.s("Datapack Function");
         };
     }
     public static String details(JsonObject reward) {
         String heading=label(reward); RewardType type=RewardType.valueOf(reward.get("type").getAsString());
         if(type!=RewardType.RANDOM_TREASURE&&type!=RewardType.LOOT_TABLE&&type!=RewardType.TREASURE_BAG)return heading;
         Identifier table=Identifier.parse(reward.get("id").getAsString());Identifier key=table.getPath().startsWith("codex_treasure/")?Identifier.fromNamespaceAndPath(table.getNamespace(),table.getPath().substring("codex_treasure/".length())):table;
-        JsonObject lists=ClientTreasureLists.lists();StringBuilder out=new StringBuilder(heading).append(type==RewardType.TREASURE_BAG?"\nOpening this bag generates its contents on the server.":"\nGenerated on the server when earned or claimed.");
-        if(!lists.has(key.toString()))return out.append("\nUses a Minecraft/mod loot table; contents can depend on loot conditions.").toString();
-        JsonObject list=lists.getAsJsonObject(key.toString());out.append("\nRolls: ").append(list.has("rolls")?list.get("rolls").getAsString():"1");
+        JsonObject lists=ClientTreasureLists.lists();StringBuilder out=new StringBuilder(heading).append(type==RewardType.TREASURE_BAG?"\n" + T.s("Opening this bag generates its contents on the server."):"\n" + T.s("Generated on the server when earned or claimed."));
+        if(!lists.has(key.toString()))return out.append("\n" + T.s("Uses a Minecraft/mod loot table; contents can depend on loot conditions.")).toString();
+        JsonObject list=lists.getAsJsonObject(key.toString());out.append("\n").append(T.s("Rolls")).append(": ").append(list.has("rolls")?list.get("rolls").getAsString():"1");
         double total=0;for(var value:list.getAsJsonArray("entries")){JsonObject e=value.getAsJsonObject();total+=e.has("weight")?e.get("weight").getAsInt():1;}
         for(var value:list.getAsJsonArray("entries")){
             JsonObject e=value.getAsJsonObject();int weight=e.has("weight")?e.get("weight").getAsInt():1;String item;
-            if((e.has("table") && e.get("table").getAsBoolean()))item="Loot: "+poolName(Identifier.parse(e.get("id").getAsString()));
+            if((e.has("table") && e.get("table").getAsBoolean()))item=T.f("Loot: %s",poolName(Identifier.parse(e.get("id").getAsString())));
             else{Identifier itemId=Identifier.parse(e.get("id").getAsString());item=new ItemStack(BuiltInRegistries.ITEM.getValue(itemId)).getHoverName().getString();}
             out.append("\n• ").append(item);if(!(e.has("table") && e.get("table").getAsBoolean())){int min=e.has("min")?e.get("min").getAsInt():1,max=e.has("max")?e.get("max").getAsInt():min;out.append(" × ").append(min);if(max!=min)out.append("–").append(max);}
-            out.append(String.format(java.util.Locale.ROOT," (%.1f%% per roll)",total>0?100.0*weight/total:0));
+            out.append(" ").append(T.f("(%s per roll)",String.format(java.util.Locale.ROOT,"%.1f%%",total>0?100.0*weight/total:0)));
         }
-        return out.append("\nEach roll chooses one weighted entry. Previewing does not generate or reserve loot.").toString();
+        return out.append("\n" + T.s("Each roll chooses one weighted entry. Previewing does not generate or reserve loot.")).toString();
     }
 
 }

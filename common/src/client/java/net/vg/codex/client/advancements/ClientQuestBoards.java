@@ -34,7 +34,10 @@ public final class ClientQuestBoards {
         Minecraft mc = Minecraft.getInstance();
         if (news && mc.level != null && mc.player != null && CodexClientSettings.sounds) {
             BlockPos board = nearest(mc);
-            if (board != null) mc.level.playLocalSound(board.getX() + 0.5, board.getY() + 0.6, board.getZ() + 0.5, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.4F, 1.2F, false);
+            if (board != null) {
+                mc.level.playLocalSound(board.getX() + 0.5, board.getY() + 0.6, board.getZ() + 0.5, net.vg.codex.CodexSoundEvents.BOARD_NOTICE, SoundSource.BLOCKS, 1F, 1F, false);
+                mc.level.playLocalSound(board.getX() + 0.5, board.getY() + 0.6, board.getZ() + 0.5, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1F, 1.2F, false);
+            }
         }
     }
 

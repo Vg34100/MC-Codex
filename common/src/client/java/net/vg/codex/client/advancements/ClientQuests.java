@@ -59,7 +59,7 @@ public final class ClientQuests {
     public static String itemName(String id) { return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.parse(id)).getDefaultInstance().getHoverName().getString(); }
     public static String resultText(JsonObject result) {
         if ((result.size() == 0)) return "";
-        StringBuilder text = new StringBuilder(result.get("message").getAsString());
+        StringBuilder text = new StringBuilder(T.json(result, "message"));
         if (result.has("items")) for (var item : result.getAsJsonObject("items").entrySet()) text.append("\n− ").append(item.getValue().getAsInt()).append(" × ").append(itemName(item.getKey()));
         return text.toString();
     }
@@ -104,7 +104,7 @@ public final class ClientQuests {
             Minecraft mc = Minecraft.getInstance();
             var node = mc.getConnection().getAdvancements().getTree().get(packet.id());
             String name = node != null && node.advancement().display().isPresent() ? node.advancement().display().get().getTitle().getString() : "Codex";
-            if (result.has("title")) name = result.get("title").getAsString();
+            if (result.has("title")) name = T.json(result, "title");
             QuestFeedback.result(packet.id(), name, result);
         }
         if (Minecraft.getInstance().screen instanceof QuestDetailsScreen screen && screen.id.equals(packet.id())) screen.update();
@@ -122,13 +122,13 @@ public final class ClientQuests {
     public static List<String> hoverHints(Identifier id) {
         JsonObject p = presentation(id); if ((p.size() == 0)) return List.of();
         List<String> hints = new ArrayList<>();
-        if (p.has("reason")) { hints.add(p.get("reason").getAsString()); return hints; }
-        if (p.get("can_accept").getAsBoolean()) hints.add(CodexClientSettings.holdAccept ? "● Hold icon to accept" : "● Open to accept this quest");
+        if (p.has("reason")) { hints.add(T.json(p, "reason")); return hints; }
+        if (p.get("can_accept").getAsBoolean()) hints.add(CodexClientSettings.holdAccept ? T.s("● Hold icon to accept") : T.s("● Open to accept this quest"));
         boolean open = !p.get("managed").getAsBoolean() || p.get("accepted").getAsBoolean() && !p.get("ready").getAsBoolean();
-        if (open && !ClientSubmissionTasks.forAdvancement(id).isEmpty()) hints.add("● Click an item to hand it in");
-        if (p.get("dialogue").getAsBoolean()) hints.add(p.get("choice_pending").getAsBoolean() ? "● Click to read and choose" : "● Click to read the story");
-        if (p.get("claim_pending").getAsBoolean()) hints.add(p.get("claim_ready").getAsBoolean() ? "● Click a gold reward to claim" : "● Rewards to claim when done");
-        if (p.get("repeat").getAsBoolean()) { long wait = p.get("available_in").getAsLong(); if (wait > 0) hints.add("● Again in " + waitText(wait)); }
+        if (open && !ClientSubmissionTasks.forAdvancement(id).isEmpty()) hints.add(T.s("● Click an item to hand it in"));
+        if (p.get("dialogue").getAsBoolean()) hints.add(p.get("choice_pending").getAsBoolean() ? T.s("● Click to read and choose") : T.s("● Click to read the story"));
+        if (p.get("claim_pending").getAsBoolean()) hints.add(p.get("claim_ready").getAsBoolean() ? T.s("● Click a gold reward to claim") : T.s("● Rewards to claim when done"));
+        if (p.get("repeat").getAsBoolean()) { long wait = p.get("available_in").getAsLong(); if (wait > 0) hints.add("● " + T.f("Again in %s", waitText(wait))); }
         return hints;
     }
     public static String waitText(long seconds) {
@@ -137,11 +137,11 @@ public final class ClientQuests {
         return seconds + "s";
     }
     public static String summary(JsonObject info) {
-        if ((info.size() == 0)) return "Loading…";
-        if (!info.get("unlocked").getAsBoolean()) return "Choose the required story branch first";
+        if ((info.size() == 0)) return T.s("Loading…");
+        if (!info.get("unlocked").getAsBoolean()) return T.s("Choose the required story branch first");
         JsonObject q = info.getAsJsonObject("definition"), s = info.getAsJsonObject("state");
-        if (net.vg.codex.advancement.QuestDefinitions.managedLocal(q) && !net.vg.codex.advancement.QuestDefinitions.flag(s, "accepted")) return "Accept this quest to begin";
-        if (info.get("ready").getAsBoolean()) return !info.has("rewards") || (info.getAsJsonObject("rewards").size() == 0) ? "Completed" : info.get("all_claimed").getAsBoolean() ? "Completed · rewards claimed" : "Completed · rewards ready";
+        if (net.vg.codex.advancement.QuestDefinitions.managedLocal(q) && !net.vg.codex.advancement.QuestDefinitions.flag(s, "accepted")) return T.s("Accept this quest to begin");
+        if (info.get("ready").getAsBoolean()) return !info.has("rewards") || (info.getAsJsonObject("rewards").size() == 0) ? T.s("Completed") : info.get("all_claimed").getAsBoolean() ? T.s("Completed · rewards claimed") : T.s("Completed · rewards ready");
         int done = 0, count = 0;
         for (JsonElement e : info.getAsJsonArray("tasks")) {
             JsonObject task = e.getAsJsonObject();
@@ -149,7 +149,7 @@ public final class ClientQuests {
             else if (task.has("target")) { done += Math.min(task.get("value").getAsInt(), task.get("target").getAsInt()); count += task.get("target").getAsInt(); }
             else { if (task.get("done").getAsBoolean()) done++; count++; }
         }
-        return done + " / " + count + (s.has("cycle") ? " · cycle " + (s.get("cycle").getAsInt() + 1) : "");
+        return done + " / " + count + (s.has("cycle") ? " · " + T.f("cycle %s", s.get("cycle").getAsInt() + 1) : "");
     }
     /** Invoked by the GUI render hook even when the tracker is hidden, for connection cleanup. */
     public static void render(GuiGraphicsExtractor g) {

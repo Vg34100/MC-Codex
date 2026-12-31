@@ -26,14 +26,14 @@ public final class TreasureListScreen extends CodexScreen {
     private String status = "";
     private boolean pending;
 
-    public TreasureListScreen(Screen parent) { super(Component.literal("Treasure Lists")); this.parent = parent; }
+    public TreasureListScreen(Screen parent) { super(Component.literal(T.s("Treasure Lists"))); this.parent = parent; }
 
     @Override protected void init() {
         panelWidth = Math.min(460, width - 24); left = (width - panelWidth) / 2;
         rows = Math.max(1, Math.min(7, (height - 184) / 26));
         if (draft == null) { browser(); return; }
-        field(left, 34, panelWidth - 112, draft, "name", "Treasure list name");
-        field(left + panelWidth - 106, 34, 70, draft, "rolls", "Rolls");
+        field(left, 34, panelWidth - 112, draft, "name", T.s("Treasure list name"));
+        field(left + panelWidth - 106, 34, 70, draft, "rolls", T.s("Rolls"));
         JsonArray entries = draft.getAsJsonArray("entries");
         page = Math.min(page, Math.max(0, (entries.size() - 1) / rows));
         int labelWidth = panelWidth - 172;
@@ -43,20 +43,20 @@ public final class TreasureListScreen extends CodexScreen {
             int y = 80 + (i % rows) * 26;
             String label = table ? itemId.getPath() : "    " + new ItemStack(BuiltInRegistries.ITEM.getValue(itemId)).getHoverName().getString();
             addRenderableWidget(Button.builder(Component.literal(label), b -> {
-                if (table) minecraft.setScreen(new IdentifierSelectionScreen(this, "Select Loot Table", ClientTreasureLists.lootTables(), selected -> entry.addProperty("id", selected.toString())));
+                if (table) minecraft.setScreen(new IdentifierSelectionScreen(this, T.s("Select Loot Table"), ClientTreasureLists.lootTables(), selected -> entry.addProperty("id", selected.toString())));
                 else minecraft.setScreen(new ItemPickerScreen(this, selected -> entry.addProperty("id", selected.toString())));
             }).bounds(left, y, labelWidth, 22).build());
-            if (!table) { field(left + labelWidth + 4, y, 44, entry, "min", "Minimum quantity"); field(left + labelWidth + 52, y, 44, entry, "max", "Maximum quantity"); }
-            field(left + labelWidth + 100, y, 40, entry, "weight", "Weight");
-            addRenderableWidget(Button.builder(Component.literal("X"), b -> { entries.remove(index); rebuildWidgets(); }).bounds(left + panelWidth - 26, y, 26, 22).build());
+            if (!table) { field(left + labelWidth + 4, y, 44, entry, "min", T.s("Minimum quantity")); field(left + labelWidth + 52, y, 44, entry, "max", T.s("Maximum quantity")); }
+            field(left + labelWidth + 100, y, 40, entry, "weight", T.s("Weight"));
+            addRenderableWidget(Button.builder(Component.literal(T.s("X")), b -> { entries.remove(index); rebuildWidgets(); }).bounds(left + panelWidth - 26, y, 26, 22).build());
         }
         int footer = 86 + rows * 26;
-        addRenderableWidget(Button.builder(Component.literal("Add Item"), b -> minecraft.setScreen(new ItemPickerScreen(this, selected -> addEntry(selected, false)))).bounds(left, footer, 92, 20).build()).active = entries.size() < 64;
-        addRenderableWidget(Button.builder(Component.literal("Add Loot Table"), b -> minecraft.setScreen(new IdentifierSelectionScreen(this, "Select Loot Table", ClientTreasureLists.lootTables(), selected -> addEntry(selected, true)))).bounds(left + 98, footer, 116, 20).build()).active = entries.size() < 64;
+        addRenderableWidget(Button.builder(Component.literal(T.s("Add Item")), b -> minecraft.setScreen(new ItemPickerScreen(this, selected -> addEntry(selected, false)))).bounds(left, footer, 92, 20).build()).active = entries.size() < 64;
+        addRenderableWidget(Button.builder(Component.literal(T.s("Add Loot Table")), b -> minecraft.setScreen(new IdentifierSelectionScreen(this, T.s("Select Loot Table"), ClientTreasureLists.lootTables(), selected -> addEntry(selected, true)))).bounds(left + 98, footer, 116, 20).build()).active = entries.size() < 64;
         addRenderableWidget(Button.builder(Component.literal("<"), b -> { page--; rebuildWidgets(); }).bounds(left + 220, footer, 26, 20).build()).active = page > 0;
         addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; rebuildWidgets(); }).bounds(left + 250, footer, 26, 20).build()).active = (page + 1) * rows < entries.size();
-        addRenderableWidget(Button.builder(Component.literal("Save Treasure List"), b -> save()).bounds(left, footer + 26, 138, 20).build()).active = !pending;
-        addRenderableWidget(Button.builder(Component.literal("Cancel / Back"), b -> { draft = null; page = 0; rebuildWidgets(); }).bounds(left + 144, footer + 26, 112, 20).build()).active = !pending;
+        addRenderableWidget(Button.builder(Component.literal(T.s("Save Treasure List")), b -> save()).bounds(left, footer + 26, 138, 20).build()).active = !pending;
+        addRenderableWidget(Button.builder(Component.literal(T.s("Cancel / Back")), b -> { draft = null; page = 0; rebuildWidgets(); }).bounds(left + 144, footer + 26, 112, 20).build()).active = !pending;
     }
 
     private void browser() {
@@ -68,12 +68,12 @@ public final class TreasureListScreen extends CodexScreen {
             }).bounds(left, 38 + (i % rows) * 26, panelWidth, 22).build());
         }
         int y = 44 + rows * 26;
-        addRenderableWidget(Button.builder(Component.literal("New Treasure List"), b -> {
-            id = null; draft = new JsonObject(); draft.addProperty("name", "New Treasure"); draft.addProperty("rolls", 1); draft.add("entries", new JsonArray()); page = 0; rebuildWidgets();
+        addRenderableWidget(Button.builder(Component.literal(T.s("New Treasure List")), b -> {
+            id = null; draft = new JsonObject(); draft.addProperty("name", T.s("New Treasure")); draft.addProperty("rolls", 1); draft.add("entries", new JsonArray()); page = 0; rebuildWidgets();
         }).bounds(left, y, 138, 20).build());
         addRenderableWidget(Button.builder(Component.literal("<"), b -> { page--; rebuildWidgets(); }).bounds(left + 144, y, 26, 20).build()).active = page > 0;
         addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; rebuildWidgets(); }).bounds(left + 174, y, 26, 20).build()).active = (page + 1) * rows < lists.size();
-        addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(left + 206, y, 76, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(T.s("Done")), b -> onClose()).bounds(left + 206, y, 76, 20).build());
     }
 
     private void addEntry(Identifier item, boolean table) {
@@ -91,27 +91,27 @@ public final class TreasureListScreen extends CodexScreen {
     private void save() {
         try {
             String name = draft.get("name").getAsString().trim();
-            if (name.isEmpty()) throw new IllegalArgumentException("Give the list a name.");
+            if (name.isEmpty()) throw new IllegalArgumentException(T.s("Give the list a name."));
             if (id == null) {
                 String path = name.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_+|_+$", "");
                 Identifier created = Identifier.fromNamespaceAndPath("codex", path);
-                if (ClientTreasureLists.lists().has(created.toString())) throw new IllegalArgumentException("That name already exists; edit its existing list.");
+                if (ClientTreasureLists.lists().has(created.toString())) throw new IllegalArgumentException(T.s("That name already exists; edit its existing list."));
                 id = created;
             }
             // Use the same bounds server-side; item/reference validation is authoritative there.
             net.vg.codex.advancement.TreasureLists.compile(draft, new HashSet<>(ClientTreasureLists.lootTables()));
-            NetworkManager.sendToServer(new SaveTreasureListPayload(id, draft.toString())); pending = true; status = "Saving…"; rebuildWidgets();
+            NetworkManager.sendToServer(new SaveTreasureListPayload(id, draft.toString())); pending = true; status = T.s("Saving…"); rebuildWidgets();
         } catch (RuntimeException invalid) { status = invalid.getMessage(); }
     }
 
-    public void saved(String message) { status = message; pending = false; rebuildWidgets(); }
+    public void saved(String message) { status = T.server(message); pending = false; rebuildWidgets(); }
 
     @Override public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, float tick) {
         graphics.fill(0, 0, width, height, 0xED202020); graphics.text(font, title, left, 14, 0xFFFFFFFF, false);
         if (draft != null) {
-            graphics.text(font, "Rolls", left + panelWidth - 32, 40, 0xFFBBBBBB, false);
+            graphics.text(font, T.s("Rolls"), left + panelWidth - 32, 40, 0xFFBBBBBB, false);
             int labels = left + panelWidth - 172;
-            graphics.text(font, "Min     Max    Weight", labels + 4, 66, 0xFFBBBBBB, false);
+            graphics.text(font, T.s("Min     Max    Weight"), labels + 4, 66, 0xFFBBBBBB, false);
         }
         super.extractRenderState(graphics, x, y, tick);
         if (draft != null) for (int i = page * rows; i < Math.min(draft.getAsJsonArray("entries").size(), (page + 1) * rows); i++) {

@@ -6,10 +6,10 @@ import com.google.gson.*;
 public final class QuestTemplates {
     private QuestTemplates() { }
     public enum Type {
-        OBTAIN("Get an item"), DELIVER("Deliver items"), DEFEAT("Kill a mob"),
-        EXPLORE_BIOME("Visit a biome"), EXPLORE_DIMENSION("Enter a dimension"),
-        CRAFT("Craft an item"), MILESTONE("Reach a statistic"), SEQUENCE("Get an item and craft one"),
-        START("Done right away"), CUSTOM("Nothing (finish by command)");
+        OBTAIN(Tr.m("Get an item")), DELIVER(Tr.m("Deliver items")), DEFEAT(Tr.m("Kill a mob")),
+        EXPLORE_BIOME(Tr.m("Visit a biome")), EXPLORE_DIMENSION(Tr.m("Enter a dimension")),
+        CRAFT(Tr.m("Craft an item")), MILESTONE(Tr.m("Reach a statistic")), SEQUENCE(Tr.m("Get an item and craft one")),
+        START(Tr.m("Done right away")), CUSTOM(Tr.m("Nothing (finish by command)"));
         public final String label;
         Type(String label) { this.label = label; }
     }

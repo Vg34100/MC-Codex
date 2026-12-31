@@ -40,7 +40,7 @@ public final class IdentifierSelectionScreen extends CodexScreen {
 
     @Override protected void init() {
         panelWidth = Math.min(400, width - 24); left = (width - panelWidth) / 2; rows = Math.max(1, Math.min(9, (height - 108) / 22));
-        EditBox search = addRenderableWidget(new EditBox(font, left, 32, panelWidth, 20, Component.literal("Search choices")));
+        EditBox search = addRenderableWidget(new EditBox(font, left, 32, panelWidth, 20, Component.literal(T.s("Search choices"))));
         search.setMaxLength(256);
         search.setValue(query); search.setResponder(value -> { query = value; page = 0; refresh(); }); refresh(); setInitialFocus(search);
     }
@@ -56,7 +56,7 @@ public final class IdentifierSelectionScreen extends CodexScreen {
         int y = 64 + rows * 22;
         addRenderableWidget(Button.builder(Component.literal("<"), b -> { page--; refresh(); }).bounds(left, y, 28, 20).build()).active = page > 0;
         addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; refresh(); }).bounds(left + 32, y, 28, 20).build()).active = (page + 1) * rows < matches.size();
-        addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose()).bounds(left + 68, y, 100, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(T.s("Cancel")), b -> onClose()).bounds(left + 68, y, 100, 20).build());
     }
 
     @Override public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, float tick) {

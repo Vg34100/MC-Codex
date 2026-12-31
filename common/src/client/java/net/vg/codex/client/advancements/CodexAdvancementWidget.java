@@ -276,7 +276,8 @@ public final class CodexAdvancementWidget {
 
     /** A single icon+count (item/xp) or icon+tooltip-only (recipe/loot/function) row entry in the
      * hover box's "To gain:" row. {@code count <= 0} means "no count decoration, tooltip only". */
-    private record RewardChip(ItemStack icon, int count, Component tooltip) {
+    private record RewardChip(ItemStack icon, int count, Component tooltip, boolean submit) {
+        RewardChip(ItemStack icon, int count, Component tooltip) { this(icon, count, tooltip, false); }
     }
 
     /** The hover box's on-screen bounding rect, for hit-testing whether the mouse is still within
@@ -360,7 +361,7 @@ public final class CodexAdvancementWidget {
         if (rewards.has("experience")) {
             int experience = rewards.get("experience").getAsInt();
             if (experience > 0) {
-                chips.add(new RewardChip(new ItemStack(Items.EXPERIENCE_BOTTLE), experience, Component.literal("Experience")));
+                chips.add(new RewardChip(new ItemStack(Items.EXPERIENCE_BOTTLE), experience, Component.literal(T.s("Experience"))));
             }
         }
         if (rewards.has("codex_items") && rewards.get("codex_items").isJsonArray()) {
@@ -375,7 +376,7 @@ public final class CodexAdvancementWidget {
         }
         if (rewards.has("recipes") && rewards.get("recipes").isJsonArray()) {
             for (JsonElement e : rewards.getAsJsonArray("recipes")) {
-                chips.add(new RewardChip(new ItemStack(Items.PAPER), 0, Component.literal("Recipe: " + e.getAsString())));
+                chips.add(new RewardChip(new ItemStack(Items.PAPER), 0, Component.literal(T.f("Recipe: %s", e.getAsString()))));
             }
         }
         if (rewards.has("loot") && rewards.get("loot").isJsonArray()) {
@@ -386,12 +387,12 @@ public final class CodexAdvancementWidget {
                     continue;
                 }
                 boolean treasure = lootId.contains(":codex_treasure/");
-                String label = treasure ? "Random treasure: " + lootId.substring(lootId.indexOf(":codex_treasure/") + ":codex_treasure/".length()).replace('_', ' ') : "Loot table: " + lootId;
+                String label = treasure ? T.f("Random Treasure: %s", lootId.substring(lootId.indexOf(":codex_treasure/") + ":codex_treasure/".length()).replace('_', ' ')) : T.f("Loot table: %s", lootId);
                 chips.add(new RewardChip(new ItemStack(treasure ? Items.CHEST : Items.PAPER), 0, Component.literal(label)));
             }
         }
         if (rewards.has("function")) {
-            chips.add(new RewardChip(new ItemStack(Items.PAPER), 0, Component.literal("Function: " + rewards.get("function").getAsString())));
+            chips.add(new RewardChip(new ItemStack(Items.PAPER), 0, Component.literal(T.f("Function: %s", rewards.get("function").getAsString()))));
         }
         return chips;
     }
@@ -415,10 +416,10 @@ public final class CodexAdvancementWidget {
                 int remaining = Math.max(0, item.required() - item.submitted());
                 ItemStack stack = new ItemStack(itemType, Math.max(1, remaining));
                 chips.add(new RewardChip(stack, remaining, remaining > 0
-                        ? Component.literal("Click to submit " + (item.label().isEmpty() ? stack.getHoverName().getString() : item.label()) + ": "
-                        + item.submitted() + "/" + item.required())
-                        : Component.literal("Submitted " + (item.label().isEmpty() ? stack.getHoverName().getString() : item.label()) + ": "
-                        + item.submitted() + "/" + item.required())));
+                        ? Component.literal(T.f("Click to submit %s: %s", item.label().isEmpty() ? stack.getHoverName().getString() : item.label(),
+                        item.submitted() + "/" + item.required()))
+                        : Component.literal(T.f("Submitted %s: %s", item.label().isEmpty() ? stack.getHoverName().getString() : item.label(),
+                        item.submitted() + "/" + item.required())), remaining > 0));
             }
         }
         List<ClientAdvancementRequiredItems.Hint> hints = requiredHintsOverride != null
@@ -782,7 +783,7 @@ public final class CodexAdvancementWidget {
                 extractor.pose().translate(chipX + 8, chipY + 8); extractor.pose().scale(1 + bounce); extractor.pose().translate(-chipX - 8, -chipY - 8);
                 extractor.fakeItem(chip.icon(), chipX, chipY);
                 extractor.pose().popMatrix();
-                if (chip.tooltip() != null && chip.tooltip().getString().startsWith("Click to submit")) {
+                if (chip.submit()) {
                     // Teal is distinct from the gold claim marker: this is a per-item submit
                     // action, and clicking this exact icon consumes only this requirement.
                     extractor.fill(chipX + 12, chipY, chipX + 16, chipY + 4, 0xFF003F45);
@@ -798,7 +799,7 @@ public final class CodexAdvancementWidget {
                 if (chip.tooltip() != null && mouseX >= chipX && mouseX < chipX + 16 && mouseY >= chipY && mouseY < chipY + 16) {
                     hoveredTooltip = chip.tooltip();
                     if (!chip.icon().isEmpty() && dev.architectury.platform.Platform.isModLoaded("jei"))
-                        hoveredTooltip = hoveredTooltip.copy().append(Component.literal(" · JEI: recipe / uses keys"));
+                        hoveredTooltip = hoveredTooltip.copy().append(Component.literal(" · " + T.s("JEI: recipe / uses keys")));
                 }
             }
         }

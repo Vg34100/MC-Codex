@@ -22,7 +22,7 @@ public final class TreasureNetworking {
             if (!(context.getPlayer() instanceof ServerPlayer player) || !allowed(player)) return;
             try {
                 TreasureLists.save(AdvancementPackSync.externalPackDir(), payload.id(), JsonParser.parseString(payload.definition()).getAsJsonObject(), lootTables(player));
-                AdvancementPackSync.reloadAfterEdit(player.level().getServer(), () -> send(player, "Treasure list saved."), () -> send(player, "Reload failed; check the server log."));
+                AdvancementPackSync.reloadAfterEdit(player.level().getServer(), () -> send(player, net.vg.codex.advancement.Tr.m("Treasure list saved.")), () -> send(player, net.vg.codex.advancement.Tr.m("Reload failed; check the server log.")));
             } catch (RuntimeException invalid) { send(player, "Rejected: " + invalid.getMessage()); }
         }));
     }

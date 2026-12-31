@@ -329,9 +329,9 @@ public final class AdvancementEditorNetworking {
             if (written > 0) {
                 AdvancementPackSync.reloadAfterEdit(server, () -> {
                     NetworkManager.sendToPlayer(player, new SaveAdvancementResultPayload(saved, failures));
-                    player.sendSystemMessage(Component.literal(failures == 0
-                            ? "Codex: saved " + saved + " advancement(s)."
-                            : "Codex: saved " + saved + ", failed " + failures + " (see server log)."));
+                    player.sendSystemMessage(failures == 0
+                            ? net.vg.codex.advancement.Tr.c("Codex: saved %s advancement(s).", saved)
+                            : net.vg.codex.advancement.Tr.c("Codex: saved %s, failed %s (see server log).", saved, failures));
                 }, () -> NetworkManager.sendToPlayer(player, new SaveAdvancementResultPayload(0, Math.max(1, failures))));
             } else {
                 NetworkManager.sendToPlayer(player, new SaveAdvancementResultPayload(0, failures));
@@ -411,10 +411,10 @@ public final class AdvancementEditorNetworking {
                 CodexQuestIO.writeSubmissionTasks(packDir, submissions);
                 CodexQuestIO.writeStatisticTasks(packDir, statistics);
                 AdvancementPackSync.onServerStarting(server);
-                player.sendSystemMessage(Component.literal("Codex: deleted " + deleted.size() + " advancement(s)."));
+                player.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: deleted %s advancement(s).", deleted.size()));
             } catch (RuntimeException invalid) {
                 LOGGER.warn("Rejected advancement deletion from {}: {}", player.getScoreboardName(), invalid.getMessage());
-                player.sendSystemMessage(Component.literal("Codex: delete rejected; see server log."));
+                player.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: delete rejected; see server log."));
             }
         });
     }
@@ -439,8 +439,8 @@ public final class AdvancementEditorNetworking {
             }
             AdvancementPackSync.sendClaimableRewardsTo(player);
             JsonObject result = new JsonObject(); result.addProperty("action", "claim_all");
-            result.addProperty("success", claimed > 0); result.addProperty("title", "Rewards");
-            result.addProperty("message", claimed > 0 ? "Claimed " + claimed + (claimed == 1 ? " reward from " : " rewards from ") + quests + (quests == 1 ? " quest" : " quests") : "No rewards available to claim");
+            result.addProperty("success", claimed > 0); result.addProperty("title", net.vg.codex.advancement.Tr.m("Rewards"));
+            if (claimed > 0) net.vg.codex.advancement.Tr.put(result, "message", "Claimed %s reward(s) from %s quest(s)", claimed, quests); else net.vg.codex.advancement.Tr.put(result, "message", "No rewards available to claim");
             JsonObject response = new JsonObject(); response.add("result", result);
             NetworkManager.sendToPlayer(player, new QuestInfoPayload(Identifier.parse("codex:reward_claims"), response.toString()));
             QuestNetworking.refresh(player);

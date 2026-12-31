@@ -16,6 +16,15 @@
     "jade": [
       "net.vg.codex.client.compat.jade.CodexJadePlugin"
     ],
+    "modmenu": [
+      "net.vg.codex.fabric.compat.CodexModMenu"
+    ],
+    "rei_client": [
+      "net.vg.codex.client.compat.rei.CodexReiPlugin"
+    ],
+    "emi": [
+      "net.vg.codex.client.compat.emi.CodexEmiPlugin"
+    ],
     "main": [
       "net.vg.codex.fabric.ModMainFabric"
     ],

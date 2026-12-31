@@ -38,23 +38,23 @@ public final class CodexPartyService {
     private CodexPartyService() {}
 
     public static void invite(ServerPlayer inviter, ServerPlayer target) {
-        if (inviter.getUUID().equals(target.getUUID())) { inviter.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: you cannot invite yourself.")); return; }
+        if (inviter.getUUID().equals(target.getUUID())) { inviter.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: you cannot invite yourself.")); return; }
         Map<UUID, Set<UUID>> parties = read(inviter.level().getServer());
-        if (partyOf(parties, target.getUUID()) != null) { inviter.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: that player is already in a party.")); return; }
+        if (partyOf(parties, target.getUUID()) != null) { inviter.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: that player is already in a party.")); return; }
         UUID party = partyOf(parties, inviter.getUUID());
         if (party == null) { party = UUID.randomUUID(); parties.put(party, new HashSet<>(Set.of(inviter.getUUID()))); mergeSubmissionProgress(inviter.level().getServer(), party, inviter.getUUID()); write(inviter.level().getServer(), parties); }
-        if (parties.get(party).size() >= MAX_MEMBERS) { inviter.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: party is full (8 players).")); return; }
+        if (parties.get(party).size() >= MAX_MEMBERS) { inviter.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: party is full (8 players).")); return; }
         PENDING_INVITES.put(target.getUUID(), inviter.getUUID());
-        target.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: " + inviter.getScoreboardName() + " invited you. Use /codex party accept."));
-        inviter.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: invitation sent."));
+        target.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: %s invited you. Use /codex party accept.", inviter.getScoreboardName()));
+        inviter.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: invitation sent."));
     }
 
     public static void accept(ServerPlayer player) {
         UUID inviterId = PENDING_INVITES.remove(player.getUUID());
-        if (inviterId == null) { player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: no pending party invitation.")); return; }
+        if (inviterId == null) { player.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: no pending party invitation.")); return; }
         MinecraftServer server = player.level().getServer();
         ServerPlayer inviter = server.getPlayerList().getPlayer(inviterId);
-        if (inviter == null) { player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: inviter is no longer online.")); return; }
+        if (inviter == null) { player.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: inviter is no longer online.")); return; }
         Map<UUID, Set<UUID>> parties = read(server);
         UUID party = partyOf(parties, inviterId);
         if (party == null || partyOf(parties, player.getUUID()) != null || parties.get(party).size() >= MAX_MEMBERS) return;
@@ -66,16 +66,16 @@ public final class CodexPartyService {
             if (online != null) AdvancementPackSync.sendSubmissionTasksTo(online);
         }
         synchronizeParty(server, party, parties.get(party));
-        player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: joined party with " + inviter.getScoreboardName() + "."));
-        inviter.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: " + player.getScoreboardName() + " joined the party."));
+        player.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: joined party with %s.", inviter.getScoreboardName()));
+        inviter.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: %s joined the party.", player.getScoreboardName()));
     }
 
     public static void leave(ServerPlayer player) {
         MinecraftServer server = player.level().getServer(); Map<UUID, Set<UUID>> parties = read(server); UUID party = partyOf(parties, player.getUUID());
-        if (party == null) { player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: you are not in a party.")); return; }
+        if (party == null) { player.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: you are not in a party.")); return; }
         parties.get(party).remove(player.getUUID()); if (parties.get(party).isEmpty()) parties.remove(party); write(server, parties);
         AdvancementPackSync.sendSubmissionTasksTo(player);
-        player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Codex: left the party."));
+        player.sendSystemMessage(net.vg.codex.advancement.Tr.c("Codex: left the party."));
     }
 
     public static void onAdvancementAward(ServerPlayer source, AdvancementHolder advancement) {

@@ -40,7 +40,7 @@ public final class RecipeFormats {
         /*if(!known(result))return result;
         if(!RecipeDocuments.type(result).startsWith("minecraft:crafting_") && result.has("result") && result.get("result").isJsonObject()) {
             JsonObject output=result.getAsJsonObject("result");
-            if(output.has("count") && output.get("count").getAsInt()!=1)throw new IllegalArgumentException("This Minecraft version produces one item per cooking operation.");
+            if(output.has("count") && output.get("count").getAsInt()!=1)throw new IllegalArgumentException(net.vg.codex.advancement.Tr.m("This Minecraft version produces one item per cooking operation."));
         }
         if(result.has("key") && result.get("key").isJsonObject()) {
             for(var entry:result.getAsJsonObject("key").entrySet())entry.setValue(nativeIngredient(entry.getValue()));
@@ -55,8 +55,8 @@ public final class RecipeFormats {
             JsonObject output=result.getAsJsonObject("result");
             if(RecipeDocuments.type(result).startsWith("minecraft:crafting_")) { if(output.has("id") && !output.has("item"))output.add("item",output.remove("id")); }
             else {
-                if(!java.util.Set.of("id","count").containsAll(output.keySet()))throw new IllegalArgumentException("Minecraft 1.20.1 cooking outputs cannot represent these item properties.");
-                if(output.has("count") && output.get("count").getAsInt()!=1)throw new IllegalArgumentException("Minecraft 1.20.1 cooking recipes produce one item per operation.");
+                if(!java.util.Set.of("id","count").containsAll(output.keySet()))throw new IllegalArgumentException(net.vg.codex.advancement.Tr.m("Minecraft 1.20.1 cooking outputs cannot represent these item properties."));
+                if(output.has("count") && output.get("count").getAsInt()!=1)throw new IllegalArgumentException(net.vg.codex.advancement.Tr.m("Minecraft 1.20.1 cooking recipes produce one item per operation."));
                 if(output.has("id"))result.add("result",output.get("id"));
             }
         }

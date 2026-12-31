@@ -144,17 +144,18 @@ public final class QuestBoardBlock extends Block {
     //? if <1.21 {
     /*@Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return open(level);
+        return open(level, pos);
     }
     *///?} else {
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return open(level);
+        return open(level, pos);
     }
     //?}
 
-    private static InteractionResult open(Level level) {
+    private static InteractionResult open(Level level, BlockPos pos) {
         if (level.isClientSide()) openClient.run();
+        else level.playSound(null, pos, net.vg.codex.CodexSoundEvents.BOARD_USE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1F);
         return InteractionResult.SUCCESS;
     }
 }

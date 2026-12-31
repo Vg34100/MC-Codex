@@ -9,9 +9,9 @@ public final class QuestCriteria {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private QuestCriteria() { }
     public enum StatisticCategory {
-        CUSTOM("custom", "Custom"), MINED("mined", "Blocks mined"), CRAFTED("crafted", "Items crafted"),
-        USED("used", "Items used"), BROKEN("broken", "Items broken"), PICKED_UP("picked_up", "Items picked up"),
-        DROPPED("dropped", "Items dropped"), KILLED("killed", "Entities killed"), KILLED_BY("killed_by", "Killed by entities");
+        CUSTOM("custom", Tr.m("Custom")), MINED("mined", Tr.m("Blocks mined")), CRAFTED("crafted", Tr.m("Items crafted")),
+        USED("used", Tr.m("Items used")), BROKEN("broken", Tr.m("Items broken")), PICKED_UP("picked_up", Tr.m("Items picked up")),
+        DROPPED("dropped", Tr.m("Items dropped")), KILLED("killed", Tr.m("Entities killed")), KILLED_BY("killed_by", Tr.m("Killed by entities"));
         public final String key;
         public final String label;
         StatisticCategory(String key, String label) { this.key = key; this.label = label; }
@@ -24,29 +24,29 @@ public final class QuestCriteria {
 
 
     public enum CriterionType {
-        IMPOSSIBLE("minecraft:impossible", "Never (command only)", false, null),
-        TICK("minecraft:tick", "Instantly", false, null),
-        ITEM_OBTAINED("minecraft:inventory_changed", "Get an item", true, "minecraft:item_id"),
-        PLAYER_KILLED_ENTITY("minecraft:player_killed_entity", "Kill a mob", true, "minecraft:entity_type"),
-        ENTITY_KILLED_PLAYER("minecraft:entity_killed_player", "Get killed by a mob", true, "minecraft:entity_type"),
-        CHANGED_DIMENSION("minecraft:changed_dimension", "Enter a dimension", true, "minecraft:the_end"),
+        IMPOSSIBLE("minecraft:impossible", Tr.m("Never (command only)"), false, null),
+        TICK("minecraft:tick", Tr.m("Instantly"), false, null),
+        ITEM_OBTAINED("minecraft:inventory_changed", Tr.m("Get an item"), true, "minecraft:item_id"),
+        PLAYER_KILLED_ENTITY("minecraft:player_killed_entity", Tr.m("Kill a mob"), true, "minecraft:entity_type"),
+        ENTITY_KILLED_PLAYER("minecraft:entity_killed_player", Tr.m("Get killed by a mob"), true, "minecraft:entity_type"),
+        CHANGED_DIMENSION("minecraft:changed_dimension", Tr.m("Enter a dimension"), true, "minecraft:the_end"),
         // "minecraft:location" covers both - disambiguated by shape, not trigger id, in fromJson().
-        LOCATION_STRUCTURE("minecraft:location", "Find a structure", true, "minecraft:stronghold"),
-        LOCATION_BIOME("minecraft:location", "Visit a biome", true, "minecraft:jungle"),
-        ITEM_USED_ON_BLOCK("minecraft:item_used_on_block", "Use an item on a block", true, "minecraft:lodestone;minecraft:compass"),
-        RECIPE_CRAFTED("minecraft:recipe_crafted", "Craft an item", true, "minecraft:crafting_table"),
-        RECIPE_UNLOCKED("minecraft:recipe_unlocked", "Unlock a recipe", true, "minecraft:diamond_pickaxe"),
+        LOCATION_STRUCTURE("minecraft:location", Tr.m("Find a structure"), true, "minecraft:stronghold"),
+        LOCATION_BIOME("minecraft:location", Tr.m("Visit a biome"), true, "minecraft:jungle"),
+        ITEM_USED_ON_BLOCK("minecraft:item_used_on_block", Tr.m("Use an item on a block"), true, "minecraft:lodestone;minecraft:compass"),
+        RECIPE_CRAFTED("minecraft:recipe_crafted", Tr.m("Craft an item"), true, "minecraft:crafting_table"),
+        RECIPE_UNLOCKED("minecraft:recipe_unlocked", Tr.m("Unlock a recipe"), true, "minecraft:diamond_pickaxe"),
         // Vanilla triggers with one item or mob to pick. Blank means any (like vanilla's own advancements).
-        CONSUME_ITEM("minecraft:consume_item", "Eat or drink", true, "minecraft:apple"),
-        FISHED("minecraft:fishing_rod_hooked", "Catch with a fishing rod", true, "minecraft:cod"),
-        BRED_ANIMALS("minecraft:bred_animals", "Breed animals", true, "minecraft:cow"),
-        TAMED_ANIMAL("minecraft:tame_animal", "Tame an animal", true, "minecraft:wolf"),
-        VILLAGER_TRADE("minecraft:villager_trade", "Trade with a villager", true, "minecraft:emerald"),
-        ENCHANTED_ITEM("minecraft:enchanted_item", "Enchant an item", true, "minecraft:diamond_sword"),
-        FILLED_BUCKET("minecraft:filled_bucket", "Fill a bucket", true, "minecraft:water_bucket"),
-        SUBMIT_ITEMS("minecraft:impossible", "Deliver items", true, "minecraft:iron_ingot x16; minecraft:gold_ingot x8"),
-        STATISTIC("minecraft:impossible", "Reach a statistic", true, "custom|minecraft:animals_bred >= 100"),
-        CUSTOM(null, "Custom (JSON)", true, "{}");
+        CONSUME_ITEM("minecraft:consume_item", Tr.m("Eat or drink"), true, "minecraft:apple"),
+        FISHED("minecraft:fishing_rod_hooked", Tr.m("Catch with a fishing rod"), true, "minecraft:cod"),
+        BRED_ANIMALS("minecraft:bred_animals", Tr.m("Breed animals"), true, "minecraft:cow"),
+        TAMED_ANIMAL("minecraft:tame_animal", Tr.m("Tame an animal"), true, "minecraft:wolf"),
+        VILLAGER_TRADE("minecraft:villager_trade", Tr.m("Trade with a villager"), true, "minecraft:emerald"),
+        ENCHANTED_ITEM("minecraft:enchanted_item", Tr.m("Enchant an item"), true, "minecraft:diamond_sword"),
+        FILLED_BUCKET("minecraft:filled_bucket", Tr.m("Fill a bucket"), true, "minecraft:water_bucket"),
+        SUBMIT_ITEMS("minecraft:impossible", Tr.m("Deliver items"), true, "minecraft:iron_ingot x16; minecraft:gold_ingot x8"),
+        STATISTIC("minecraft:impossible", Tr.m("Reach a statistic"), true, "custom|minecraft:animals_bred >= 100"),
+        CUSTOM(null, Tr.m("Custom (JSON)"), true, "{}");
 
         public final String triggerId;
         public final String label;

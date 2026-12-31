@@ -3,6 +3,7 @@ package net.vg.codex.client.advancements;
 import com.google.gson.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -61,14 +62,14 @@ public final class QuestFeedback {
         if (success && action.equals("submit")) {
             for (var item : result.getAsJsonObject("items").entrySet()) lines.add("−" + item.getValue().getAsInt() + " " + ClientQuests.itemName(item.getKey()));
             JsonObject info = ClientQuests.info(id);
-            lines.add(flag(info, "ready") ? (flag(info, "all_claimed") ? "Delivery complete" : "Delivery complete · rewards ready") : ClientQuests.summary(info) + " delivered");
+            lines.add(flag(info, "ready") ? (flag(info, "all_claimed") ? T.s("Delivery complete") : T.s("Delivery complete · rewards ready")) : ClientQuests.summary(info) + " delivered");
         } else lines.add(success ? switch (action) {
-            case "accept" -> "Accepted"; case "claim" -> "Rewards claimed";
-            case "choice" -> "Story branch selected"; case "mailbox" -> "Stored rewards collected";
-            default -> result.get("message").getAsString();
-        } : result.get("message").getAsString());
+            case "accept" -> T.s("Accepted"); case "claim" -> T.s("Rewards claimed");
+            case "choice" -> T.s("Story branch selected"); case "mailbox" -> T.s("Stored rewards collected.");
+            default -> T.json(result, "message");
+        } : T.json(result, "message"));
         JsonObject info = ClientQuests.info(id);
-        if (success && action.equals("claim") && info.has("stored_rewards") && info.get("stored_rewards").getAsInt() > 0) lines.add("Inventory full · collect stored rewards in quest details");
+        if (success && action.equals("claim") && info.has("stored_rewards") && info.get("stored_rewards").getAsInt() > 0) lines.add(T.s("Inventory full · collect stored rewards in quest details"));
         notice(new Notice(title, lines, icon, success ? action.startsWith("claim") ? 0xFFFFD76A : 0xFF7BE3C0 : 0xFFE4B18B, System.nanoTime(), action.startsWith("claim") || action.equals("mailbox")));
     }
     /** The server says this player just finished a quest: jingle plus a notice in the corner. */
@@ -78,8 +79,8 @@ public final class QuestFeedback {
         var mc = Minecraft.getInstance(); var node = mc.getConnection().getAdvancements().getTree().get(id);
         ItemStack icon = node != null && node.advancement().display().isPresent() ? node.advancement().display().get().getIcon().create() : new ItemStack(net.minecraft.world.item.Items.BOOK);
         // This notice replaces the plain "objective complete" one for the same quest.
-        NOTICES.removeIf(n -> !n.reward && n.title.equals(title) && n.lines.equals(List.of("Obtain objective complete")));
-        notice(new Notice(title, List.of(rewards ? "Quest complete · rewards ready in the quest book" : "Quest complete"), icon, 0xFFFFD76A, System.nanoTime(), true));
+        NOTICES.removeIf(n -> !n.reward && n.title.equals(title) && n.lines.equals(List.of(T.s("Obtain objective complete"))));
+        notice(new Notice(title, List.of(rewards ? T.s("Quest complete · rewards ready in the quest book") : T.s("Quest complete")), icon, 0xFFFFD76A, System.nanoTime(), true));
     }
     public static void nativeProgress(net.minecraft.client.multiplayer.ClientAdvancements tree, net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket packet) {
         if (packet.shouldReset()) NATIVE.clear();
@@ -100,8 +101,8 @@ public final class QuestFeedback {
             pulse(id, progress.isDone() ? "complete" : "obtain", changed);
             // The server's "Quest complete" notice for this quest usually lands first; don't repeat it.
             String questTitle = display.getTitle().getString();
-            if (progress.isDone() && NOTICES.stream().anyMatch(n -> n.reward && n.title.equals(questTitle) && n.lines.get(0).startsWith("Quest complete"))) continue;
-            String detail = progress.isDone() ? "Obtain objective complete" : "Obtain progress · " + count + " / " + node.advancement().requirements().names().size() + " requirements";
+            if (progress.isDone() && NOTICES.stream().anyMatch(n -> n.reward && n.title.equals(questTitle) && (n.lines.get(0).equals(T.s("Quest complete")) || n.lines.get(0).equals(T.s("Quest complete · rewards ready in the quest book"))))) continue;
+            String detail = progress.isDone() ? T.s("Obtain objective complete") : T.f("Obtain progress · %s / %s requirements", count, node.advancement().requirements().names().size());
             notice(new Notice(display.getTitle().getString(), List.of(detail), BuiltInRegistries.ITEM.getValue(items.get(0)).getDefaultInstance(), 0xFF9CE4BB, System.nanoTime(), false));
         }
     }
@@ -120,6 +121,7 @@ public final class QuestFeedback {
         switch (action) {
             case "claim", "claim_all" -> { CodexSounds.stamp(); return; }
             case "accept" -> { CodexSounds.sign(); return; }
+            case "submit" -> { CodexSounds.deliver(); return; }
             default -> { }
         }
         // The jingle already played when the quest finished; reopening the book only gets the soft pickup.
@@ -155,13 +157,14 @@ public final class QuestFeedback {
             }
             int height = 20 + lines.size() * 10, y = bottom - height;
             if (y < 8) break;
-            g.fill(x, y, x + width, bottom, alpha(0xC51C2526, opacity));
-            g.fill(x, y, x + 2, bottom, alpha(notice.color, opacity));
+            // Vanilla toast frame (nine-slice copy of toast/advancement), so it reads like Minecraft's own toasts.
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, NOTICE_SPRITE, x, y, width, bottom - y, alpha(0xFFFFFFFF, opacity));
             g.fakeItem(notice.icon, x + 8, y + 9);
             g.text(mc.font, mc.font.plainSubstrByWidth(notice.title, width - 38), x + 32, y + 6, alpha(0xFFFFFFFF, opacity), false);
             for (int i = 0; i < lines.size(); i++) g.text(mc.font, lines.get(i), x + 32, y + 18 + i * 10, alpha(notice.color, opacity), false);
             bottom = y - 5;
         }
     }
+    private static final Identifier NOTICE_SPRITE = Identifier.fromNamespaceAndPath("codex", "toast/notice");
     private static int alpha(int color, float opacity) { return (Math.max(4, Math.round((color >>> 24) * opacity)) << 24) | (color & 0xFFFFFF); }
 }

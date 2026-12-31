@@ -27,10 +27,14 @@ public final class ModMainForge {
             var item = new net.vg.codex.block.QuestBookItem(); net.vg.codex.block.QuestBookItem.ITEM = item; return item;
         });
         items.register(bus);
+        var sounds = net.minecraftforge.registries.DeferredRegister.create(net.minecraft.core.registries.Registries.SOUND_EVENT, ModMain.MOD_ID);
+        net.vg.codex.CodexSoundEvents.ALL.forEach((path, event) -> sounds.register(path, () -> event));
+        sounds.register(bus);
         bus.addListener((net.minecraftforge.event.BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(net.vg.codex.block.QuestBoardItem.ITEM);
             if (event.getTabKey() == net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(net.vg.codex.block.QuestBookItem.ITEM);
         });
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) net.vg.codex.forge.compat.CodexForgeConfigScreen.register();
         ModMain.init();
     }
 }
