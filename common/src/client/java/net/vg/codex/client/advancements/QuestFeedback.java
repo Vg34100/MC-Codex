@@ -140,6 +140,8 @@ public final class QuestFeedback {
     public static void render(GuiGraphicsExtractor g, int bottomLimit) {
         var mc = Minecraft.getInstance();
         if (!CodexClientSettings.notices || mc.player == null || mc.options.hideGui) return;
+        // Above the screen's own widgets and text, which older versions draw in a batch after this.
+        if (ChapterFeedback.active() || !NOTICES.isEmpty()) g.nextStratum();
         ChapterFeedback.render(g);
         long now = System.nanoTime(); NOTICES.removeIf(n -> now - n.at > 4_500_000_000L);
         int width = Math.min(230, mc.getWindow().getGuiScaledWidth() - 20), bottom = Math.min(bottomLimit, mc.getWindow().getGuiScaledHeight() - 12);

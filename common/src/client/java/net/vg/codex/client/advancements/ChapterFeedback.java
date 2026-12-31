@@ -26,5 +26,6 @@ public final class ChapterFeedback {
         g.blitSprite(RenderPipelines.GUI_TEXTURED,SPRITE,x,y,w,44,(a<<24)|0xFFFFFF);g.fakeItem(icon,x+10,y+14);
         g.text(mc.font,mc.font.plainSubstrByWidth(title,w-50),x+34,y+9,(a<<24)|0xFFE1A1,false);g.text(mc.font,mc.font.plainSubstrByWidth(subtitle,w-50),x+34,y+25,(a<<24)|0xFFFFFF,false);
     }
+    public static boolean active(){return started!=0;}
     public static void clear(){started=0;}
 }
