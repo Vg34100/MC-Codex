@@ -58,6 +58,8 @@ base { archivesName = "${rootProject.archives_name}-${loader}-${minecraftVersion
 repositories {
     maven { url 'https://maven.terraformersmc.com/releases/' }
     maven { url 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+    maven { url 'https://maven.shedaniel.me/'; content { includeGroup 'me.shedaniel'; includeGroup 'me.shedaniel.cloth' } }
+    maven { url 'https://maven.terraformersmc.com/'; content { includeGroup 'dev.emi' } }
     maven { url 'https://maven.neoforged.net/releases/' }
     maven { url 'https://maven.minecraftforge.net/' }
     maven { url 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
@@ -175,6 +177,17 @@ dependencies {
     if (!nativeNeoForge) modDependency("dev.architectury:architectury-${loader}:${required('architectury_api_version')}")
     def jeiVersion=matrix.getProperty('jei_version')
     if (jeiVersion) add(legacy ? 'modCompileOnly' : 'compileOnly', "mezz.jei:jei-${minecraftVersion}-common-api:${jeiVersion}")
+    // Optional Mod Menu "Configure" button (Fabric). Compile only, never bundled.
+    if (isFabric && matrix.getProperty('modmenu_version')) add(legacy ? 'modCompileOnly' : 'compileOnly', "com.terraformersmc:modmenu:${required('modmenu_version')}") { transitive = false }
+    // Optional REI/EMI: recipe keys on quest book items. Compile only, never bundled.
+    def reiVersion=matrix.getProperty('rei_version')
+    if (reiVersion) {
+        add(legacy ? 'modCompileOnly' : 'compileOnly', "me.shedaniel:RoughlyEnoughItems-api-${loader}:${reiVersion}") { transitive = false }
+        compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+    }
+    def emiVersion=matrix.getProperty('emi_version')
+    // EMI's xplat API is published in Mojang names: plain compileOnly, no remapping. EMI has no release after 1.21.1.
+    if (emiVersion) compileOnly "dev.emi:emi-xplat-mojmap:${emiVersion}:api"
     // Optional Jade look-at tooltip for quest boards; never bundled.
     def jadeVersion=matrix.getProperty('jade_version')
     if (jadeVersion) add(legacy ? 'modCompileOnly' : 'compileOnly', "maven.modrinth:jade:${jadeVersion}")
