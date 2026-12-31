@@ -1,5 +1,6 @@
 package net.vg.codex.client.advancements;
 
+import net.vg.codex.advancement.Tr;
 import com.google.gson.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -70,17 +71,17 @@ public final class ClientTabSummaries {
         var heading=title.copy().withStyle(ChatFormatting.BOLD);
         if(finished(t))heading.withStyle(ChatFormatting.GOLD);
         lines.add(heading);if((t.size() == 0))return lines;
-        lines.add(Component.literal(t.get("completed").getAsInt()+" / "+t.get("total").getAsInt()+" quests finished").withStyle(ChatFormatting.GRAY));
-        if(finished(t))lines.add(Component.literal("Chapter finished").withStyle(ChatFormatting.GOLD,ChatFormatting.ITALIC));
+        lines.add(Component.literal(T.f("%s / %s quests finished",t.get("completed").getAsInt(),t.get("total").getAsInt())).withStyle(ChatFormatting.GRAY));
+        if(finished(t))lines.add(Component.literal(T.s("Chapter finished")).withStyle(ChatFormatting.GOLD,ChatFormatting.ITALIC));
         else {
-            action(lines,t,"rewards","quest with rewards to claim","quests with rewards to claim",ChatFormatting.GOLD);
-            action(lines,t,"acceptance","quest ready to accept","quests ready to accept",ChatFormatting.GREEN);
-            action(lines,t,"choices","story decision waiting","story decisions waiting",ChatFormatting.LIGHT_PURPLE);
-            if(!t.get("attention").getAsBoolean())lines.add(Component.literal("In progress").withStyle(ChatFormatting.DARK_GRAY,ChatFormatting.ITALIC));
+            action(lines,t,"rewards",Tr.m("%s quest with rewards to claim"),Tr.m("%s quests with rewards to claim"),ChatFormatting.GOLD);
+            action(lines,t,"acceptance",Tr.m("%s quest ready to accept"),Tr.m("%s quests ready to accept"),ChatFormatting.GREEN);
+            action(lines,t,"choices",Tr.m("%s story decision waiting"),Tr.m("%s story decisions waiting"),ChatFormatting.LIGHT_PURPLE);
+            if(!t.get("attention").getAsBoolean())lines.add(Component.literal(T.s("In progress")).withStyle(ChatFormatting.DARK_GRAY,ChatFormatting.ITALIC));
         }
         return lines;
     }
     private static void action(List<Component> lines,JsonObject t,String key,String one,String many,ChatFormatting color) {
-        if(t.has(key) && t.get(key).getAsInt()>0){int count=t.get(key).getAsInt();lines.add(Component.literal(count+" "+(count==1?one:many)).withStyle(color));}
+        if(t.has(key) && t.get(key).getAsInt()>0){int count=t.get(key).getAsInt();lines.add(Component.literal(T.n(count,one,many)).withStyle(color));}
     }
 }

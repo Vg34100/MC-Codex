@@ -43,7 +43,36 @@ public final class CodexSounds {
         long now = System.nanoTime();
         if (now - pageAt < 150_000_000L) return;
         pageAt = now;
-        play(SoundEvents.BOOK_PAGE_TURN, 0.95F + (float) Math.random() * 0.15F, 0.6F);
+        play(net.vg.codex.CodexSoundEvents.BOOK_PAGE, 0.97F + (float) Math.random() * 0.08F, 0.6F);
+    }
+
+    /** Opening the quest book: the cover drops open, then a page settles. */
+    public static void open() {
+        long now = System.nanoTime();
+        if (now - pageAt < 150_000_000L) return;
+        pageAt = now;
+        play(net.vg.codex.CodexSoundEvents.BOOK_OPEN, 1F, 0.55F);
+        later(3, net.vg.codex.CodexSoundEvents.BOOK_PAGE, 1.1F, 0.4F);
+    }
+
+    /** Chapter celebration: a small bell, a rising bell arpeggio and a chime that rings out. */
+    public static void chapter() {
+        if (!CodexClientSettings.sounds) return;
+        jingleAt = System.nanoTime();
+        SoundEvent bell = SoundEvents.NOTE_BLOCK_BELL.value(), chime = SoundEvents.NOTE_BLOCK_CHIME.value();
+        play(net.vg.codex.CodexSoundEvents.CHAPTER_COMPLETE, 1F, 0.6F);
+        later(4, bell, note(13), 0.4F);
+        later(7, bell, note(17), 0.4F);
+        later(10, bell, note(20), 0.45F);
+        later(14, bell, note(25), 0.5F);
+        later(14, chime, note(25), 0.4F);
+        later(18, SoundEvents.AMETHYST_BLOCK_CHIME, 1.2F, 0.8F);
+    }
+
+    /** Items handed in for a delivery task. */
+    public static void deliver() {
+        play(net.vg.codex.CodexSoundEvents.DELIVER, 1F, 0.7F);
+        later(2, SoundEvents.ITEM_PICKUP, 0.8F, 0.25F);
     }
 
     private static SimpleSoundInstance lastBlip;

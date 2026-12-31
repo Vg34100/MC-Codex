@@ -78,7 +78,7 @@ public final class QuestTransactions {
             return awarded;
         } catch (RuntimeException e) {
             LOGGER.error("Failed to claim {} for {}", id, player.getScoreboardName(), e);
-            player.sendSystemMessage(Component.literal("Codex: reward could not be claimed; see server log."));
+            player.sendSystemMessage(Tr.c("Codex: reward could not be claimed; see server log."));
             return 0;
         }
     }

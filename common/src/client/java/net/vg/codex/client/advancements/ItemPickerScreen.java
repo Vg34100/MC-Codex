@@ -28,7 +28,7 @@ public final class ItemPickerScreen extends CodexScreen {
     private int panelWidth;
 
     public ItemPickerScreen(Screen parent, Consumer<Identifier> selected) {
-        super(Component.literal("Select Item"));
+        super(Component.literal(T.s("Select Item")));
         this.parent = parent;
         this.selected = selected;
     }
@@ -38,7 +38,7 @@ public final class ItemPickerScreen extends CodexScreen {
         left = (width - panelWidth) / 2;
         top = 30;
         rows = Math.max(1, Math.min(9, (height - 116) / 24));
-        EditBox search = addRenderableWidget(new EditBox(font, left, top, panelWidth, 20, Component.literal("Search items")));
+        EditBox search = addRenderableWidget(new EditBox(font, left, top, panelWidth, 20, Component.literal(T.s("Search items"))));
         search.setMaxLength(256);
         search.setValue(query);
         search.setResponder(value -> { query = value; page = 0; refresh(); });
@@ -63,7 +63,7 @@ public final class ItemPickerScreen extends CodexScreen {
         int footer = top + 32 + rows * 24;
         addRenderableWidget(Button.builder(Component.literal("<"), b -> { if (page > 0) { page--; refresh(); } }).bounds(left, footer, 32, 20).build()).active = page > 0;
         addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; refresh(); }).bounds(left + 36, footer, 32, 20).build()).active = start + rows < matches.size();
-        addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose()).bounds(left + panelWidth - 90, footer, 90, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(T.s("Cancel")), b -> onClose()).bounds(left + panelWidth - 90, footer, 90, 20).build());
     }
 
     @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {

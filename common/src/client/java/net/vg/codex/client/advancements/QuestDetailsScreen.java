@@ -67,35 +67,35 @@ public final class QuestDetailsScreen extends CodexScreen {
         textY = top + 42; rowsY = textY + textHeight + 8; rewardsY = rowsY + rowsHeight;
 
         int footer = top + panelHeight - 30;
-        back = addRenderableWidget(Button.builder(Component.literal("Back"), b -> onClose()).bounds(0, footer, 60, 20).build());
-        accept = addRenderableWidget(Button.builder(Component.literal("Accept Quest"), b -> ClientQuests.action(id, "accept", "")).bounds(0, footer, 60, 20).build());
-        claim = addRenderableWidget(Button.builder(Component.literal("Claim Rewards"), b -> ClientQuests.action(id, "claim", "")).bounds(0, footer, 60, 20).build());
-        retry = addRenderableWidget(Button.builder(Component.literal("Retry Loading"), b -> { loadingTicks = 0; ClientQuests.retry(id); update(); }).bounds(0, footer, 60, 20).build());
-        stored = addRenderableWidget(Button.builder(Component.literal("Collect Stored"), b -> ClientQuests.action(id, "mailbox", "")).bounds(0, footer, 60, 20).build());
+        back = addRenderableWidget(Button.builder(Component.literal(T.s("Back")), b -> onClose()).bounds(0, footer, 60, 20).build());
+        accept = addRenderableWidget(Button.builder(Component.literal(T.s("Accept Quest")), b -> ClientQuests.action(id, "accept", "")).bounds(0, footer, 60, 20).build());
+        claim = addRenderableWidget(Button.builder(Component.literal(T.s("Claim Rewards")), b -> ClientQuests.action(id, "claim", "")).bounds(0, footer, 60, 20).build());
+        retry = addRenderableWidget(Button.builder(Component.literal(T.s("Retry Loading")), b -> { loadingTicks = 0; ClientQuests.retry(id); update(); }).bounds(0, footer, 60, 20).build());
+        stored = addRenderableWidget(Button.builder(Component.literal(T.s("Collect Stored")), b -> ClientQuests.action(id, "mailbox", "")).bounds(0, footer, 60, 20).build());
         if (loaded) {
             List<JsonObject> deliveries = new ArrayList<>();
             for (JsonElement value : info.getAsJsonArray("tasks")) { JsonObject task = value.getAsJsonObject(); if (task.has("items")) deliveries.add(task); }
             if (!deliveries.isEmpty()) {
-                Button submit = addRenderableWidget(Button.builder(Component.literal(deliveries.size() == 1 ? "Submit Items" : "Choose Delivery…"), b -> {
+                Button submit = addRenderableWidget(Button.builder(Component.literal(deliveries.size() == 1 ? T.s("Submit Items") : T.s("Choose Delivery…")), b -> {
                     if (deliveries.size() == 1) ClientQuests.action(id, "submit", deliveries.get(0).get("criterion").getAsString());
                     else {
                         Map<Identifier, JsonObject> options = new LinkedHashMap<>();
                         for (int i = 0; i < deliveries.size(); i++) options.put(Identifier.fromNamespaceAndPath("codex", "delivery/" + i), deliveries.get(i));
-                        minecraft.setScreen(new IdentifierSelectionScreen(this, "Choose Delivery", options.keySet(),
+                        minecraft.setScreen(new IdentifierSelectionScreen(this, T.s("Choose a Delivery"), options.keySet(),
                                 key -> { JsonObject task = options.get(key); return Component.literal(task.get("criterion").getAsString().replace('_', ' ') + " • " + task.getAsJsonArray("items").size() + " requirements"); },
                                 key -> ClientQuests.action(id, "submit", options.get(key).get("criterion").getAsString())));
                     }
                 }).bounds(0, footer, 60, 20).build());
-                submit.setTooltip(Tooltip.create(Component.literal("Takes the matching items from your inventory. Partial deliveries count.")));
+                submit.setTooltip(Tooltip.create(Component.literal(T.s("Takes the matching items from your inventory. Partial deliveries count."))));
                 submissions.add(submit);
             }
         }
         boolean hasStory = loaded && info.getAsJsonObject("definition").has("dialogue");
-        story = addRenderableWidget(Button.builder(Component.literal("Story"), b -> minecraft.setScreen(parent instanceof StoryChoicesScreen s && s.id.equals(id) ? parent : new StoryChoicesScreen(this, id))).bounds(0, footer, 60, 20).build());
+        story = addRenderableWidget(Button.builder(Component.literal(T.s("Story")), b -> minecraft.setScreen(parent instanceof StoryChoicesScreen s && s.id.equals(id) ? parent : new StoryChoicesScreen(this, id))).bounds(0, footer, 60, 20).build());
         story.visible = hasStory;
-        pin = addRenderableWidget(Button.builder(Component.literal(CodexClientSettings.pins.contains(id) ? "Unpin" : "Pin"), b -> { CodexClientSettings.pin(id); rebuildWidgets(); }).bounds(0, footer, 60, 20).build());
-        pin.setTooltip(Tooltip.create(Component.literal("Show this quest's progress on screen while you play.")));
-        rewardPreview = addRenderableWidget(Button.builder(Component.literal("Preview"), b -> {
+        pin = addRenderableWidget(Button.builder(Component.literal(CodexClientSettings.pins.contains(id) ? T.s("Unpin") : T.s("Pin")), b -> { CodexClientSettings.pin(id); rebuildWidgets(); }).bounds(0, footer, 60, 20).build());
+        pin.setTooltip(Tooltip.create(Component.literal(T.s("Show this quest's progress on screen while you play."))));
+        rewardPreview = addRenderableWidget(Button.builder(Component.literal(T.s("Preview")), b -> {
             JsonObject current = ClientQuests.info(id);
             JsonObject r = current.has("rewards") ? current.getAsJsonObject("rewards") : ClientAdvancementRewards.forAdvancement(id);
             if (r != null) minecraft.setScreen(new RewardPreviewScreen(this, id, r, ClientClaimableRewards.contains(id) || current.has("claimable") && current.get("claimable").getAsBoolean()));
@@ -136,8 +136,8 @@ public final class QuestDetailsScreen extends CodexScreen {
         // Accept only shows when it does something, or to say why the next cycle is not open yet.
         accept.visible = managed && (canAccept || done && QuestDefinitions.repeat(q) && !canClaim);
         accept.active = canAccept;
-        accept.setMessage(Component.literal(!accepted ? "Accept Quest" : wait > 0 ? "Again in " + ClientQuests.waitText(wait)
-                : info.has("cycle_claimed") && !info.get("cycle_claimed").getAsBoolean() ? "Waiting for party" : "Start Again"));
+        accept.setMessage(Component.literal(!accepted ? T.s("Accept Quest") : wait > 0 ? T.f("Again in %s", ClientQuests.waitText(wait))
+                : info.has("cycle_claimed") && !info.get("cycle_claimed").getAsBoolean() ? T.s("Waiting for party") : T.s("Start Again")));
         claim.visible = canClaim; claim.active = canClaim;
         stored.visible = info.has("stored_rewards") && info.get("stored_rewards").getAsInt() > 0;
         boolean canSubmit = unlocked && info.get("eligible").getAsBoolean() && (!managed || accepted && !done);
@@ -153,20 +153,20 @@ public final class QuestDetailsScreen extends CodexScreen {
         StringBuilder text = new StringBuilder();
         if (info.size() == 0) {
             JsonObject cached = ClientQuests.presentation(id);
-            if (cached.has("reason")) text.append(cached.get("reason").getAsString()).append("\n\n");
-            text.append(description.getString()).append("\n\n").append(loadingTicks < 60 ? "Loading…" : "This is taking a while. Retry Loading asks again.");
+            if (cached.has("reason")) text.append(T.json(cached, "reason")).append("\n\n");
+            text.append(description.getString()).append("\n\n").append(loadingTicks < 60 ? T.s("Loading…") : T.s("This is taking a while. Retry Loading asks again."));
             lines = wrap(text.toString()); return;
         }
         JsonObject q = info.getAsJsonObject("definition"), s = info.getAsJsonObject("state");
         if (!info.get("unlocked").getAsBoolean()) {
             JsonObject cached = ClientQuests.presentation(id);
-            text.append(cached.has("reason") ? cached.get("reason").getAsString() : "This quest is locked.").append("\n\n");
+            text.append(cached.has("reason") ? T.json(cached, "reason") : T.s("This quest is locked.")).append("\n\n");
         }
         String page = info.get("ready").getAsBoolean() ? "complete" : QuestDefinitions.flag(s, "accepted") ? "progress" : "intro";
         String said = "";
         if (q.has("dialogue")) {
             JsonObject d = q.getAsJsonObject("dialogue");
-            if (d.has(page)) said = d.get(page).getAsString();
+            if (d.has(page)) said = T.quest(d.get(page).getAsString());
         }
         text.append(said.isEmpty() ? description.getString() : said);
         if (info.has("shared") && info.get("shared").getAsBoolean()) {
@@ -174,12 +174,12 @@ public final class QuestDetailsScreen extends CodexScreen {
             boolean each = info.has("individual_rewards") && info.get("individual_rewards").getAsBoolean()
                     || !QuestDefinitions.flag(s, "accepted") && q.has("repeat") && q.getAsJsonObject("repeat").has("rewards") && q.getAsJsonObject("repeat").get("rewards").getAsString().equals("each");
             int party = ClientQuests.partyMembers().size();
-            text.append("\n\n").append(party < 2 ? "Party quest. You can do it alone, or invite players with the Party button."
-                    : each ? "Party quest. Progress is shared. Everyone claims their own reward." : "Party quest. Progress is shared. One reward for the whole party.");
-            if (!info.get("eligible").getAsBoolean()) text.append(" You joined after this round started, so you're in from the next one.");
+            text.append("\n\n").append(party < 2 ? T.s("Party quest. You can do it alone, or invite players with the Party button.")
+                    : each ? T.s("Party quest. Progress is shared. Everyone claims their own reward.") : T.s("Party quest. Progress is shared. One reward for the whole party."));
+            if (!info.get("eligible").getAsBoolean()) text.append(" ").append(T.s("You joined after this round started, so you're in from the next one."));
             if (s.has("contributions")) {
                 JsonObject c = s.getAsJsonObject("contributions"); String who = minecraft.player.getUUID().toString();
-                text.append(" You've delivered ").append(c.has(who) ? c.get(who).getAsInt() : 0).append(".");
+                text.append(" ").append(T.f("You've delivered %s.", c.has(who) ? c.get(who).getAsInt() : 0));
             }
         }
         lines = wrap(text.toString());
@@ -219,16 +219,16 @@ public final class QuestDetailsScreen extends CodexScreen {
 
     /** One short status line for the header. */
     private String status(JsonObject info) {
-        if (info.size() == 0) return "Loading…";
-        if (!info.get("unlocked").getAsBoolean()) return "Locked";
+        if (info.size() == 0) return T.s("Loading…");
+        if (!info.get("unlocked").getAsBoolean()) return T.s("Locked");
         JsonObject q = info.getAsJsonObject("definition"), s = info.getAsJsonObject("state");
         long wait = info.has("available_in") ? info.get("available_in").getAsLong() : 0;
         if (info.get("ready").getAsBoolean()) {
-            if (!info.get("all_claimed").getAsBoolean() && !rewards.isEmpty()) return "Rewards ready";
-            return QuestDefinitions.repeat(q) && wait > 0 ? "Done · again in " + ClientQuests.waitText(wait) : "Done";
+            if (!info.get("all_claimed").getAsBoolean() && !rewards.isEmpty()) return T.s("Rewards ready");
+            return QuestDefinitions.repeat(q) && wait > 0 ? T.f("Done · again in %s", ClientQuests.waitText(wait)) : T.s("Done");
         }
-        if (QuestDefinitions.managedLocal(q) && !QuestDefinitions.flag(s, "accepted")) return "Not started";
-        return "In progress";
+        if (QuestDefinitions.managedLocal(q) && !QuestDefinitions.flag(s, "accepted")) return T.s("Not started");
+        return T.s("In progress");
     }
 
     @Override public void tick() {
@@ -251,7 +251,8 @@ public final class QuestDetailsScreen extends CodexScreen {
         g.fakeItem(icon, left + 14, top + 11);
         String status = status(info);
         int chipWidth = font.width(status) + 10, chipX = left + size - 14 - chipWidth;
-        int chipColor = status.startsWith("Rewards") ? 0xFF3C6B2E : status.startsWith("Done") ? 0xFF3A4A5A : status.equals("Locked") ? 0xFF5A3A33 : 0xFF4A4A3A;
+        boolean unlocked = info.size() > 0 && info.get("unlocked").getAsBoolean(), ready = unlocked && info.get("ready").getAsBoolean();
+        int chipColor = status.equals(T.s("Rewards ready")) ? 0xFF3C6B2E : ready ? 0xFF3A4A5A : info.size() > 0 && !unlocked ? 0xFF5A3A33 : 0xFF4A4A3A;
         g.fill(chipX, top + 13, chipX + chipWidth, top + 25, chipColor);
         g.text(font, status, chipX + 5, top + 15, 0xFFF1F1E7, false);
         g.text(font, font.plainSubstrByWidth(title.getString(), chipX - left - 44), left + 36, top + 15, 0xFFE4C76A, false);
@@ -261,7 +262,7 @@ public final class QuestDetailsScreen extends CodexScreen {
         for (int i = 0; i < Math.min(lines.size(), maxText); i++) g.text(font, lines.get(i), left + 16, textY + i * 11, 0xFFE6E6DA, false);
 
         if (!rows.isEmpty()) {
-            g.text(font, "Objectives", left + 16, rowsY, 0xFFB6B9AD, false);
+            g.text(font, T.s("Objectives"), left + 16, rowsY, 0xFFB6B9AD, false);
             int ry = rowsY + 14, barWidth = 70;
             for (Row row : rows) {
                 if (ry + 18 > top + panelHeight - 34) break;
@@ -283,7 +284,7 @@ public final class QuestDetailsScreen extends CodexScreen {
         }
 
         if (!rewards.isEmpty()) {
-            g.text(font, "Rewards", left + 16, rewardsY + 3, 0xFFB6B9AD, false);
+            g.text(font, T.s("Rewards"), left + 16, rewardsY + 3, 0xFFB6B9AD, false);
             int rx = left + 16, ry = rewardsY + 16;
             for (JsonObject reward : rewards) {
                 if (rx + 18 > left + size - 16) break;

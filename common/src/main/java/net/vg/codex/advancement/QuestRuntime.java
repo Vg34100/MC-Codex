@@ -238,10 +238,10 @@ public final class QuestRuntime {
             java.util.List<String> names = new java.util.ArrayList<>();
             if (need.isJsonArray()) for (JsonElement any : need.getAsJsonArray()) names.add(questTitle(p, any.getAsString()));
             else names.add(questTitle(p, need.getAsString()));
-            out.addProperty("reason", "Locked. Finish " + String.join(" or ", names) + " first.");
+            Tr.put(out, "reason", Tr.m("Locked. Finish %s first."), String.join(" / ", names));
         }
-        else if (!unlocked) out.addProperty("reason", excluded ? "Unavailable: you chose the other story branch." : "Choose this story branch first.");
-        else if (!eligible) out.addProperty("reason", "You joined after this round started. You can take part in the next one.");
+        else if (!unlocked) Tr.put(out, "reason", excluded ? Tr.m("Unavailable: you chose the other story branch.") : Tr.m("Choose this story branch first."));
+        else if (!eligible) Tr.put(out, "reason", Tr.m("You joined after this round started. You can take part in the next one."));
         return out;
     }
     public static JsonObject info(ServerPlayer p, Identifier id) {
@@ -254,15 +254,16 @@ public final class QuestRuntime {
             JsonObject choice=c.getAsJsonObject(); availability.addProperty(choice.get("id").getAsString(), QuestConditions.available(p,choice));
         }
         info.add("choice_availability",availability);
-        JsonObject reasons=new JsonObject();
+        JsonObject reasons=new JsonObject(), reasonsTr=new JsonObject();
         if (q.has("dialogue") && q.getAsJsonObject("dialogue").has("choices")) for (JsonElement value:q.getAsJsonObject("dialogue").getAsJsonArray("choices")) {
-            JsonObject choice=value.getAsJsonObject(); if (!choice.has("when")) continue; StringBuilder reason=new StringBuilder("Requires all groups:\n");
-            for(JsonElement group:choice.getAsJsonArray("when")){java.util.List<String> alternatives=new java.util.ArrayList<>();for(JsonElement rule:group.getAsJsonArray()){
+            JsonObject choice=value.getAsJsonObject(); if (!choice.has("when")) continue; StringBuilder reason=new StringBuilder("Requires all groups:\n"); com.google.gson.JsonArray groupsTr=new com.google.gson.JsonArray();
+            for(JsonElement group:choice.getAsJsonArray("when")){java.util.List<String> alternatives=new java.util.ArrayList<>();com.google.gson.JsonArray altTr=new com.google.gson.JsonArray();groupsTr.add(altTr);for(JsonElement rule:group.getAsJsonArray()){
                 JsonObject c=rule.getAsJsonObject();Identifier target=Identifier.parse(c.get("quest").getAsString());var h=p.level().getServer().getAdvancements().get(target);String name=h!=null&&h.value().display().isPresent()?h.value().display().get().getTitle().getString():target.toString();
                 alternatives.add((QuestDefinitions.flag(c,"negate")?"NOT ":"")+c.get("state").getAsString().replace('_',' ')+": "+name);
-            }reason.append("• ").append(String.join(" OR ",alternatives)).append('\n');}reasons.addProperty(choice.get("id").getAsString(),reason.toString());
+                JsonObject alt=new JsonObject();alt.addProperty("negate",QuestDefinitions.flag(c,"negate"));alt.addProperty("state",c.get("state").getAsString());alt.addProperty("name",name);altTr.add(alt);
+            }reason.append("• ").append(String.join(" OR ",alternatives)).append('\n');}reasons.addProperty(choice.get("id").getAsString(),reason.toString());reasonsTr.add(choice.get("id").getAsString(),groupsTr);
         }
-        info.add("choice_reasons",reasons);
+        info.add("choice_reasons",reasons);info.add("choice_reasons_tr",reasonsTr);
         info.addProperty("claimable", CodexQuestIO.readClaimableRewards(AdvancementPackSync.externalPackDir()).containsKey(id));
         info.add("definition", q); info.add("state", s); info.addProperty("unlocked", unlocked(p, q));
         info.addProperty("ready", ready(p, id)); info.addProperty("all_claimed", allClaimed(p, id)); info.addProperty("cycle_claimed",cycleClaimed(p,id)); info.addProperty("individual_rewards",QuestCycles.individual(p,id));

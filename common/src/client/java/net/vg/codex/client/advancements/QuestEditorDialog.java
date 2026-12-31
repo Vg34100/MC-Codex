@@ -29,13 +29,13 @@ abstract class QuestEditorDialog extends CodexScreen {
         int y = top + panelHeight - 32;
         addRenderableWidget(Button.builder(Component.literal(saveLabel), b -> {
             try { save.run(); minecraft.setScreen(parent); }
-            catch (RuntimeException invalid) { error = invalid.getMessage() == null ? "Invalid value" : invalid.getMessage(); }
+            catch (RuntimeException invalid) { error = invalid.getMessage() == null ? T.s("Invalid value") : invalid.getMessage(); }
         }).bounds(left + 12, y, buttonWidth, 20).build());
-        if (remove != null) addRenderableWidget(Button.builder(Component.literal("Remove"), b -> {
+        if (remove != null) addRenderableWidget(Button.builder(Component.literal(T.s("Remove")), b -> {
             try { remove.run(); minecraft.setScreen(parent); }
             catch (RuntimeException invalid) { error = invalid.getMessage(); }
         }).bounds(left + 18 + buttonWidth, y, buttonWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose())
+        addRenderableWidget(Button.builder(Component.literal(T.s("Cancel")), b -> onClose())
                 .bounds(left + 12 + (buttonWidth + 6) * (count - 1), y, buttonWidth, 20).build());
     }
 

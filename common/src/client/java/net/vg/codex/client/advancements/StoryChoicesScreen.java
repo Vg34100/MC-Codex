@@ -1,5 +1,6 @@
 package net.vg.codex.client.advancements;
 
+import net.vg.codex.advancement.Tr;
 import com.google.gson.*;
 import java.util.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -56,7 +57,7 @@ final class StoryChoicesScreen extends CodexScreen {
             // An authoritative snapshot confirms success even if a separate result arrived late.
             String expected = pending.startsWith("choice:") ? "choice" : pending;
             status = acknowledged && result.has("action") && result.get("action").getAsString().equals(expected)
-                    ? result.get("message").getAsString() : "";
+                    ? T.json(result, "message") : "";
             pending = ""; confirmation = ""; recovering = false;
         }
         if (!pending.isEmpty() && acknowledged && result.has("action")
@@ -64,13 +65,13 @@ final class StoryChoicesScreen extends CodexScreen {
             pending = "";
             recovering = false;
             confirmation = "";
-            status = result.get("message").getAsString();
+            status = T.json(result, "message");
         }
         if (!confirmation.isEmpty() && info.has("request") && info.get("request").getAsString().equals(confirmation)) {
             pending = "";
             recovering = false;
             confirmation = "";
-            status = "Quest status refreshed.";
+            status = T.s("Quest status refreshed.");
         }
         if (!layoutKey(info).equals(shown) || acknowledged) rebuildWidgets();
     }
@@ -93,18 +94,18 @@ final class StoryChoicesScreen extends CodexScreen {
     }
 
     private String passage(JsonObject info) {
-        if ((info.size() == 0)) return "Loading the story…";
+        if ((info.size() == 0)) return T.s("Loading the story…");
         JsonObject state = info.getAsJsonObject("state"), d = dialogue(info);
         if (state.has("choice") && d.has("choices")) {
             for (JsonElement e : d.getAsJsonArray("choices")) {
                 JsonObject c = e.getAsJsonObject();
-                if (c.get("id").equals(state.get("choice"))) return c.has("text") ? c.get("text").getAsString() : "Your choice has been saved.";
+                if (c.get("id").equals(state.get("choice"))) return c.has("text") ? T.quest(c.get("text").getAsString()) : T.s("Your choice has been saved.");
             }
         }
         String stage = info.get("ready").getAsBoolean() ? "complete" : QuestDefinitions.flag(state, "accepted") ? "progress" : "intro";
-        if (d.has(stage) && !d.get(stage).getAsString().isBlank()) return d.get(stage).getAsString();
-        if (d.has("intro") && !d.get("intro").getAsString().isBlank()) return d.get("intro").getAsString();
-        return description.getString().isBlank() ? "Choose how you want to continue." : description.getString();
+        if (d.has(stage) && !d.get(stage).getAsString().isBlank()) return T.quest(d.get(stage).getAsString());
+        if (d.has("intro") && !d.get("intro").getAsString().isBlank()) return T.quest(d.get("intro").getAsString());
+        return description.getString().isBlank() ? T.s("Choose how you want to continue.") : description.getString();
     }
 
     @Override protected void init() {
@@ -154,13 +155,13 @@ final class StoryChoicesScreen extends CodexScreen {
         textY = top + 43;
         actionY = top + textAndHeading;
         int footer = top + panelHeight - 30, buttonWidth = (size - 40) / 3;
-        addRenderableWidget(Button.builder(Component.literal("Back"), b -> onClose()).bounds(left + 12, footer, buttonWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Quest Details"), b -> minecraft.setScreen(new QuestDetailsScreen(this, id, title, description)))
+        addRenderableWidget(Button.builder(Component.literal(T.s("Back")), b -> onClose()).bounds(left + 12, footer, buttonWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(T.s("Quest Details")), b -> minecraft.setScreen(new QuestDetailsScreen(this, id, title, description)))
                 .bounds(left + 20 + buttonWidth, footer, buttonWidth, 20).build());
-        advance = addRenderableWidget(Button.builder(Component.literal("Continue"), b -> advance()).bounds(left + size - 12 - buttonWidth, footer, buttonWidth, 20).build());
+        advance = addRenderableWidget(Button.builder(Component.literal(T.s("Continue")), b -> advance()).bounds(left + size - 12 - buttonWidth, footer, buttonWidth, 20).build());
         if ((info.size() == 0) || recovering) {
-            addRenderableWidget(Button.builder(Component.literal("Reload Quest Status"), b -> {
-                confirmation = ClientQuests.retry(id); status = "Requesting current quest status…";
+            addRenderableWidget(Button.builder(Component.literal(T.s("Reload Quest Status")), b -> {
+                confirmation = ClientQuests.retry(id); status = T.s("Requesting current quest status…");
             }).bounds(left + 16, actionY, size - 32, 20).build());
         } else if (lastPage()) {
             JsonObject state = info.getAsJsonObject("state"), d = dialogue(info);
@@ -182,12 +183,13 @@ final class StoryChoicesScreen extends CodexScreen {
         for (int i = choicePage * count; i < Math.min(choices.size(), (choicePage + 1) * count); i++) {
             JsonObject c = choices.get(i).getAsJsonObject();
             String key = c.get("id").getAsString();
-            Button button = addRenderableWidget(Button.builder(Component.literal("› " + c.get("label").getAsString()), b -> send("choice", key))
+            Button button = addRenderableWidget(Button.builder(Component.literal("› " + T.quest(c.get("label").getAsString())), b -> send("choice", key))
                     .bounds(x, actionY + (i % count) * 22, w, 20).build());
             button.active = pending.isEmpty() && info.get("unlocked").getAsBoolean() && info.get("eligible").getAsBoolean()
                     && (!info.has("choice_availability") || !info.getAsJsonObject("choice_availability").has(key) || info.getAsJsonObject("choice_availability").get(key).getAsBoolean())
                     && QuestDefinitions.choiceAvailable(c, info.get("ready").getAsBoolean(), info.get("dialogue_started").getAsBoolean());
-            if (info.has("choice_reasons") && info.getAsJsonObject("choice_reasons").has(key)) button.setTooltip(Tooltip.create(Component.literal(info.getAsJsonObject("choice_reasons").get(key).getAsString())));
+            if (info.has("choice_reasons_tr") && info.getAsJsonObject("choice_reasons_tr").has(key)) button.setTooltip(Tooltip.create(Component.literal(choiceReason(info.getAsJsonObject("choice_reasons_tr").getAsJsonArray(key)))));
+            else if (info.has("choice_reasons") && info.getAsJsonObject("choice_reasons").has(key)) button.setTooltip(Tooltip.create(Component.literal(info.getAsJsonObject("choice_reasons").get(key).getAsString())));
         }
     }
 
@@ -200,7 +202,7 @@ final class StoryChoicesScreen extends CodexScreen {
         int w = size - 84;
         for (int i = choicePage * count; i < Math.min(outcomes.size(), (choicePage + 1) * count); i++) {
             JsonObject quest = outcomes.get(i).getAsJsonObject();
-            addRenderableWidget(Button.builder(Component.literal("Open chapter: " + quest.get("title").getAsString()), b -> minecraft.setScreen(QuestDetailsScreen.open(parent,
+            addRenderableWidget(Button.builder(Component.literal(T.f("Open chapter: %s", quest.get("title").getAsString())), b -> minecraft.setScreen(QuestDetailsScreen.open(parent,
                     Identifier.parse(quest.get("id").getAsString()), Component.literal(quest.get("title").getAsString()), Component.literal(quest.get("description").getAsString()))))
                     .bounds(left + 42, actionY + (i % count) * 22, w, 20).build());
         }
@@ -242,13 +244,13 @@ final class StoryChoicesScreen extends CodexScreen {
     }
     private void updateAdvance(JsonObject info) {
         advance.active = pending.isEmpty() && info.size() != 0 && (!lastPage() || revealed() < characters() || !awaitingChoice(info) || ClientQuests.canAccept(info) || canClaim(info));
-        advance.setMessage(Component.literal(revealed() < characters() ? "Show Text" : !lastPage() ? "Continue"
-                : ClientQuests.canAccept(info) ? "Accept Quest"
-                : canClaim(info) ? "Claim Rewards" : awaitingChoice(info) ? "Choose a Reply" : "Done"));
+        advance.setMessage(Component.literal(revealed() < characters() ? T.s("Show Text") : !lastPage() ? T.s("Continue")
+                : ClientQuests.canAccept(info) ? T.s("Accept Quest")
+                : canClaim(info) ? T.s("Claim Rewards") : awaitingChoice(info) ? T.s("Choose a Reply") : T.s("Done")));
     }
     @Override public void tick() {
         if (!pending.isEmpty() && System.nanoTime() - pendingAt >= 4_000_000_000L && !recovering) {
-            recovering = true; status = "No confirmation yet. Reload quest status to check.";
+            recovering = true; status = T.s("No confirmation yet. Reload quest status to check.");
             confirmation = ClientQuests.retry(id); rebuildWidgets();
         }
         if (!layoutKey(ClientQuests.info(id)).equals(shown)) rebuildWidgets();
@@ -270,7 +272,7 @@ final class StoryChoicesScreen extends CodexScreen {
         voiced = shownNow;
         if (letter < 0) return;
         JsonObject d = dialogue(ClientQuests.info(id));
-        CodexSounds.blip(d.has("speaker") ? d.get("speaker").getAsString() : title.getString(), letter);
+        CodexSounds.blip(d.has("speaker") ? T.quest(d.get("speaker").getAsString()) : title.getString(), letter);
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g, int x, int y, float delta) {
         if (backdrop != null) backdrop.extractRenderState(g, -10000, -10000, delta);
@@ -286,7 +288,7 @@ final class StoryChoicesScreen extends CodexScreen {
             var item = BuiltInRegistries.ITEM.getValue(Identifier.parse(d.get("speaker_icon").getAsString()));
             g.fakeItem(item.getDefaultInstance(), headingX, headingCenterY - 8); headingX += 24;
         }
-        String speaker = d.has("speaker") && !d.get("speaker").getAsString().isBlank() ? d.get("speaker").getAsString() : title.getString();
+        String speaker = d.has("speaker") && !d.get("speaker").getAsString().isBlank() ? T.quest(d.get("speaker").getAsString()) : title.getString();
         g.text(font, font.plainSubstrByWidth(speaker, size - (headingX - left) - 20), headingX, headingCenterY - font.lineHeight / 2, 0xFFE4C76A, false);
         g.fill(left + 16, top + 34, left + size - 16, top + 35, 0xFF444B3D);
         int remaining = revealed();
@@ -295,10 +297,10 @@ final class StoryChoicesScreen extends CodexScreen {
             g.text(font, line.substring(0, line.offsetByCodePoints(0, count)), left + 16, textY + (i % rows) * 12, 0xFFF1F1E7, false);
             remaining -= count;
         }
-        String message = !status.isEmpty() ? status : !pending.isEmpty() ? "Waiting for server confirmation…"
-                : (info.size() == 0) ? "Loading…" : !info.get("unlocked").getAsBoolean() ? "This chapter requires a different story choice."
-                : info.getAsJsonObject("state").has("choice") ? "Decision saved · linked chapters are available below"
-                : "Page " + (page + 1) + " / " + Math.max(1, (lines.size() + rows - 1) / rows);
+        String message = !status.isEmpty() ? status : !pending.isEmpty() ? T.s("Waiting for server confirmation…")
+                : (info.size() == 0) ? T.s("Loading…") : !info.get("unlocked").getAsBoolean() ? T.s("This chapter requires a different story choice.")
+                : info.getAsJsonObject("state").has("choice") ? T.s("Decision saved · linked chapters are available below")
+                : T.f("Page %s / %s", page + 1, Math.max(1, (lines.size() + rows - 1) / rows));
         g.text(font, font.plainSubstrByWidth(message, size - 32), left + 16, top + panelHeight - 45, 0xFFB6B9AD, false);
         updateAdvance(info);
         super.extractRenderState(g, x, y, delta);
@@ -309,4 +311,17 @@ final class StoryChoicesScreen extends CodexScreen {
         super.removed();
     }
     @Override public void onClose() { minecraft.setScreen(parent); }
+    private static String choiceReason(com.google.gson.JsonArray groups) {
+        StringBuilder out = new StringBuilder(T.s("Requires all groups:"));
+        for (var group : groups) {
+            java.util.List<String> alternatives = new java.util.ArrayList<>();
+            for (var value : group.getAsJsonArray()) {
+                JsonObject alt = value.getAsJsonObject(); String name = alt.get("name").getAsString();
+                String text = T.f(switch (alt.get("state").getAsString()) { case "accepted" -> Tr.m("Accepted: %s"); case "claimed" -> Tr.m("Claimed rewards: %s"); case "choice" -> Tr.m("Chose a branch: %s"); default -> Tr.m("Completed: %s"); }, name);
+                alternatives.add(alt.get("negate").getAsBoolean() ? T.s("NOT") + " " + text : text);
+            }
+            out.append("\n• ").append(String.join(" " + T.s("OR") + " ", alternatives));
+        }
+        return out.toString();
+    }
 }

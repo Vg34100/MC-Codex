@@ -39,7 +39,7 @@ public final class AdvancementEditorClient {
         net.vg.codex.block.QuestBoardBlock.openClient = () -> {
             Minecraft minecraft = Minecraft.getInstance();
             var connection = minecraft.getConnection();
-            if (connection != null) { net.vg.codex.client.advancements.CodexSounds.pageTurn(); minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), null)); }
+            if (connection != null) { net.vg.codex.client.advancements.CodexSounds.open(); minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), null)); }
         };
         dev.architectury.event.events.client.ClientTickEvent.CLIENT_POST.register(minecraft -> {
             net.vg.codex.client.advancements.CodexSounds.tick(minecraft);
@@ -185,7 +185,7 @@ public final class AdvancementEditorClient {
             // Cancel the vanilla screen and open ours instead. Replacing it through the event makes
             // Architectury call removed() on the never-initialised vanilla screen, which crashes on 1.21.1.
             var parent = minecraft.screen;
-            minecraft.execute(() -> { net.vg.codex.client.advancements.CodexSounds.pageTurn(); minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), parent)); });
+            minecraft.execute(() -> { net.vg.codex.client.advancements.CodexSounds.open(); minecraft.setScreen(new CodexAdvancementsScreen(connection.getAdvancements(), parent)); });
             return CompoundEventResult.interruptFalse(screen);
         });
     }

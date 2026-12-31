@@ -110,7 +110,7 @@
     "celebration": {
       "enabled": true,
       "title": "Into the Nether",
-      "sound": "minecraft:ui.toast.challenge_complete"
+      "sound": "codex:quest.chapter_complete"
     }
   },
   "codex_demo:camp_chronicle/farm": {

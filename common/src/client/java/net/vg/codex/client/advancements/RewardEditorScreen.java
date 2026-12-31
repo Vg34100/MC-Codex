@@ -24,11 +24,11 @@ public final class RewardEditorScreen extends QuestEditorDialog {
     private RewardType type;
     private String value;
     private String count;
-    private String bagName = "Treasure Bag";
+    private String bagName = T.s("Treasure Bag");
     private String bagModel = "";
 
     public RewardEditorScreen(Screen parent, JsonObject entry, Consumer<JsonObject> apply, Runnable remove) {
-        super(parent, entry == null ? "Add Reward" : "Edit Reward");
+        super(parent, entry == null ? T.s("Add Reward") : T.s("Edit Reward"));
         original = entry == null ? null : entry.deepCopy();
         this.apply = apply;
         this.remove = remove;
@@ -41,12 +41,12 @@ public final class RewardEditorScreen extends QuestEditorDialog {
 
     @Override protected void init() {
         super.init();
-        addRenderableWidget(CycleButton.builder((RewardType kind) -> Component.literal(kind.label), type)
-                .withValues(RewardType.values()).create(left + 12, top + 32, panelWidth - 24, 20, Component.literal("Type"), (button, kind) -> {
+        addRenderableWidget(CycleButton.builder((RewardType kind) -> Component.literal(T.s(kind.label)), type)
+                .withValues(RewardType.values()).create(left + 12, top + 32, panelWidth - 24, 20, Component.literal(T.s("Type")), (button, kind) -> {
                     type = kind; value = kind == RewardType.EXPERIENCE ? "5" : ""; count = "1"; error = ""; rebuildWidgets();
                 }));
         if (type == RewardType.EXPERIENCE || type == RewardType.FUNCTION) {
-            EditBox input = addRenderableWidget(new EditBox(font, left + 12, top + 76, panelWidth - 24, 20, Component.literal(type == RewardType.EXPERIENCE ? "XP points" : "Function ID")));
+            EditBox input = addRenderableWidget(new EditBox(font, left + 12, top + 76, panelWidth - 24, 20, Component.literal(type == RewardType.EXPERIENCE ? T.s("XP points") : T.s("Function ID"))));
             input.setMaxLength(32767); input.setValue(value); input.setResponder(text -> { value = text; error = ""; });
             setInitialFocus(input);
         } else {
@@ -55,24 +55,24 @@ public final class RewardEditorScreen extends QuestEditorDialog {
             if (!value.isBlank()) choice.setTooltip(Tooltip.create(Component.literal(value)));
         }
         if (type == RewardType.ITEM || type == RewardType.TREASURE_BAG) {
-            EditBox quantity = addRenderableWidget(new EditBox(font, left + 88, top + 104, panelWidth - 100, 20, Component.literal("Quantity")));
+            EditBox quantity = addRenderableWidget(new EditBox(font, left + 88, top + 104, panelWidth - 100, 20, Component.literal(T.s("Quantity"))));
             quantity.setMaxLength(8); quantity.setValue(count); quantity.setResponder(text -> { count = text; error = ""; });
         }
         if (type == RewardType.TREASURE_BAG) {
-            EditBox name = addRenderableWidget(new EditBox(font, left + 12, top + 132, panelWidth - 24, 20, Component.literal("Bag display name")));
+            EditBox name = addRenderableWidget(new EditBox(font, left + 12, top + 132, panelWidth - 24, 20, Component.literal(T.s("Bag display name"))));
             name.setMaxLength(80); name.setValue(bagName); name.setResponder(v -> { bagName = v; error = ""; });
-            addRenderableWidget(Button.builder(Component.literal(bagModel.isEmpty() ? "Appearance: Treasure Bag" : "Appearance: " + bagModel), b -> minecraft.setScreen(new ItemPickerScreen(this, id -> { bagModel = id.toString(); error = ""; })))
-                    .bounds(left + 12, top + 160, panelWidth - 24, 20).build()).setTooltip(Tooltip.create(Component.literal("Use any item model as the bag's appearance. The item remains a treasure bag.")));
+            addRenderableWidget(Button.builder(Component.literal(bagModel.isEmpty() ? T.s("Appearance: Treasure Bag") : T.f("Appearance: %s", bagModel)), b -> minecraft.setScreen(new ItemPickerScreen(this, id -> { bagModel = id.toString(); error = ""; })))
+                    .bounds(left + 12, top + 160, panelWidth - 24, 20).build()).setTooltip(Tooltip.create(Component.literal(T.s("Use any item model as the bag's appearance. The item remains a treasure bag."))));
         }
-        footer(original == null ? "Add Reward" : "Done", this::save, remove);
+        footer(original == null ? T.s("Add Reward") : T.s("Done"), this::save, remove);
     }
 
     private String selectedName() {
         if (value.isBlank()) return switch (type) {
-            case ITEM -> "Choose Item...";
-            case RECIPE -> "Choose Recipe...";
-            case RANDOM_TREASURE -> "Choose Treasure List...";
-            default -> "Choose Loot Table...";
+            case ITEM -> T.s("Choose Item…");
+            case RECIPE -> T.s("Choose Recipe...");
+            case RANDOM_TREASURE -> T.s("Choose Treasure List...");
+            default -> T.s("Choose Loot Table...");
         };
         if (type == RewardType.ITEM) return item().getHoverName().getString();
         return type == RewardType.RECIPE ? ClientRewardPresentation.pretty(Identifier.parse(value)) : ClientRewardPresentation.poolName(Identifier.parse(value));
@@ -88,7 +88,7 @@ public final class RewardEditorScreen extends QuestEditorDialog {
         else {
             var choices = type == RewardType.RECIPE ? ClientRecipeIds.all() : ClientTreasureLists.lootTables();
             var lists = ClientTreasureLists.lists();
-            minecraft.setScreen(new IdentifierSelectionScreen(this, type == RewardType.RECIPE ? "Select Recipe" : "Select Treasure / Loot Table", choices,
+            minecraft.setScreen(new IdentifierSelectionScreen(this, type == RewardType.RECIPE ? T.s("Select Recipe") : T.s("Select Treasure / Loot Table"), choices,
                     id -> Component.literal(type == RewardType.RECIPE ? ClientRewardPresentation.pretty(id) : ClientRewardPresentation.poolName(id)),
                     id -> { value = id.toString(); error = ""; }));
         }
@@ -100,19 +100,19 @@ public final class RewardEditorScreen extends QuestEditorDialog {
         entry.addProperty("codex_id", original != null && original.has("codex_id") ? original.get("codex_id").getAsString() : java.util.UUID.randomUUID().toString());
         if (type == RewardType.EXPERIENCE) {
             int amount = Integer.parseInt(value.trim());
-            if (amount < 1 || amount > 1_000_000) throw new IllegalArgumentException("XP must be 1–1000000");
+            if (amount < 1 || amount > 1_000_000) throw new IllegalArgumentException(T.s("XP must be 1–1000000"));
             entry.addProperty("amount", amount);
         } else {
-            if (value.isBlank()) throw new IllegalArgumentException("Choose the reward first");
+            if (value.isBlank()) throw new IllegalArgumentException(T.s("Choose the reward first"));
             Identifier id = Identifier.parse(value.trim());
             if (type == RewardType.ITEM) {
-                if (!BuiltInRegistries.ITEM.containsKey(id) || item().isEmpty() || item().is(Items.AIR)) throw new IllegalArgumentException("Choose a registered item");
+                if (!BuiltInRegistries.ITEM.containsKey(id) || item().isEmpty() || item().is(Items.AIR)) throw new IllegalArgumentException(T.s("Choose a registered item"));
                 int quantity = Integer.parseInt(count.trim());
-                if (quantity < 1 || quantity > 1_000_000) throw new IllegalArgumentException("Quantity must be 1 to 1000000");
+                if (quantity < 1 || quantity > 1_000_000) throw new IllegalArgumentException(T.s("Quantity must be 1 to 1000000"));
                 entry.addProperty("count", quantity);
             }
             if (type == RewardType.TREASURE_BAG) {
-                int quantity = Integer.parseInt(count.trim()); if (quantity < 1 || quantity > 4096) throw new IllegalArgumentException("Bag quantity must be 1–4096");
+                int quantity = Integer.parseInt(count.trim()); if (quantity < 1 || quantity > 4096) throw new IllegalArgumentException(T.s("Bag quantity must be 1–4096"));
                 entry.addProperty("count", quantity); entry.addProperty("bag_name", bagName);
                 if (!bagModel.isBlank()) entry.addProperty("bag_model", Identifier.parse(bagModel).toString());
             }
@@ -124,10 +124,10 @@ public final class RewardEditorScreen extends QuestEditorDialog {
     @Override public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, float tick) {
         super.extractRenderState(graphics, x, y, tick);
         if (type == RewardType.ITEM) {
-            text(graphics, "Quantity", 110, 0xFFBBBBBB);
+            text(graphics, T.s("Quantity"), 110, 0xFFBBBBBB);
             if (!value.isBlank()) graphics.fakeItem(item(), left + 17, top + 72);
-        } else if (type == RewardType.TREASURE_BAG) text(graphics, "Quantity", 110, 0xFFBBBBBB);
-        else if (type == RewardType.EXPERIENCE || type == RewardType.FUNCTION) text(graphics, type == RewardType.EXPERIENCE ? "Experience points" : "Datapack function ID", 62, 0xFFBBBBBB);
-        if (type != RewardType.TREASURE_BAG) text(graphics, type == RewardType.RANDOM_TREASURE || type == RewardType.LOOT_TABLE ? "Rolled by the server when earned or claimed." : "Press Save on the quest panel to keep your changes.", 140, 0xFFBBBBBB);
+        } else if (type == RewardType.TREASURE_BAG) text(graphics, T.s("Quantity"), 110, 0xFFBBBBBB);
+        else if (type == RewardType.EXPERIENCE || type == RewardType.FUNCTION) text(graphics, type == RewardType.EXPERIENCE ? T.s("Experience points") : T.s("Datapack function ID"), 62, 0xFFBBBBBB);
+        if (type != RewardType.TREASURE_BAG) text(graphics, type == RewardType.RANDOM_TREASURE || type == RewardType.LOOT_TABLE ? T.s("Rolled by the server when earned or claimed.") : T.s("Press Save on the quest panel to keep your changes."), 140, 0xFFBBBBBB);
     }
 }

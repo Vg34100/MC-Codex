@@ -70,10 +70,10 @@ public final class TreasureBagItem extends Item {
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.PASS;
         try {
             if (open(serverPlayer, hand)) return InteractionResult.SUCCESS;
-            player.sendSystemMessage(Component.literal("This treasure bag references a missing treasure pool."));
+            player.sendSystemMessage(Tr.c("This treasure bag references a missing treasure pool."));
         } catch (RuntimeException failure) {
             org.slf4j.LoggerFactory.getLogger(TreasureBagItem.class).error("Could not open treasure bag", failure);
-            player.sendSystemMessage(Component.literal("Codex could not open this bag. Check the server log before retrying."));
+            player.sendSystemMessage(Tr.c("Codex could not open this bag. Check the server log before retrying."));
         }
         return InteractionResult.FAIL;
     }

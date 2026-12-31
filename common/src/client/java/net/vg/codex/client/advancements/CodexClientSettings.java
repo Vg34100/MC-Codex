@@ -58,7 +58,7 @@ public final class CodexClientSettings {
     }
 
     public static String scaleName(int value) {
-        return switch (value) { case 0 -> "Comfortable"; case -1 -> "Minecraft"; default -> "Scale " + value; };
+        return switch (value) { case 0 -> T.s("Comfortable"); case -1 -> T.s("Minecraft"); default -> T.f("Scale %s", value); };
     }
 
     public static void save() {

@@ -34,7 +34,7 @@ abstract class AdvancementResetMixin {
             }
             AdvancementPackSync.sendClaimableRewardsTo(player); AdvancementPackSync.sendSubmissionTasksTo(player);
         }
-        source.sendSuccess(() -> Component.literal("Revoked advancements and reset Codex objectives, story choices and reward claims for " + players.size() + " player(s). Shared party cycles were also reset; inventories were retained."), true);
+        source.sendSuccess(() -> net.vg.codex.advancement.Tr.c("Revoked advancements and reset Codex objectives, story choices and reward claims for %s player(s). Shared party cycles were also reset; inventories were retained.", players.size()), true);
         ci.setReturnValue(Math.max(1, count));
     }
 }

@@ -19,7 +19,7 @@ public final class ClaimRewardsScreen extends CodexScreen {
     private List<Identifier> ids = List.of();
     private int left, top, size, panelHeight, rows, page;
 
-    public ClaimRewardsScreen(CodexAdvancementsScreen parent) { super(Component.literal("Rewards")); this.parent = parent; }
+    public ClaimRewardsScreen(CodexAdvancementsScreen parent) { super(Component.literal(T.s("Rewards"))); this.parent = parent; }
 
     @Override protected void init() {
         if (parent.width != width || parent.height != height) parent.init(width, height);
@@ -33,16 +33,16 @@ public final class ClaimRewardsScreen extends CodexScreen {
         top = Math.max(12, (height - panelHeight) / 2);
         for (int i = page * rows; i < Math.min(ids.size(), (page + 1) * rows); i++) {
             Identifier id = ids.get(i);
-            addRenderableWidget(Button.builder(Component.literal("Claim"), b -> NetworkManager.sendToServer(new ClaimAdvancementRewardPayload(id, -1)))
+            addRenderableWidget(Button.builder(Component.literal(T.s("Claim")), b -> NetworkManager.sendToServer(new ClaimAdvancementRewardPayload(id, -1)))
                     .bounds(left + size - 16 - 50, rowY(i) + 8, 50, 20).build());
         }
         int footer = top + panelHeight - 30, third = (size - 24 - 8) / 3;
-        addRenderableWidget(Button.builder(Component.literal("Back"), b -> onClose()).bounds(left + 12, footer, third, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(T.s("Back")), b -> onClose()).bounds(left + 12, footer, third, 20).build());
         Button prev = addRenderableWidget(Button.builder(Component.literal("<"), b -> { page--; rebuildWidgets(); }).bounds(left + 16 + third, footer, (third - 4) / 2, 20).build());
         Button next = addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; rebuildWidgets(); }).bounds(left + 16 + third + (third + 4) / 2, footer, (third - 4) / 2, 20).build());
         prev.active = page > 0; next.active = (page + 1) * rows < ids.size();
         prev.visible = next.visible = ids.size() > rows;
-        Button all = addRenderableWidget(Button.builder(Component.literal("Claim All"), b -> {
+        Button all = addRenderableWidget(Button.builder(Component.literal(T.s("Claim All")), b -> {
             for (Identifier id : ids) NetworkManager.sendToServer(new ClaimAdvancementRewardPayload(id, -1));
         }).bounds(left + 20 + third * 2, footer, third, 20).build());
         all.active = !ids.isEmpty();
@@ -63,11 +63,11 @@ public final class ClaimRewardsScreen extends CodexScreen {
         g.fill(left + 2, top + 2, left + size - 2, top + panelHeight - 2, 0xFF3E4439);
         g.fill(left + 4, top + 4, left + size - 4, top + panelHeight - 4, 0xFA242722);
         g.fakeItem(new ItemStack(Items.CHEST), left + 14, top + 11);
-        g.text(font, "Rewards to claim", left + 36, top + 15, 0xFFE4C76A, false);
-        String count = ids.size() == 1 ? "1 quest" : ids.size() + " quests";
+        g.text(font, T.s("Rewards to claim"), left + 36, top + 15, 0xFFE4C76A, false);
+        String count = ids.size() == 1 ? T.s("1 quest") : ids.size() + " quests";
         g.text(font, count, left + size - 16 - font.width(count), top + 15, 0xFFB6B9AD, false);
         g.fill(left + 14, top + 33, left + size - 14, top + 34, 0xFF444B3D);
-        if (ids.isEmpty()) g.text(font, "Nothing waiting. Finished quests with rewards show up here.", left + 16, top + 48, 0xFFB6B9AD, false);
+        if (ids.isEmpty()) g.text(font, T.s("Nothing waiting. Finished quests with rewards show up here."), left + 16, top + 48, 0xFFB6B9AD, false);
         var tree = minecraft.getConnection() == null ? null : minecraft.getConnection().getAdvancements().getTree();
         for (int i = page * rows; i < Math.min(ids.size(), (page + 1) * rows); i++) {
             Identifier id = ids.get(i);
