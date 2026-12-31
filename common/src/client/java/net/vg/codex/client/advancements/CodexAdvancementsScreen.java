@@ -1623,11 +1623,19 @@ public final class CodexAdvancementsScreen extends CodexScreen implements Client
         }
     }
 
+    private static final boolean REI = dev.architectury.platform.Platform.isModLoaded("roughlyenoughitems");
+
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
         if (partyPanelOpen && event.isEscape()) {
             closePartyPanel();
             return true;
+        }
+        if (!partyPanelOpen && REI && minecraft != null) {
+            double mx = minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth();
+            double my = minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight();
+            var hit = hoverIngredientAt(mx, my);
+            if (hit != null && net.vg.codex.client.compat.rei.ReiKeys.press(event.key(), 0, hit.item())) return true;
         }
         return super.keyPressed(event);
     }

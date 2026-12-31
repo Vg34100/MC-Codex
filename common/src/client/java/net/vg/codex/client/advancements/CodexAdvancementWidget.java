@@ -800,6 +800,8 @@ public final class CodexAdvancementWidget {
                     hoveredTooltip = chip.tooltip();
                     if (!chip.icon().isEmpty() && dev.architectury.platform.Platform.isModLoaded("jei"))
                         hoveredTooltip = hoveredTooltip.copy().append(Component.literal(" · " + T.s("JEI: recipe / uses keys")));
+                    else if (!chip.icon().isEmpty() && dev.architectury.platform.Platform.isModLoaded("roughlyenoughitems"))
+                        hoveredTooltip = hoveredTooltip.copy().append(Component.literal(" · " + T.s("JEI: recipe / uses keys").replace("JEI", "REI")));
                 }
             }
         }
